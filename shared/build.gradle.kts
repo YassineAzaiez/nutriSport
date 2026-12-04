@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -9,14 +10,21 @@ plugins {
     alias(libs.plugins.build.config)
 }
 
+// Read from local.properties (git-ignored), or from the environment on CI.
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+val authWebClientId: String = localProperties.getProperty("AUTH_WEB_CLIENT_ID")
+    ?: System.getenv("AUTH_WEB_CLIENT_ID")
+    ?: ""
+
 buildConfig {
     buildConfigField(
         "string",
         "AUTH_WEB_CLIENT_ID",
-        "\"228694300039-vtqt4sve2g8v2dumvkuildor6fmhe9n6.apps.googleusercontent.com\""
+        "\"$authWebClientId\""
     )
-
-
 }
 
 kotlin {
