@@ -1,31 +1,123 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# NutriSport
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+A shopping app for sport nutrition products, built with Kotlin Multiplatform and Compose Multiplatform for Android and iOS.
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+It includes Google sign-in, product browsing by category, product details, a cart and checkout, a user profile and an admin panel for managing products.
+
+## Tech stack
+
+| Area | Technology |
+|---|---|
+| Language | Kotlin 2.4.21, Kotlin Multiplatform |
+| UI | Compose Multiplatform 1.12.1, Material 3 |
+| Navigation | Navigation 3 (multiplatform) |
+| State | ViewModel, Coroutines and Flow |
+| Dependency injection | Koin 4.2.2 |
+| Backend | Firebase Firestore and Storage (GitLive SDK) |
+| Authentication | Google sign-in with KMPAuth and Firebase |
+| Networking | Ktor 3.6.0 |
+| Serialization | kotlinx.serialization |
+| Images | Coil 3 |
+| Local storage | Multiplatform Settings, DataStore |
+| Build | Gradle Kotlin DSL, version catalog, AGP 9.4.1, BuildConfig plugin |
+| Android SDK | min 24, target 37 |
+
+## Architecture
+
+The project is split into modules by feature, with shared code in `core`. Most features are layered into `ui`, `domain` and `data`.
+
+### Modules
+
+Arrows mean "depends on".
+
+```mermaid
+flowchart TD
+    androidApp["androidApp"] --> shared
+    iosApp["iosApp (Xcode)"] --> shared
+    shared --> navigation
+    shared --> core
+    navigation --> features
+    navigation --> core
+
+    subgraph features["feature"]
+        auth
+        home
+        categories
+        cart
+        profile
+        adminPanel
+        home --> cart
+        home --> adminPanel
+        categories --> adminPanel
+        cart --> adminPanel
+        cart --> profile
+    end
+
+    features --> core
+
+    subgraph core["core"]
+        di
+        data
+        domain
+        systemDesign
+        di --> data
+        data --> domain
+        systemDesign --> domain
+    end
+```
+
+### Layers
+
+```mermaid
+flowchart LR
+    UI["UI<br/>Compose screens"] -->|actions| VM["ViewModel"]
+    VM -->|UI state| UI
+    VM --> UC["Use cases<br/>(where needed)"]
+    VM --> RI["Repository interface"]
+    UC --> RI
+    Impl["Repository implementation"] -.implements.-> RI
+    Impl --> DS["Data source"]
+    DS --> FB[("Firebase")]
+```
+
+### Project structure
+
+```text
+nutriSport/
+├── androidApp/        Android entry point
+├── iosApp/            iOS entry point (Xcode, SwiftUI)
+├── shared/            App root, Koin modules, iOS framework
+├── navigation/        Navigation graph and routes
+├── core/
+│   ├── domain/        Entities, repository contracts, use cases
+│   ├── data/          Firebase access, models, mappers, preferences
+│   ├── di/            Koin initialisation
+│   └── systemDesign/  Theme, reusable components, resources
+└── feature/
+    ├── auth/          Sign-in
+    ├── home/          Product feed and product details
+    ├── categories/    Browse by category
+    ├── cart/          Cart and checkout
+    ├── profile/       User profile
+    └── adminPanel/    Product management
+```
+
+## Getting started
+
+### Local configuration
+
+These are not committed, so add them before building:
+
+- `local.properties`: `AUTH_WEB_CLIENT_ID=<your Google OAuth web client ID>`
+- `androidApp/google-services.json`: download it from your Firebase project.
+- iOS: add your own Firebase and Google sign-in configuration in Xcode.
 
 ### Running the apps
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
-
-- Android app: `./gradlew :androidApp:assembleDebug`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+- Android: `./gradlew :androidApp:assembleDebug`
+- iOS: open the [iosApp](./iosApp) directory in Xcode and run it from there.
 
 ### Running tests
 
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
-
-- Android tests: `./gradlew :shared:testAndroidHostTest`
+- Android host tests: `./gradlew :shared:testAndroidHostTest`
 - iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
-
----
-
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
