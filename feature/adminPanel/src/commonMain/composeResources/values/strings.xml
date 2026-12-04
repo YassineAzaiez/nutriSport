@@ -1,0 +1,31 @@
+<resources>
+    <string name="admin_panel_title">Admin panel</string>
+    <string name="back_arrow_icon_description">Back Arrow icon</string>
+    <string name="search_icon_description">Search icon</string>
+    <string name="product_added_successfully">Product added successfully.</string>
+    <string name="product_updated_successfully">Product updated successfully.</string>
+    <string name="product_deleted_successfully">Product deleted successfully.</string>
+    <string name="error_failed_to_add_product">Failed to add product.</string>
+    <string name="error_failed_to_update_product">Failed to update product.</string>
+    <string name="error_failed_to_delete_product">Failed to delete product.</string>
+    <string name="error_failed_to_load_product">Failed to load product details.</string>
+    <string name="error_unknown">An unknown error occurred.</string>
+    <string name="error_image_selection">Error while selecting an image.</string>
+    <string name="image_uploaded_successfully">Image uploaded successfully.</string>
+    <string name="error_image_upload_timeout">Image upload timed out.</string>
+    <string name="error_failed_to_retrieve_url">Failed to retrieve download URL.</string>
+    <string name="error_image_upload">Error while uploading image.</string>
+    <string name="image_deleted_successfully">Image deleted successfully.</string>
+    <string name="error_image_deletion">Failed to delete image.</string>
+    <string name="retry">Retry</string>
+    <string name="no_products_found">No products found</string>
+    <string name="error_failed_to_load_products">Failed to load products</string>
+    <string name="add_icon_description">Add icon</string>
+    <string name="edit_product_title">Edit Product</string>
+    <string name="add_product_title">Add Product</string>
+    <string name="update_product_button">Update product</string>
+    <string name="add_product_button">Add new product</string>
+    <string name="delete">Delete</string>
+    <string name="more_options">More options</string>
+    <string name="delete_product_description">Delete product</string>
+</resources>

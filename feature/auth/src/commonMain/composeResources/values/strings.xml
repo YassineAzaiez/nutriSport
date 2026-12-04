@@ -1,0 +1,9 @@
+<resources>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="loading_text">Please wait...</string>
+    <string name="sign_in_text">sign in to continue</string>
+    <string name="sign_in_successful">Signed in successfully.</string>
+    <string name="error_network_unavailable">Internet connection unavailable.</string>
+    <string name="error_sign_in_canceled">Sign in canceled.</string>
+    <string name="error_unknown">An unknown error occurred.</string>
+</resources>

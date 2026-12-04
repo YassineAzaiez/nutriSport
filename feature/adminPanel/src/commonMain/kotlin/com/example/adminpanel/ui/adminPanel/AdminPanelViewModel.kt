@@ -1,0 +1,75 @@
+package com.example.adminpanel.ui.adminPanel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.adminpanel.domain.repository.AdminPanelRepository
+import com.example.adminpanel.utils.ProductChangeBus
+import com.example.domain.Result
+import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import nutrisport.feature.adminpanel.generated.resources.Res as AdminRes
+import nutrisport.feature.adminpanel.generated.resources.error_failed_to_load_products
+import resource.UiText
+
+@OptIn(FlowPreview::class)
+class AdminPanelViewModel(
+    private val repository: AdminPanelRepository,
+    private val changeBus: ProductChangeBus,
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(AdminPanelUiState())
+    val uiState: StateFlow<AdminPanelUiState> = _uiState.asStateFlow()
+
+    private val searchQueryFlow = MutableStateFlow("")
+
+    init {
+        loadProducts()
+        viewModelScope.launch {
+            changeBus.events.collect { loadProducts() }
+        }
+        viewModelScope.launch {
+            searchQueryFlow.collect { loadProducts() }
+        }
+
+    }
+
+    fun loadProducts() {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoading = true, error = null)
+            when (val result =
+                repository.getProducts(query = searchQueryFlow.value.ifEmpty { null })) {
+                is Result.Success -> {
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        products = result.data,
+                    )
+                }
+
+                is Result.Error -> {
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        error = UiText.Resource(AdminRes.string.error_failed_to_load_products),
+                    )
+                }
+            }
+        }
+    }
+
+    fun onSearchQueryChanged(query: String) {
+        _uiState.value = _uiState.value.copy(searchQuery = query)
+        searchQueryFlow.value = query
+    }
+
+    fun toggleSearch(active: Boolean) {
+        if (!active) {
+            _uiState.value = _uiState.value.copy(isSearchActive = false, searchQuery = "")
+            searchQueryFlow.value = ""
+        } else {
+            _uiState.value = _uiState.value.copy(isSearchActive = true)
+        }
+    }
+
+}

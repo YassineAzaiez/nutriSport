@@ -1,0 +1,4 @@
+<resources>
+    <string name="profile_updated_successfully">Profile updated successfully.</string>
+    <string name="error_failed_to_update_profile">Failed to update profile.</string>
+</resources>

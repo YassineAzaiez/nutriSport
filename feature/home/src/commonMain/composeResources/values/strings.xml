@@ -1,0 +1,14 @@
+<resources>
+    <string name="error_failed_to_load_products">Failed to load products.</string>
+    <string name="no_products_available">No products available</string>
+    <string name="retry">Retry</string>
+    <string name="discounted_products">Discounted Products</string>
+    <string name="no_new_products">No new products</string>
+    <string name="nothing_here">Nothing here</string>
+    <string name="details_title">Details</string>
+    <string name="select_flavor">Select Flavor</string>
+    <string name="add_to_cart">Add to Cart</string>
+    <string name="adding_to_cart">Adding...</string>
+    <string name="added_to_cart">Added to Cart!</string>
+    <string name="error_user_not_authenticated">User not authenticated</string>
+</resources>
