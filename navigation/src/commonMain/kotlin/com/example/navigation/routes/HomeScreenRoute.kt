@@ -1,0 +1,49 @@
+package com.example.navigation.routes
+
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.ui.Modifier
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.ui.NavDisplay
+import com.example.home.ui.HomeScreen
+import com.example.navigation.Screens
+import com.example.navigation.utils.Navigator
+import org.koin.compose.viewmodel.koinViewModel
+
+
+fun EntryProviderScope<NavKey>.homeEntryProvider(
+    navigator: Navigator,
+    modifier: Modifier = Modifier
+) {
+    entry<Screens.Home>(
+        metadata = NavDisplay.transitionSpec {
+            slideInHorizontally(
+                initialOffsetX = { 300 },
+                animationSpec = tween(300)
+            ) togetherWith fadeOut(tween(200))
+        } + NavDisplay.popTransitionSpec {
+            slideInHorizontally(
+                initialOffsetX = { -300 },
+                animationSpec = tween(300)
+            ) + fadeIn(tween(200)) togetherWith
+                    slideOutHorizontally(
+                        targetOffsetX = { -300 },
+                        animationSpec = tween(300)
+                    ) + fadeOut(tween(200))
+        }
+    ) { _ ->
+        HomeScreen(
+            modifier = modifier,
+            homeViewModel = koinViewModel(),
+            navigateToDetails = { productId ->
+                navigator.navigate(Screens.ProductDetails(productId))
+            }
+        )
+    }
+
+}
