@@ -13,10 +13,13 @@ import kotlin.test.assertNull
 class MappersTest {
 
     @Test
-    fun testCartItemMapperWithNonNullValues() {
+    fun testCartItemMapperWithAllValues() {
         val model = CartItemModel(
             id = "cart_1",
             productId = "prod_100",
+            title = "Whey Protein",
+            thumbnail = "https://example.com/whey.png",
+            priceAtAdd = 29.99,
             flavor = "Chocolate",
             quantity = 2
         )
@@ -24,6 +27,9 @@ class MappersTest {
 
         assertEquals("cart_1", entity.id)
         assertEquals("prod_100", entity.productId)
+        assertEquals("Whey Protein", entity.title)
+        assertEquals("https://example.com/whey.png", entity.thumbnail)
+        assertEquals(29.99, entity.priceAtAdd)
         assertEquals("Chocolate", entity.flavor)
         assertEquals(2, entity.quantity)
 
@@ -32,20 +38,21 @@ class MappersTest {
     }
 
     @Test
-    fun testCartItemMapperWithNullValues() {
+    fun testCartItemMapperWithDefaultValues() {
         val model = CartItemModel(
-            id = "cart_2",
             productId = "prod_200",
-            flavor = null,
-            quantity = 1
+            title = "Creatine",
+            thumbnail = "",
+            priceAtAdd = 0.0
         )
         val entity = model.toEntity()
 
+        assertEquals("", entity.id)
         assertEquals("", entity.flavor)
+        assertEquals(1, entity.quantity)
 
         val restoredModel = entity.toModel()
         assertEquals(model, restoredModel)
-        assertNull(restoredModel.flavor)
     }
 
     @Test
@@ -63,12 +70,6 @@ class MappersTest {
     @Test
     fun testCustomerMapperWithFullDetails() {
         val phoneModel = PhoneNumberModel(dialCode = 33, number = "612345678")
-        val cartItemModel = CartItemModel(
-            id = "c1",
-            productId = "p1",
-            flavor = "Vanilla",
-            quantity = 3
-        )
         val customerModel = CustomerModel(
             id = "cust_1",
             fullName = "John Doe",
@@ -77,7 +78,6 @@ class MappersTest {
             postalCode = 75001,
             address = "123 Main St",
             phoneNumber = phoneModel,
-            cart = listOf(cartItemModel),
             isAdmin = true
         )
 
@@ -91,7 +91,6 @@ class MappersTest {
         assertEquals("123 Main St", entity.address)
         assertEquals(33, entity.phoneNumber.dialCode)
         assertEquals("612345678", entity.phoneNumber.number)
-        assertEquals(1, entity.cart.size)
         assertEquals(true, entity.isAdmin)
 
         val restoredModel = entity.toModel()
@@ -108,7 +107,6 @@ class MappersTest {
             postalCode = null,
             address = null,
             phoneNumber = null,
-            cart = null,
             isAdmin = false
         )
 
@@ -118,7 +116,6 @@ class MappersTest {
         assertEquals(0, entity.postalCode)
         assertEquals("", entity.address)
         assertEquals(PhoneNumberEntity(), entity.phoneNumber)
-        assertEquals(emptyList(), entity.cart)
 
         val restoredModel = entity.toModel()
         assertEquals(customerModel, restoredModel)
@@ -126,6 +123,5 @@ class MappersTest {
         assertNull(restoredModel.postalCode)
         assertNull(restoredModel.address)
         assertNull(restoredModel.phoneNumber)
-        assertNull(restoredModel.cart)
     }
 }

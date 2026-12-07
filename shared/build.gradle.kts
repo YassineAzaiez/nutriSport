@@ -71,6 +71,9 @@ kotlin {
         iosMain.dependencies {
             implementation(libs.ktor.darwin.client)
         }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+        }
         commonMain.dependencies {
 
             implementation(libs.kotlinx.serialization)
