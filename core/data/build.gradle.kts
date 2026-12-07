@@ -1,37 +1,11 @@
 plugins {
-    alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.androidMultiplatformLibrary)
-    alias(libs.plugins.android.lint)
+    alias(libs.plugins.convention.kmp.library)
     alias(libs.plugins.serialization)
 }
 
 kotlin {
     android {
         namespace = "com.example.data"
-        compileSdk {
-            version = release(37)
-        }
-        minSdk = 24
-
-        withHostTestBuilder {
-        }
-
-        withDeviceTestBuilder {
-            sourceSetTreeName = "test"
-        }.configure {
-            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        }
-    }
-
-
-    listOf(
-        iosArm64(),
-        iosSimulatorArm64()
-    ).forEach { iosTarget ->
-        iosTarget.binaries.framework {
-            baseName = "data"
-            isStatic = true
-        }
     }
 
     sourceSets {
@@ -48,32 +22,8 @@ kotlin {
                 api(libs.okio)
             }
         }
-
-        commonTest {
-            dependencies {
-                implementation(libs.kotlin.test)
-            }
-        }
-
-        androidMain {
-            dependencies {
-                implementation(libs.koin.android)
-            }
-        }
-
-        getByName("androidDeviceTest") {
-            dependencies {
-                implementation(libs.androidx.core)
-                implementation(libs.androidx.junit)
-                implementation(libs.androidx.runner)
-            }
-        }
-
-        iosMain {
-            dependencies {
-
-            }
+        androidMain.dependencies {
+            implementation(libs.koin.android)
         }
     }
-
 }

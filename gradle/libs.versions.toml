@@ -61,6 +61,10 @@ appcompat = "1.8.0"
 material = "1.14.0"
 
 [libraries]
+# Gradle plugin artifacts, compile-only dependencies of build-logic
+android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+
 # Compose Multiplatform (JetBrains)
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
@@ -181,6 +185,11 @@ navigation-bundle = [
 ]
 
 [plugins]
+# Convention plugins from build-logic
+convention-kmp-library = { id = "com.example.nutrisport.convention.kmp.library", version = "unspecified" }
+convention-cmp-library = { id = "com.example.nutrisport.convention.cmp.library", version = "unspecified" }
+convention-cmp-feature = { id = "com.example.nutrisport.convention.cmp.feature", version = "unspecified" }
+
 androidApplication = { id = "com.android.application", version.ref = "agp" }
 androidLibrary = { id = "com.android.library", version.ref = "agp" }
 androidMultiplatformLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
