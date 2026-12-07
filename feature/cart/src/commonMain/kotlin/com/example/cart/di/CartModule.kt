@@ -10,7 +10,6 @@ import com.example.cart.domain.usecase.GetCartItemsUseCase
 import com.example.cart.domain.usecase.PlaceOrderUseCase
 import com.example.cart.domain.usecase.RemoveFromCartUseCase
 import com.example.cart.domain.usecase.UpdateCartItemQuantityUseCase
-import com.example.cart.ui.CartStateHolder
 import com.example.cart.ui.CartViewModel
 import com.example.cart.ui.checkout.CheckoutViewModel
 import dev.gitlive.firebase.Firebase
@@ -37,7 +36,6 @@ val cartModule = module {
     factory { CalculateTotalPriceUseCase(get()) }
     factory { PlaceOrderUseCase(get()) }
 
-    single { CartStateHolder() }
     viewModel { CartViewModel(get(), get(), get(), get(), get()) }
     viewModel { (totalPrice: Double) -> CheckoutViewModel(totalPrice, get(), get(), get()) }
 }

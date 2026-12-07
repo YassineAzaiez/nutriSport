@@ -9,6 +9,7 @@ import com.example.data.helpers.fireBaseService.FireBaseServiceApi
 import com.example.data.helpers.fireBaseService.FireBaseApiServiceImp
 import com.example.data.repository.DataStoreCustomerRepository
 import com.example.data.repository.SharedRepositoryImpl
+import com.example.domain.cart.CartStateHolder
 import com.example.domain.repository.CustomerRepository
 import com.example.domain.repository.SharedRepository
 import com.example.domain.usecase.AddToCartUseCase
@@ -34,6 +35,7 @@ val coreDataModule = module {
     }
     single { NutriSportAppPreference(get<DataStore<Preferences>>()) }
     single<CustomerRepository> { DataStoreCustomerRepository(get()) }
+    single { CartStateHolder() }
 
     single<FireBaseServiceApi> {
         FireBaseApiServiceImp(

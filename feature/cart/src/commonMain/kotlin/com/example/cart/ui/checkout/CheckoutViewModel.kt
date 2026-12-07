@@ -4,7 +4,7 @@ import Countries
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.cart.domain.usecase.PlaceOrderUseCase
-import com.example.cart.ui.CartStateHolder
+import com.example.domain.cart.CartStateHolder
 import com.example.data.models.ShippingAddressModel
 import com.example.domain.Result
 import com.example.domain.repository.CustomerRepository

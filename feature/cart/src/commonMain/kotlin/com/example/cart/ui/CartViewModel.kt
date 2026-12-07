@@ -6,6 +6,7 @@ import com.example.cart.domain.usecase.CalculateTotalPriceUseCase
 import com.example.cart.domain.usecase.GetCartItemsUseCase
 import com.example.cart.domain.usecase.RemoveFromCartUseCase
 import com.example.cart.domain.usecase.UpdateCartItemQuantityUseCase
+import com.example.domain.cart.CartStateHolder
 import com.example.domain.Result
 import com.example.domain.retryWithExponentialBackoff
 import kotlinx.coroutines.Job

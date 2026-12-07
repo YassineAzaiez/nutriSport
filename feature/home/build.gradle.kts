@@ -10,7 +10,6 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation(projects.feature.cart)
                 implementation(libs.firebase.firestore)
                 implementation(libs.auth.firebase.kmp)
                 implementation(libs.kotlinx.serialization)

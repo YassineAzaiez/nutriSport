@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.auth.domain.repository.AuthentificationRepository
 import com.example.cart.domain.usecase.GetCartItemsUseCase
-import com.example.cart.ui.CartStateHolder
+import com.example.domain.cart.CartStateHolder
 import com.example.domain.Result
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

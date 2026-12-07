@@ -2,7 +2,7 @@ package com.example.home.ui.productDetails
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.cart.ui.CartStateHolder
+import com.example.domain.cart.CartStateHolder
 import com.example.domain.Result
 import com.example.domain.entities.CartItemEntity
 import com.example.domain.usecase.AddToCartUseCase
