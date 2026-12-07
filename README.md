@@ -99,6 +99,8 @@ nutriSport/
     └── adminPanel/    Product management
 ```
 
+`build-logic/` holds the Gradle convention plugins, and `architectureTest/` the architecture rules.
+
 ## Getting started
 
 ### Local configuration
@@ -116,5 +118,6 @@ These are not committed, so add them before building:
 
 ### Running tests
 
-- Android host tests: `./gradlew :shared:testAndroidHostTest`
+- Android host tests: `./gradlew testAndroidHostTest`
+- Architecture rules: `./gradlew :architectureTest:test`
 - iOS tests: `./gradlew :shared:iosSimulatorArm64Test`

@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform) apply false
     alias(libs.plugins.composeCompiler) apply false
     alias(libs.plugins.kotlinMultiplatform) apply false
+    alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.androidMultiplatformLibrary) apply false
     alias(libs.plugins.serialization) apply false
     alias(libs.plugins.android.lint) apply false
