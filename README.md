@@ -34,10 +34,8 @@ Arrows mean "depends on".
 flowchart TD
     androidApp["androidApp"] --> shared
     iosApp["iosApp (Xcode)"] --> shared
-    shared --> navigation
+    shared --> features
     shared --> core
-    navigation --> features
-    navigation --> core
 
     subgraph features["feature"]
         auth
@@ -86,8 +84,7 @@ flowchart LR
 nutriSport/
 ├── androidApp/        Android entry point
 ├── iosApp/            iOS entry point (Xcode, SwiftUI)
-├── shared/            App root, Koin modules, iOS framework
-├── navigation/        Navigation graph and routes
+├── shared/            App root, navigation, Koin modules, iOS framework
 ├── core/
 │   ├── domain/        Entities, repository contracts, use cases
 │   ├── data/          Firebase access, models, mappers, preferences

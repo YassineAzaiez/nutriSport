@@ -1,4 +1,4 @@
-package com.example.navigation.utils
+package com.example.nutrisport.navigation.utils
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.snapshots.SnapshotStateList
@@ -10,7 +10,7 @@ import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.savedstate.serialization.SavedStateConfiguration
 import com.example.home.domain.enums.BottomBarDestination
-import com.example.navigation.Screens
+import com.example.nutrisport.navigation.Screens
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic

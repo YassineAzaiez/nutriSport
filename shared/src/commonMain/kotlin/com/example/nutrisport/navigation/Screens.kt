@@ -1,4 +1,4 @@
-package com.example.navigation
+package com.example.nutrisport.navigation
 
 import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable

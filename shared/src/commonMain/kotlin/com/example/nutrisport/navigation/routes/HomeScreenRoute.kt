@@ -1,4 +1,4 @@
-package com.example.navigation.routes
+package com.example.nutrisport.navigation.routes
 
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -10,18 +10,17 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.NavDisplay
-import com.example.home.ui.productDetails.ProductDetailsScreen
-import com.example.home.ui.productDetails.ProductDetailsViewModel
-import com.example.navigation.Screens
-import com.example.navigation.utils.Navigator
+import com.example.home.ui.HomeScreen
+import com.example.nutrisport.navigation.Screens
+import com.example.nutrisport.navigation.utils.Navigator
 import org.koin.compose.viewmodel.koinViewModel
-import org.koin.core.parameter.parametersOf
 
-fun EntryProviderScope<NavKey>.productDetailsEntryProvider(
+
+fun EntryProviderScope<NavKey>.homeEntryProvider(
     navigator: Navigator,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
-    entry<Screens.ProductDetails>(
+    entry<Screens.Home>(
         metadata = NavDisplay.transitionSpec {
             slideInHorizontally(
                 initialOffsetX = { 300 },
@@ -37,13 +36,14 @@ fun EntryProviderScope<NavKey>.productDetailsEntryProvider(
                         animationSpec = tween(300)
                     ) + fadeOut(tween(200))
         }
-    ) { key ->
-        val screen = key as Screens.ProductDetails
-        val viewModel: ProductDetailsViewModel = koinViewModel(parameters = { parametersOf(screen.productId) })
-        ProductDetailsScreen(
+    ) { _ ->
+        HomeScreen(
             modifier = modifier,
-            viewModel = viewModel,
-            onGoBack = { navigator.goBack() }
+            homeViewModel = koinViewModel(),
+            navigateToDetails = { productId ->
+                navigator.navigate(Screens.ProductDetails(productId))
+            }
         )
     }
+
 }

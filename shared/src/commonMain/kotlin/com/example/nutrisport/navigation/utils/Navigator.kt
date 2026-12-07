@@ -1,7 +1,7 @@
-package com.example.navigation.utils
+package com.example.nutrisport.navigation.utils
 
 import androidx.navigation3.runtime.NavKey
-import com.example.navigation.Screens
+import com.example.nutrisport.navigation.Screens
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 

@@ -1,4 +1,4 @@
-package com.example.navigation.routes
+package com.example.nutrisport.navigation.routes
 
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -13,8 +13,8 @@ import androidx.navigation3.ui.NavDisplay
 import com.example.adminpanel.ui.adminPanel.AdminPanelScreen
 import com.example.adminpanel.ui.manageProduct.ManageProductScreen
 import com.example.adminpanel.ui.manageProduct.ManageProductViewModel
-import com.example.navigation.Screens
-import com.example.navigation.utils.Navigator
+import com.example.nutrisport.navigation.Screens
+import com.example.nutrisport.navigation.utils.Navigator
 import io.ktor.http.parametersOf
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf

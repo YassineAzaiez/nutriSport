@@ -1,4 +1,4 @@
-package com.example.navigation
+package com.example.nutrisport.navigation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

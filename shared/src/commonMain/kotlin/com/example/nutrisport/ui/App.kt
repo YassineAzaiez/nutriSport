@@ -7,7 +7,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.navigation.AppNavigation
+import com.example.nutrisport.navigation.AppNavigation
 import com.mmk.kmpauth.core.KMPAuth
 import com.mmk.kmpauth.google.google
 import theme.NutriSportTheme

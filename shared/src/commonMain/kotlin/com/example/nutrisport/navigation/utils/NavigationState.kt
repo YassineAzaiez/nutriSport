@@ -1,4 +1,4 @@
-package com.example.navigation.utils
+package com.example.nutrisport.navigation.utils
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect

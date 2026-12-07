@@ -34,7 +34,6 @@ dependencyResolutionManagement {
 include(":androidApp")
 include(":shared")
 include(":feature:auth")
-include(":navigation")
 include(":core:systemDesign")
 
 include(":core:di")

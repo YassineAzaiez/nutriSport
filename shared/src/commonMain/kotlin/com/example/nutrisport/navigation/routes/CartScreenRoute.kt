@@ -1,4 +1,4 @@
-package com.example.navigation.routes
+package com.example.nutrisport.navigation.routes
 
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -10,17 +10,16 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.NavDisplay
-import com.example.cart.ui.checkout.CheckoutScreen
-import com.example.navigation.Screens
-import com.example.navigation.utils.Navigator
+import com.example.cart.ui.CartScreen
+import com.example.nutrisport.navigation.Screens
+import com.example.nutrisport.navigation.utils.Navigator
 import org.koin.compose.viewmodel.koinViewModel
-import org.koin.core.parameter.parametersOf
 
-fun EntryProviderScope<NavKey>.checkoutEntryProvider(
+fun EntryProviderScope<NavKey>.cartEntryProvider(
     navigator: Navigator,
     modifier: Modifier = Modifier,
 ) {
-    entry<Screens.Checkout>(
+    entry<Screens.Cart>(
         metadata = NavDisplay.transitionSpec {
             slideInHorizontally(
                 initialOffsetX = { 300 },
@@ -36,14 +35,12 @@ fun EntryProviderScope<NavKey>.checkoutEntryProvider(
                         animationSpec = tween(300)
                     ) + fadeOut(tween(200))
         }
-    ) { route ->
-        CheckoutScreen(
+    ) { _ ->
+        CartScreen(
             modifier = modifier,
-            viewModel = koinViewModel(parameters = { parametersOf(route.totalPrice) }),
-            onGoBack = { navigator.goBack() },
-            onOrderPlaced = {
-                navigator.resetStacks()
-                navigator.navigate(Screens.Home)
+            cartViewModel = koinViewModel(),
+            onCheckoutClick = { totalPrice ->
+                navigator.navigate(Screens.Checkout(totalPrice = totalPrice))
             },
         )
     }

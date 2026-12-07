@@ -1,4 +1,4 @@
-package com.example.navigation.routes
+package com.example.nutrisport.navigation.routes
 
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -10,13 +10,16 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.NavDisplay
-import com.example.navigation.Screens
-import com.example.profile.ui.ProfileScreen
+import com.example.auth.ui.screens.AuthScreen
+import com.example.nutrisport.navigation.Screens
+import org.koin.compose.viewmodel.koinViewModel
 
-fun EntryProviderScope<NavKey>.profileEntryProvider(
-    modifier: Modifier = Modifier
+fun EntryProviderScope<NavKey>.authEntryProvider(
+    modifier: Modifier = Modifier,
 ) {
-    entry<Screens.Profile>(
+
+
+    entry<Screens.Auth>(
         metadata = NavDisplay.transitionSpec {
             slideInHorizontally(
                 initialOffsetX = { 300 },
@@ -33,7 +36,11 @@ fun EntryProviderScope<NavKey>.profileEntryProvider(
                     ) + fadeOut(tween(200))
         }
     ) { _ ->
-        ProfileScreen(modifier)
-    }
+        AuthScreen(
+            modifier = modifier,
+            viewModel = koinViewModel(),
 
+        )
+
+    }
 }
