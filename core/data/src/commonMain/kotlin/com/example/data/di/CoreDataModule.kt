@@ -7,7 +7,9 @@ import com.example.data.dataSource.SharedDataSource
 import com.example.data.dataSource.SharedDataSourceImp
 import com.example.data.helpers.fireBaseService.FireBaseServiceApi
 import com.example.data.helpers.fireBaseService.FireBaseApiServiceImp
+import com.example.data.repository.DataStoreCustomerRepository
 import com.example.data.repository.SharedRepositoryImpl
+import com.example.domain.repository.CustomerRepository
 import com.example.domain.repository.SharedRepository
 import com.example.domain.usecase.AddToCartUseCase
 import com.example.domain.usecase.GetProductByIdUseCase
@@ -31,6 +33,7 @@ val coreDataModule = module {
         Firebase.auth
     }
     single { NutriSportAppPreference(get<DataStore<Preferences>>()) }
+    single<CustomerRepository> { DataStoreCustomerRepository(get()) }
 
     single<FireBaseServiceApi> {
         FireBaseApiServiceImp(

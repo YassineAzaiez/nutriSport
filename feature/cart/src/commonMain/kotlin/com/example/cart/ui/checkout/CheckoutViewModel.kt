@@ -7,7 +7,7 @@ import com.example.cart.domain.usecase.PlaceOrderUseCase
 import com.example.cart.ui.CartStateHolder
 import com.example.data.models.ShippingAddressModel
 import com.example.domain.Result
-import com.example.profile.domain.repository.ProfileRepository
+import com.example.domain.repository.CustomerRepository
 import components.nutriSportForm.NutriSportFromState
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,7 +30,7 @@ sealed interface CheckoutUiEvent {
 class CheckoutViewModel(
     private val totalPrice: Double,
     private val placeOrderUseCase: PlaceOrderUseCase,
-    private val profileRepository: ProfileRepository,
+    private val customerRepository: CustomerRepository,
     private val cartStateHolder: CartStateHolder,
 ) : ViewModel() {
 
@@ -48,7 +48,7 @@ class CheckoutViewModel(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
 
-            profileRepository.user
+            customerRepository.user
                 .onEach { user ->
                     if (user != null) {
                         val isInitialLoad = _uiState.value.user == null
