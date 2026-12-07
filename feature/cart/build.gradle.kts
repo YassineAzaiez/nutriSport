@@ -10,7 +10,6 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation(projects.feature.adminPanel)
                 implementation(projects.feature.profile)
                 implementation(libs.messagebar.kmp)
                 implementation(libs.firebase.firestore)

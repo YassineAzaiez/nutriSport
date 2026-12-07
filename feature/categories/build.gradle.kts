@@ -10,7 +10,6 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation(projects.feature.adminPanel)
                 implementation(libs.kotlinx.serialization)
             }
         }
