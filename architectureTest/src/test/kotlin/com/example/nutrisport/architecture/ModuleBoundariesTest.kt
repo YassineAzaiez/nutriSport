@@ -1,65 +1,31 @@
 package com.example.nutrisport.architecture
 
-import java.io.File
 import kotlin.test.Test
 
-/** Which modules may know about which. */
+/** The project against the structure and module rules. */
 class ModuleBoundariesTest {
 
-    private val featureNames = File(projectRoot, "feature").listFiles().orEmpty()
-        .filter { File(it, "build.gradle.kts").isFile }
-        .map { it.name }
-
-    // Packages are the lower-cased module name, e.g. feature/adminPanel -> com.example.adminpanel
-    private val featurePackages = featureNames.map { "com.example.${it.lowercase()}." }
-
-    private val featureDependency = Regex("""projects\.feature\.|["']:feature:""")
-
-    private fun File.declaresFeature(): Boolean =
-        readLines().any { !it.trimStart().startsWith("//") && featureDependency.containsMatchIn(it) }
+    @Test
+    fun `features only contain known folders`() = assertNoViolations(
+        "Use data, domain, ui, di or utils under com/example/<feature>/:",
+        Rules.unknownFeatureFolders(projectSources),
+    )
 
     @Test
-    fun `features do not import other features`() {
-        val violations = productionFiles { it.relativePath.startsWith("/feature/") }.flatMap { file ->
-            val own = "com.example.${file.relativePath.split('/')[2].lowercase()}."
-            file.importNames
-                .filter { import -> featurePackages.any { it != own && import.startsWith(it) } }
-                .map { "${file.relativePath} imports $it" }
-        }
-        assertNoViolations("A feature must not use another feature:", violations)
-    }
+    fun `packages match folders`() = assertNoViolations(
+        "A package must match its folder:",
+        Rules.packagesNotMatchingFolders(projectSources),
+    )
 
     @Test
-    fun `features do not declare dependencies on other features`() {
-        assertNoViolations(
-            "A feature build file must not declare another feature:",
-            buildFiles("feature")
-                .filter { it.declaresFeature() }
-                .map { it.relativeTo(projectRoot).invariantSeparatorsPath },
-        )
-    }
+    fun `features and core do not import other features`() = assertNoViolations(
+        "A module must not use a feature other than itself:",
+        Rules.featureImports(projectSources, featureModules),
+    )
 
     @Test
-    fun `core does not import features`() {
-        productionFiles { it.relativePath.startsWith("/core/") }
-            .assertNoImports("core must not use a feature:") { import ->
-                featurePackages.any { import.startsWith(it) }
-            }
-    }
-
-    @Test
-    fun `core does not declare dependencies on features`() {
-        assertNoViolations(
-            "A core build file must not declare a feature:",
-            buildFiles("core")
-                .filter { it.declaresFeature() }
-                .map { it.relativeTo(projectRoot).invariantSeparatorsPath },
-        )
-    }
-
-    @Test
-    fun `design system does not import the data layer`() {
-        productionFiles { it.relativePath.startsWith("/core/systemDesign/") }
-            .assertNoImports("UI components must not know how data is stored:") { it.isAppLayer("data") }
-    }
+    fun `features and core do not declare dependencies on features`() = assertNoViolations(
+        "A feature or core build file must not declare a feature:",
+        Rules.buildFilesDeclaringFeatures(buildFiles("feature") + buildFiles("core")),
+    )
 }

@@ -4,85 +4,55 @@ import org.junit.Ignore
 import kotlin.test.Test
 
 /**
- * Clean Architecture dependency rule (data and ui depend on domain, never the reverse),
- * plus Google's recommendations for repositories, ViewModels and module visibility.
+ * The project against the Clean Architecture dependency rule (data and ui depend on domain,
+ * never the reverse), plus Google's recommendations for repositories, ViewModels and
+ * module visibility.
  *
  * A rule the code does not meet yet is ignored with the reason. Fix the code and remove
  * the annotation; do not loosen the rule.
  */
 class LayerRulesTest {
 
-    private val domainFiles get() = productionFiles { "domain" in it.folders }
-    private val uiFiles get() = productionFiles { "ui" in it.folders }
-
-    private val domainForbiddenLibraries = listOf(
-        "android.", "androidx.", "org.jetbrains.compose.", "dev.gitlive.",
-        "com.mmk.", "io.ktor.", "org.koin.",
+    @Test
+    fun `domain does not import ui or data`() = assertNoViolations(
+        "domain must not depend on outer layers:",
+        Rules.domainImportingOuterLayers(projectSources),
     )
 
     @Test
-    fun `domain does not import the ui layer`() {
-        domainFiles.assertNoImports("domain must not depend on ui:") { it.isAppLayer("ui") }
-    }
+    fun `domain does not import frameworks`() = assertNoViolations(
+        "domain must be plain Kotlin:",
+        Rules.domainImportingFrameworks(projectSources),
+    )
 
     @Test
-    fun `domain does not import the data layer`() {
-        domainFiles.assertNoImports("domain must not depend on data:") { it.isAppLayer("data") }
-    }
+    fun `only data and di use the data layer`() = assertNoViolations(
+        "Use domain types and repository interfaces instead:",
+        Rules.dataUsedOutsideDataAndDi(projectSources),
+    )
 
     @Test
-    fun `domain does not import frameworks`() {
-        domainFiles.assertNoImports("domain must be plain Kotlin:") { import ->
-            domainForbiddenLibraries.any { import.startsWith(it) }
-        }
-    }
+    fun `ui does not import Firebase`() = assertNoViolations(
+        "ui must not depend on Firebase:",
+        Rules.firebaseInUi(projectSources),
+    )
 
     @Test
-    fun `ui does not import the data layer`() {
-        uiFiles.assertNoImports("ui must use domain types, not data types:") { it.isAppLayer("data") }
-    }
+    fun `ViewModels do not depend on Context or Application`() = assertNoViolations(
+        "ViewModels must not hold Android objects:",
+        Rules.viewModelsUsingAndroidObjects(projectSources),
+    )
 
     @Test
-    fun `ui does not import Firebase`() {
-        uiFiles.assertNoImports("ui must not depend on Firebase:") { it.startsWith("dev.gitlive.") }
-    }
-
-    @Test
-    fun `only the data layer and DI use data sources`() {
-        productionFiles { "data" !in it.folders && "di" !in it.folders }
-            .assertNoImports("Data is reached through repositories:") { it.endsWith("DataSource") }
-    }
-
-    @Test
-    fun `ViewModels do not depend on Context or Application`() {
-        productionFiles { it.relativePath.endsWith("ViewModel.kt") }
-            .assertNoImports("ViewModels must not hold Android objects:") {
-                it == "android.content.Context" ||
-                    it == "android.app.Application" ||
-                    it == "androidx.lifecycle.AndroidViewModel"
-            }
-    }
+    fun `implementations in data are internal`() = assertNoViolations(
+        "Modules expose interfaces, not implementations:",
+        Rules.publicImplementationsInData(projectSources),
+    )
 
     @Ignore("Waiting for the cart badge rework: CartStateHolder")
     @Test
-    fun `domain holds no mutable state`() {
-        val violations = domainFiles
-            .filter { file ->
-                file.importNames.any { it.startsWith("kotlinx.coroutines.flow.Mutable") } ||
-                    file.classes().any { declared -> declared.properties().any { it.isVar } }
-            }
-            .map { it.relativePath }
-        assertNoViolations("State belongs in the data or ui layer:", violations)
-    }
-
-    @Test
-    fun `data source and repository implementations are internal`() {
-        val implementationName = Regex("(DataSource|Repository)(Imp|Impl)?$")
-        val violations = productionFiles { "data" in it.folders }.flatMap { file ->
-            file.classes()
-                .filter { implementationName.containsMatchIn(it.name) && !it.hasInternalModifier }
-                .map { "${file.relativePath}: ${it.name}" }
-        }
-        assertNoViolations("Modules expose interfaces, not implementations:", violations)
-    }
+    fun `domain holds no mutable state`() = assertNoViolations(
+        "State belongs in the data or ui layer:",
+        Rules.mutableStateInDomain(projectSources),
+    )
 }

@@ -4,7 +4,7 @@ import com.example.home.data.dataSource.HomeDataSource
 import com.example.home.data.dataSource.HomeDataSourceImp
 import com.example.home.data.repository.HomeRepositoryImpl
 import com.example.home.domain.repository.HomeRepository
-import com.example.home.ui.HomeViewModel
+import com.example.home.ui.home.HomeViewModel
 import com.example.home.ui.productDetails.ProductDetailsViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module

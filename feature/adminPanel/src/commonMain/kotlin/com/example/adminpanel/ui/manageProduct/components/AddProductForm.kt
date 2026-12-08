@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.example.adminpanel.ui.manageProduct.uiState.NewProductState
 import com.example.domain.enums.ProductCategory
 import components.CustomTextField
-import components.ImagePicker
+import com.example.adminpanel.ui.manageProduct.components.ImagePicker
 import components.NutriSportButton
 import nutrisport.feature.adminpanel.generated.resources.Res
 import nutrisport.feature.adminpanel.generated.resources.add_product_button

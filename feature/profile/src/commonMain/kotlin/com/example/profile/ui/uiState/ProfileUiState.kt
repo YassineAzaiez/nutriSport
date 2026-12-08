@@ -1,6 +1,6 @@
 package com.example.profile.ui.uiState
 
-import Countries
+import enums.Countries
 import com.example.domain.entities.CustomerEntity
 import components.nutriSportForm.NutriSportFromState
 

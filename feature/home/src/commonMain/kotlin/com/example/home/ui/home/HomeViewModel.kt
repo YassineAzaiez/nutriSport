@@ -1,12 +1,12 @@
-package com.example.home.ui
+package com.example.home.ui.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.domain.Result
 import com.example.domain.entities.Product
 import com.example.home.domain.repository.HomeRepository
-import com.example.home.ui.homeState.HomeUiState
-import com.example.home.ui.homeState.SectionState
+import com.example.home.ui.home.homeState.HomeUiState
+import com.example.home.ui.home.homeState.SectionState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

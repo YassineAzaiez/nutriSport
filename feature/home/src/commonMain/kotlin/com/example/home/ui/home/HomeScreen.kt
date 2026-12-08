@@ -1,4 +1,4 @@
-package com.example.home.ui
+package com.example.home.ui.home
 
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
@@ -35,7 +35,7 @@ import androidx.compose.ui.util.lerp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.domain.entities.Product
 import com.example.home.ui.components.MainProductCard
-import com.example.home.ui.homeState.HomeUiState
+import com.example.home.ui.home.homeState.HomeUiState
 import components.ErrorCard
 import components.ProductCard
 import nutrisport.feature.home.generated.resources.Res as HomeRes
