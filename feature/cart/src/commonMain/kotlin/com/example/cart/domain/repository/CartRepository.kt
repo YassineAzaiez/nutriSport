@@ -1,8 +1,8 @@
 package com.example.cart.domain.repository
 
-import com.example.domain.entities.ShippingAddress
-import com.example.domain.entities.CartItemEntity
 import com.example.domain.Result
+import com.example.domain.entities.CartItemEntity
+import com.example.domain.entities.ShippingAddress
 
 interface CartRepository {
     suspend fun getCartItems(): Result<List<CartItemEntity>>
@@ -11,9 +11,5 @@ interface CartRepository {
     suspend fun updateQuantity(cartItemId: String, newQuantity: Int): Result<Unit>
     suspend fun clearCart(): Result<Unit>
     suspend fun calculateTotalPrice(): Result<Double>
-    suspend fun placeOrder(
-        paymentMethod: String,
-        totalPrice: Double,
-        shippingAddress: ShippingAddress,
-    ): Result<Unit>
+    suspend fun placeOrder(paymentMethod: String, totalPrice: Double, shippingAddress: ShippingAddress): Result<Unit>
 }

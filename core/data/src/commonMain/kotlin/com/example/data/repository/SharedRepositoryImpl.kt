@@ -12,24 +12,21 @@ import dev.gitlive.firebase.auth.FirebaseAuth
 
 internal class SharedRepositoryImpl(
     private val sharedDataSource: SharedDataSource,
-    private val firebaseAuth: FirebaseAuth,
+    private val firebaseAuth: FirebaseAuth
 ) : SharedRepository {
 
-    override suspend fun getProductById(id: String): Result<Product> {
-        return when (val result = sharedDataSource.getProductById(id).toDomainResult()) {
+    override suspend fun getProductById(id: String): Result<Product> =
+        when (val result = sharedDataSource.getProductById(id).toDomainResult()) {
             is Result.Success -> Result.Success(result.data.toEntity())
             is Result.Error -> result
         }
-    }
 
-    override suspend fun getProducts(query: String?, category: String?): Result<List<Product>> {
-        return when (val result = sharedDataSource.getProducts(query, category).toDomainResult()) {
+    override suspend fun getProducts(query: String?, category: String?): Result<List<Product>> =
+        when (val result = sharedDataSource.getProducts(query, category).toDomainResult()) {
             is Result.Success -> Result.Success(result.data.map { it.toEntity() })
             is Result.Error -> result
         }
-    }
 
-    override suspend fun addToCart(cartItem: CartItemEntity): Result<Unit> {
-        return sharedDataSource.addToCart(firebaseAuth.currentUser?.uid ?: "", cartItem.toModel()).toDomainResult()
-    }
+    override suspend fun addToCart(cartItem: CartItemEntity): Result<Unit> =
+        sharedDataSource.addToCart(firebaseAuth.currentUser?.uid ?: "", cartItem.toModel()).toDomainResult()
 }

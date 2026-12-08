@@ -11,10 +11,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.TextUnit
 
 @Composable
-fun ErrorCard(
-    modifier: Modifier = Modifier,
-    message: String,
-) {
+fun ErrorCard(modifier: Modifier = Modifier, message: String) {
     Box(
         modifier = modifier,
         contentAlignment = Alignment.Center

@@ -5,8 +5,8 @@ import androidx.datastore.preferences.core.Preferences
 import com.example.data.appPreferences.NutriSportAppPreference
 import com.example.data.dataSource.SharedDataSource
 import com.example.data.dataSource.SharedDataSourceImp
-import com.example.data.helpers.fireBaseService.FireBaseServiceApi
 import com.example.data.helpers.fireBaseService.FireBaseApiServiceImp
+import com.example.data.helpers.fireBaseService.FireBaseServiceApi
 import com.example.data.repository.DataStoreCustomerRepository
 import com.example.data.repository.SharedRepositoryImpl
 import com.example.domain.cart.CartStateHolder
@@ -39,7 +39,7 @@ val coreDataModule = module {
 
     single<FireBaseServiceApi> {
         FireBaseApiServiceImp(
-            firestoreDBInstance = get(),
+            firestoreDBInstance = get()
         )
     }
 
@@ -53,5 +53,4 @@ val coreDataModule = module {
     factory { GetProductByIdUseCase(get()) }
     factory { GetProductsUseCase(get()) }
     factory { AddToCartUseCase(get()) }
-
 }

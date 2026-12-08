@@ -17,18 +17,14 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import nutrisport.feature.auth.generated.resources.Res as AuthRes
 import nutrisport.feature.auth.generated.resources.error_network_unavailable
 import nutrisport.feature.auth.generated.resources.error_sign_in_canceled
 import nutrisport.feature.auth.generated.resources.error_unknown
 import nutrisport.feature.auth.generated.resources.sign_in_successful
 import resource.UiText
 
-import nutrisport.feature.auth.generated.resources.Res as AuthRes
-
-
-class AuthViewModel(
-    private val authentificationRepository: AuthentificationRepository,
-) : ViewModel() {
+class AuthViewModel(private val authentificationRepository: AuthentificationRepository) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AuthUiState())
     val uiState: StateFlow<AuthUiState> = _uiState.asStateFlow()
@@ -48,7 +44,6 @@ class AuthViewModel(
     }
 
     fun onGoogleSignInResult(result: kotlin.Result<KMPAuthUser>) {
-
         viewModelScope.launch {
             result.onSuccess { kmpUser ->
                 createCustomer(kmpUser.toAuthUser())
@@ -69,7 +64,6 @@ class AuthViewModel(
         }
     }
 
-
     private fun createCustomer(user: AuthUser) {
         viewModelScope.launch {
             onLoadingStarted(true)
@@ -80,7 +74,6 @@ class AuthViewModel(
                             UiText.Resource(AuthRes.string.sign_in_successful)
                         )
                     )
-
                 }
 
                 is Result.Error -> {

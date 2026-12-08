@@ -6,5 +6,5 @@ import resource.UiText
 data class CartUiState(
     val cartItems: List<CartItemEntity> = emptyList(),
     val isLoading: Boolean = false,
-    val error: UiText? = null,
+    val error: UiText? = null
 )

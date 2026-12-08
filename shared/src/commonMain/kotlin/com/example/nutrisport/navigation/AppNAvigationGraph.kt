@@ -31,11 +31,11 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.example.home.domain.enums.CustomDrawerState
-import com.example.home.ui.model.DrawerItem
 import com.example.home.domain.enums.isOpened
 import com.example.home.domain.enums.toggle
 import com.example.home.ui.components.AppBottomBar
 import com.example.home.ui.components.CustomDrawer
+import com.example.home.ui.model.DrawerItem
 import com.example.nutrisport.navigation.routes.adminPanelEntryProvider
 import com.example.nutrisport.navigation.routes.authEntryProvider
 import com.example.nutrisport.navigation.routes.cartEntryProvider
@@ -44,8 +44,8 @@ import com.example.nutrisport.navigation.routes.categoryProductsEntryProvider
 import com.example.nutrisport.navigation.routes.checkoutEntryProvider
 import com.example.nutrisport.navigation.routes.homeEntryProvider
 import com.example.nutrisport.navigation.routes.manageProductEntryProvider
-import com.example.nutrisport.navigation.routes.profileEntryProvider
 import com.example.nutrisport.navigation.routes.productDetailsEntryProvider
+import com.example.nutrisport.navigation.routes.profileEntryProvider
 import com.example.nutrisport.navigation.utils.NavigationState
 import com.example.nutrisport.navigation.utils.Navigator
 import com.example.nutrisport.navigation.utils.bottomBarDestination
@@ -62,10 +62,7 @@ import org.koin.compose.viewmodel.koinViewModel
 import utils.noRippleClickable
 
 @Composable
-fun AppNavigation(
-    modifier: Modifier = Modifier,
-    appViewModel: AppViewModel = koinViewModel(),
-) {
+fun AppNavigation(modifier: Modifier = Modifier, appViewModel: AppViewModel = koinViewModel()) {
     val isLoggedIn by appViewModel.isLoggedIn.collectAsStateWithLifecycle()
     val hasItems by appViewModel.hasItems.collectAsStateWithLifecycle()
 
@@ -73,7 +70,7 @@ fun AppNavigation(
         isLoggedIn = isLoggedIn,
         hasItems = hasItems,
         onLogoutClicked = { appViewModel.logOut() },
-        modifier = modifier,
+        modifier = modifier
     )
 }
 
@@ -83,7 +80,7 @@ private fun AppNavigationContent(
     isLoggedIn: Boolean?,
     hasItems: Boolean,
     onLogoutClicked: () -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     if (isLoggedIn == null) {
         Box(
@@ -98,7 +95,7 @@ private fun AppNavigationContent(
 
     val navigationState = rememberNavigationState(
         startRoute = startRoute,
-        topLevelRoutes = topLevelDestination,
+        topLevelRoutes = topLevelDestination
     )
     val navigator = remember(navigationState) { Navigator(navigationState) }
 
@@ -126,7 +123,7 @@ private fun AppNavigationContent(
     val drawerProgress = animateFloatAsState(
         targetValue = if (drawerState.isOpened()) 1f else 0f,
         animationSpec = tween(durationMillis = 300),
-        label = "drawerProgress",
+        label = "drawerProgress"
     )
 
     val surface = MaterialTheme.colorScheme.surface
@@ -145,13 +142,11 @@ private fun AppNavigationContent(
         previousLoggedIn = isLoggedIn
     }
 
-
     Box(
         modifier = modifier
             .fillMaxSize()
             .background(background)
     ) {
-
         Box(modifier = Modifier.systemBarsPadding()) {
             CustomDrawer { drawerItem ->
                 when (drawerItem) {
@@ -220,13 +215,13 @@ private fun AppNavigationContent(
                                 } else {
                                     drawerState = drawerState.toggle()
                                 }
-                            },
+                            }
                         )
                     }
                 },
 
                 containerColor = Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.onBackground,
+                contentColor = MaterialTheme.colorScheme.onBackground
             ) { innerPadding ->
                 NavigationHost(
                     modifier = Modifier
@@ -234,7 +229,7 @@ private fun AppNavigationContent(
                         .consumeWindowInsets(innerPadding),
                     navigationState = navigationState,
                     navigator = navigator,
-                    entryProvider = entryProvider,
+                    entryProvider = entryProvider
                 )
             }
             if (drawerState.isOpened()) {
@@ -245,7 +240,6 @@ private fun AppNavigationContent(
                 )
             }
         }
-
     }
 }
 
@@ -254,13 +248,13 @@ private fun NavigationHost(
     navigationState: NavigationState,
     navigator: Navigator,
     entryProvider: (NavKey) -> NavEntry<NavKey>,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     val entries = navigationState.toEntries(entryProvider)
 
     NavDisplay(
         modifier = modifier.fillMaxSize(),
         entries = entries,
-        onBack = { navigator.goBack() },
+        onBack = { navigator.goBack() }
     )
 }

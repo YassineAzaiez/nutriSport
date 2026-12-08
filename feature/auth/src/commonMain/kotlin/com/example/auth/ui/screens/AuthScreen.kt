@@ -3,7 +3,6 @@ package com.example.auth.ui.screens
 import ContentWithMessageBar
 import MessageBarPosition
 import MessageBarState
-import rememberMessageBarState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -32,20 +31,16 @@ import com.example.auth.ui.screens.uiState.AuthUiState
 import com.mmk.kmpauth.core.SignInState
 import com.mmk.kmpauth.google.rememberGoogleAuthState
 import kotlinx.coroutines.flow.collectLatest
+import nutrisport.core.systemdesign.generated.resources.Res as SharedRes
 import nutrisport.core.systemdesign.generated.resources.app_name
 import nutrisport.feature.auth.generated.resources.Res as AuthRes
-import nutrisport.core.systemdesign.generated.resources.Res as SharedRes
 import nutrisport.feature.auth.generated.resources.sign_in_text
 import org.jetbrains.compose.resources.stringResource
+import rememberMessageBarState
 import theme.NutriSportTheme
 
-
 @Composable
-fun AuthScreen(
-    modifier: Modifier,
-    viewModel: AuthViewModel,
-) {
-
+fun AuthScreen(modifier: Modifier, viewModel: AuthViewModel) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val messageBarState = rememberMessageBarState()
     val googleSignIn = rememberGoogleAuthState(onResult = viewModel::onGoogleSignInResult)
@@ -53,7 +48,6 @@ fun AuthScreen(
         viewModel.uiEvent.collectLatest { event ->
             when (event) {
                 is AuthUiEvent.ShowSuccess -> {
-
                 }
 
                 is AuthUiEvent.ShowError -> {
@@ -70,7 +64,6 @@ fun AuthScreen(
     )
 }
 
-
 @Composable
 private fun AuthContent(
     modifier: Modifier = Modifier,
@@ -78,7 +71,6 @@ private fun AuthContent(
     messageBarState: MessageBarState,
     googleSignIn: SignInState
 ) {
-
     ContentWithMessageBar(
         modifier = modifier,
         messageBarState = messageBarState,
@@ -86,7 +78,7 @@ private fun AuthContent(
         successContainerColor = NutriSportTheme.extraColors.brandYellow,
         successContentColor = MaterialTheme.colorScheme.secondary,
         errorContainerColor = MaterialTheme.colorScheme.error,
-        errorContentColor = MaterialTheme.colorScheme.onSecondary,
+        errorContentColor = MaterialTheme.colorScheme.onSecondary
     ) {
         Column(
             modifier = Modifier.fillMaxSize().padding(24.dp),
@@ -112,7 +104,8 @@ private fun AuthContent(
             }
 
             GoogleButton(
-                modifier = Modifier.fillMaxWidth(), loading = uiState.isLoading
+                modifier = Modifier.fillMaxWidth(),
+                loading = uiState.isLoading
             ) {
                 googleSignIn.launch()
             }

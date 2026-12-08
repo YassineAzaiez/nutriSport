@@ -10,7 +10,7 @@ data class ShippingAddressModel(
     val city: String? = null,
     val postalCode: Int? = null,
     val address: String? = null,
-    val phoneNumber: String = "",
+    val phoneNumber: String = ""
 )
 
 @Serializable
@@ -22,5 +22,5 @@ data class OrderModel(
     val paymentMethod: String = "",
     val shippingAddress: ShippingAddressModel = ShippingAddressModel(),
     val status: String = "Pending",
-    val createdAt: Long = 0L,
+    val createdAt: Long = 0L
 )

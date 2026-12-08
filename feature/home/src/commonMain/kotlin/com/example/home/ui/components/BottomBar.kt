@@ -27,7 +27,7 @@ fun AppBottomBar(
     modifier: Modifier = Modifier,
     currentDestination: BottomBarDestination,
     hasItems: Boolean = false,
-    onNavigateToDestination: (BottomBarDestination) -> Unit,
+    onNavigateToDestination: (BottomBarDestination) -> Unit
 ) {
     Row(
         modifier = modifier

@@ -18,16 +18,17 @@ import org.jetbrains.compose.resources.painterResource
 import resource.Resource
 
 @Composable
-fun ProductPriceAndWeightRow(
-    modifier: Modifier = Modifier,
-    category: String,
-    weight: Int?,
-    price: Double,
-) {
+fun ProductPriceAndWeightRow(modifier: Modifier = Modifier, category: String, weight: Int?, price: Double) {
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = if (category != ProductCategory.Accessories.name) Arrangement.SpaceBetween else Arrangement.End
+        horizontalArrangement = if (category !=
+            ProductCategory.Accessories.name
+        ) {
+            Arrangement.SpaceBetween
+        } else {
+            Arrangement.End
+        }
     ) {
         if (category != ProductCategory.Accessories.name) {
             Row(

@@ -33,7 +33,6 @@ import nutrisport.core.systemdesign.generated.resources.vertical_menu
 import nutrisport.core.systemdesign.generated.resources.warning
 import nutrisport.core.systemdesign.generated.resources.weight
 
-
 object Resource {
     object Icon {
         val Plus = Res.drawable.plus

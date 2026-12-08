@@ -72,10 +72,6 @@ kotlin {
             api(libs.bundles.settings.bundle)
             api(libs.bundles.firebase.bundle)
             api(libs.kmp.notifier)
-
-
-
         }
     }
-
 }

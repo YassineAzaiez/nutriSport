@@ -6,7 +6,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-
 val Yellowish = Color(0xFFEEFF00)
 val YellowishMuted = Color(0xFFD4E600)
 val Orange = Color(0xFFF24C00)
@@ -26,7 +25,6 @@ val GrayDark = Color(0xFF222222)
 val GraySurfaceVariant = Color(0xFF2A2A2A)
 val GrayDarkest = Color(0xFF121212)
 
-
 val CategoryYellow = Color(0xFFFFC738)
 val CategoryBlue = Color(0xFF38B3FF)
 val CategoryGreen = Color(0xFF19D109)
@@ -45,8 +43,6 @@ data class NutriSportCategoriesColors(
 )
 
 val LocalNutriSportCategoriesColors = staticCompositionLocalOf { NutriSportCategoriesColors() }
-
-
 
 val LightColorScheme = lightColorScheme(
     primary = Orange,

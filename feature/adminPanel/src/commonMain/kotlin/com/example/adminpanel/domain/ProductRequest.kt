@@ -15,5 +15,5 @@ data class ProductRequest(
     val price: Double,
     val isPopular: Boolean,
     val isDiscounted: Boolean,
-    val isNew: Boolean,
+    val isNew: Boolean
 )

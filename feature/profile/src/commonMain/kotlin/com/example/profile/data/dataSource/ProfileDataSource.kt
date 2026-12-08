@@ -1,7 +1,7 @@
 package com.example.profile.data.dataSource
 
-import com.example.data.models.CustomerModel
 import com.example.data.helpers.ApiResult
+import com.example.data.models.CustomerModel
 
 interface ProfileDataSource {
     suspend fun getProfile(id: String): ApiResult<CustomerModel>

@@ -1,6 +1,5 @@
 package components.nutriSportDialogs
 
-import enums.Countries
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -21,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import components.CustomTextField
 import components.ErrorCard
+import enums.Countries
 import nutrisport.core.systemdesign.generated.resources.Res
 import nutrisport.core.systemdesign.generated.resources.cancel_text
 import nutrisport.core.systemdesign.generated.resources.confirm_text
@@ -36,8 +36,6 @@ fun CountryPickerDialog(
     onConfirmClick: (Countries) -> Unit,
     state: CountryPickerState = rememberCountryPickerState(initialCountry = country)
 ) {
-
-
     AlertDialog(
         containerColor = MaterialTheme.colorScheme.surface,
         title = {
@@ -56,7 +54,6 @@ fun CountryPickerDialog(
                     value = state.searchQuery,
                     onValueChange = { query ->
                         state.updateSearchQuery(query)
-
                     },
                     placeholder = "Dial Code"
                 )
@@ -77,11 +74,12 @@ fun CountryPickerDialog(
                             )
                         }
                     }
-                } else
+                } else {
                     ErrorCard(
                         modifier = Modifier.fillMaxSize(),
                         message = stringResource(Res.string.dial_code_not_found_text)
                     )
+                }
             }
         },
         onDismissRequest = onDismiss,

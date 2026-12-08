@@ -3,7 +3,6 @@ package com.example.profile.ui
 import ContentWithMessageBar
 import MessageBarPosition
 import MessageBarState
-import rememberMessageBarState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,14 +22,12 @@ import components.nutriSportDialogs.CountryPickerDialog
 import components.nutriSportForm.ProfileForm
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.compose.viewmodel.koinViewModel
+import rememberMessageBarState
 import resource.Resource
 import theme.NutriSportTheme
 
 @Composable
-fun ProfileScreen(
-    modifier: Modifier = Modifier,
-    viewModel: ProfileViewModel = koinViewModel(),
-) {
+fun ProfileScreen(modifier: Modifier = Modifier, viewModel: ProfileViewModel = koinViewModel()) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val messageBarState = rememberMessageBarState()
 
@@ -40,6 +37,7 @@ fun ProfileScreen(
                 is ProfileUiEvent.ShowSuccess -> {
                     messageBarState.addSuccess(event.message.asString())
                 }
+
                 is ProfileUiEvent.ShowError -> {
                     messageBarState.addError(event.message.asString())
                 }
@@ -51,7 +49,7 @@ fun ProfileScreen(
         modifier = modifier,
         uiState = uiState,
         messageBarState = messageBarState,
-        onAction = viewModel::onAction,
+        onAction = viewModel::onAction
     )
 }
 
@@ -60,7 +58,7 @@ private fun ProfileScreenContent(
     modifier: Modifier = Modifier,
     uiState: ProfileUiState,
     messageBarState: MessageBarState,
-    onAction: (ProfileUiAction) -> Unit,
+    onAction: (ProfileUiAction) -> Unit
 ) {
     ContentWithMessageBar(
         messageBarState = messageBarState,
@@ -69,7 +67,7 @@ private fun ProfileScreenContent(
         successContainerColor = NutriSportTheme.extraColors.brandYellow,
         successContentColor = MaterialTheme.colorScheme.secondary,
         errorContainerColor = MaterialTheme.colorScheme.error,
-        errorContentColor = MaterialTheme.colorScheme.onSecondary,
+        errorContentColor = MaterialTheme.colorScheme.onSecondary
     ) {
         Column(
             modifier = Modifier

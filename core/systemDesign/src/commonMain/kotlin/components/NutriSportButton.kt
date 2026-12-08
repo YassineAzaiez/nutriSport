@@ -28,7 +28,7 @@ fun NutriSportButton(
     icon: DrawableResource? = null,
     enabled: Boolean = true,
     secondary: Boolean = false,
-    onClick: () -> Unit,
+    onClick: () -> Unit
 ) {
     Button(
         modifier = modifier,
@@ -39,7 +39,7 @@ fun NutriSportButton(
             containerColor = if (secondary) MaterialTheme.colorScheme.background else NutriSportTheme.extraColors.brandYellow,
             contentColor = MaterialTheme.colorScheme.secondary,
             disabledContainerColor = MaterialTheme.colorScheme.outline,
-            disabledContentColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.38f),
+            disabledContentColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.38f)
         ),
         contentPadding = PaddingValues(all = 20.dp)
     ) {
@@ -48,14 +48,20 @@ fun NutriSportButton(
                 modifier = Modifier.padding(end = 8.dp).size(14.dp),
                 painter = painterResource(icon),
                 contentDescription = "Button icon",
-                tint = if (icon == Resource.Image.PaypalLogo) Color.Unspecified
-                else if (enabled) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.secondary.copy(
-                    alpha = 0.38f
-                ),
+                tint = if (icon == Resource.Image.PaypalLogo) {
+                    Color.Unspecified
+                } else if (enabled) {
+                    MaterialTheme.colorScheme.secondary
+                } else {
+                    MaterialTheme.colorScheme.secondary.copy(
+                        alpha = 0.38f
+                    )
+                }
             )
         }
         Text(
-            text = text, style = MaterialTheme.typography.bodyMedium
+            text = text,
+            style = MaterialTheme.typography.bodyMedium
         )
     }
 }

@@ -17,10 +17,7 @@ import com.example.nutrisport.navigation.utils.Navigator
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
-fun EntryProviderScope<NavKey>.productDetailsEntryProvider(
-    navigator: Navigator,
-    modifier: Modifier = Modifier,
-) {
+fun EntryProviderScope<NavKey>.productDetailsEntryProvider(navigator: Navigator, modifier: Modifier = Modifier) {
     entry<Screens.ProductDetails>(
         metadata = NavDisplay.transitionSpec {
             slideInHorizontally(
@@ -32,10 +29,10 @@ fun EntryProviderScope<NavKey>.productDetailsEntryProvider(
                 initialOffsetX = { -300 },
                 animationSpec = tween(300)
             ) + fadeIn(tween(200)) togetherWith
-                    slideOutHorizontally(
-                        targetOffsetX = { -300 },
-                        animationSpec = tween(300)
-                    ) + fadeOut(tween(200))
+                slideOutHorizontally(
+                    targetOffsetX = { -300 },
+                    animationSpec = tween(300)
+                ) + fadeOut(tween(200))
         }
     ) { key ->
         val screen = key as Screens.ProductDetails

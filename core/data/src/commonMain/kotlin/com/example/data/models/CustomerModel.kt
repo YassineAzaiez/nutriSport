@@ -9,7 +9,7 @@ data class CustomerModel(
     val fullName: String,
     val email: String,
     val city: String?,
-    val postalCode: Int? = null ,
+    val postalCode: Int? = null,
     val address: String? = null,
     val phoneNumber: PhoneNumberModel? = null,
     val isAdmin: Boolean = false

@@ -14,7 +14,7 @@ class RulesSelfTest {
         vararg imports: String,
         packageName: String? = null,
         classes: List<SourceClass> = emptyList(),
-        interfaces: List<String> = emptyList(),
+        interfaces: List<String> = emptyList()
     ): SourceFile {
         // location: "feature/cart/com/example/cart/ui/CartScreen.kt"
         val (group, module, below) = location.split('/', limit = 3)
@@ -23,12 +23,11 @@ class RulesSelfTest {
             packageName = packageName ?: below.substringBeforeLast('/').replace('/', '.'),
             imports = imports.toList(),
             classes = classes,
-            interfaces = interfaces,
+            interfaces = interfaces
         )
     }
 
-    private fun cart(path: String, vararg imports: String) =
-        file("feature/cart/com/example/cart/$path", *imports)
+    private fun cart(path: String, vararg imports: String) = file("feature/cart/com/example/cart/$path", *imports)
 
     private fun assertRejects(count: Int, violations: List<String>) =
         assertEquals(count, violations.size, violations.joinToString("\n"))
@@ -39,7 +38,7 @@ class RulesSelfTest {
             cart("presentation/CartScreen.kt"),
             cart("domian/Cart.kt"),
             cart("CartScreen.kt"),
-            file("feature/cart/com/example/basket/ui/CartScreen.kt"),
+            file("feature/cart/com/example/basket/ui/CartScreen.kt")
         )
         val good = listOf("data", "domain", "ui", "di", "utils").map { cart("$it/Some.kt") }
 
@@ -58,7 +57,7 @@ class RulesSelfTest {
         val files = listOf(
             cart("ui/CartScreen.kt", "com.example.profile.ui.ProfileScreen"),
             file("core/data/com/example/data/Store.kt", "com.example.cart.domain.CartRepository"),
-            cart("ui/CartViewModel.kt", "com.example.cart.domain.CartRepository"),
+            cart("ui/CartViewModel.kt", "com.example.cart.domain.CartRepository")
         )
 
         assertRejects(2, Rules.featureImports(files, listOf("cart", "profile")))
@@ -69,7 +68,7 @@ class RulesSelfTest {
         val buildFiles = mapOf(
             "feature/a/build.gradle.kts" to "implementation(projects.feature.cart)",
             "feature/b/build.gradle.kts" to "implementation(project(\":feature:cart\"))",
-            "feature/c/build.gradle.kts" to "// implementation(projects.feature.cart)",
+            "feature/c/build.gradle.kts" to "// implementation(projects.feature.cart)"
         )
 
         assertRejects(2, Rules.buildFilesDeclaringFeatures(buildFiles))
@@ -89,7 +88,7 @@ class RulesSelfTest {
         val files = listOf(
             cart("ui/CartViewModel.kt", "com.example.cart.data.CartRemoteSourse"),
             cart("utils/Helpers.kt", "com.example.data.*"),
-            cart("di/CartModule.kt", "com.example.cart.data.CartRemoteSourse"),
+            cart("di/CartModule.kt", "com.example.cart.data.CartRemoteSourse")
         )
 
         assertRejects(2, Rules.dataUsedOutsideDataAndDi(files))
@@ -98,7 +97,8 @@ class RulesSelfTest {
     @Test
     fun `Firebase is rejected in ui but allowed in utils and data`() {
         val import = "dev.gitlive.firebase.storage.File"
-        val files = listOf(cart("ui/Screen.kt", import), cart("utils/Picker.kt", import), cart("data/Source.kt", import))
+        val files =
+            listOf(cart("ui/Screen.kt", import), cart("utils/Picker.kt", import), cart("data/Source.kt", import))
 
         assertRejects(1, Rules.firebaseInUi(files))
     }
@@ -108,7 +108,7 @@ class RulesSelfTest {
         val bad = file(
             "feature/cart/com/example/cart/ui/CartViewModle.kt",
             "android.content.Context",
-            classes = listOf(SourceClass("CartViewModle", parents = listOf("ViewModel"))),
+            classes = listOf(SourceClass("CartViewModle", parents = listOf("ViewModel")))
         )
 
         assertRejects(1, Rules.viewModelsUsingAndroidObjects(listOf(bad)))
@@ -122,8 +122,8 @@ class RulesSelfTest {
             classes = listOf(
                 SourceClass("FirebaseCartStuff", interfaceParents = listOf("CartGateway")),
                 SourceClass("HiddenCart", interfaceParents = listOf("CartGateway"), isInternalOrPrivate = true),
-                SourceClass("CartError", parents = listOf("CartGateway")), // a class with the same name, not the interface
-            ),
+                SourceClass("CartError", parents = listOf("CartGateway")) // a class with the same name, not the interface
+            )
         )
 
         assertRejects(1, Rules.publicImplementationsInData(listOf(contract, implementations)))
@@ -135,9 +135,9 @@ class RulesSelfTest {
             cart("domain/Holder.kt", "kotlinx.coroutines.flow.MutableStateFlow"),
             file(
                 "feature/cart/com/example/cart/domain/Counter.kt",
-                classes = listOf(SourceClass("Counter", hasMutableProperty = true)),
+                classes = listOf(SourceClass("Counter", hasMutableProperty = true))
             ),
-            cart("domain/Cart.kt", "kotlinx.coroutines.flow.Flow"),
+            cart("domain/Cart.kt", "kotlinx.coroutines.flow.Flow")
         )
 
         assertRejects(2, Rules.mutableStateInDomain(files))

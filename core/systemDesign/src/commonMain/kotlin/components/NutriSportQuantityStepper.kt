@@ -26,7 +26,7 @@ fun NutriSportQuantityStepper(
     onIncrement: () -> Unit,
     onDecrement: () -> Unit,
     modifier: Modifier = Modifier,
-    buttonSize: Dp = 32.dp,
+    buttonSize: Dp = 32.dp
 ) {
     Row(
         modifier = modifier,

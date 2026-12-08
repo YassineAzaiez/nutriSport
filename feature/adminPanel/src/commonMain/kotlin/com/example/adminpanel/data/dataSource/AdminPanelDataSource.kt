@@ -1,9 +1,9 @@
 package com.example.adminpanel.data.dataSource
 
 import com.example.adminpanel.domain.ProductRequest
-import com.example.data.models.ProductModel
-import com.example.data.helpers.ApiResult
 import com.example.adminpanel.domain.model.ImageFile
+import com.example.data.helpers.ApiResult
+import com.example.data.models.ProductModel
 
 interface AdminPanelDataSource {
     suspend fun addProduct(product: ProductRequest): ApiResult<Unit>

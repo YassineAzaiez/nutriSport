@@ -17,9 +17,7 @@ import nutrisport.feature.home.generated.resources.Res as HomeRes
 import nutrisport.feature.home.generated.resources.error_failed_to_load_products
 import resource.UiText
 
-class HomeViewModel(
-    private val homeRepository: HomeRepository,
-) : ViewModel() {
+class HomeViewModel(private val homeRepository: HomeRepository) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
@@ -44,7 +42,7 @@ class HomeViewModel(
 
     private suspend fun loadSection(
         fetch: suspend () -> Result<List<Product>>,
-        update: ((SectionState<Product>) -> SectionState<Product>) -> Unit,
+        update: ((SectionState<Product>) -> SectionState<Product>) -> Unit
     ) {
         update { it.copy(isLoading = true, error = null) }
 
@@ -79,6 +77,4 @@ class HomeViewModel(
         fetch = homeRepository::getDiscountedProducts,
         update = { t -> _uiState.update { it.copy(discountedProducts = t(it.discountedProducts)) } }
     )
-
-
 }

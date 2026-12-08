@@ -10,5 +10,5 @@ data class CartItemEntity(
     val thumbnail: String,
     val priceAtAdd: Double,
     val flavor: String = "",
-    val quantity: Int = 1,
+    val quantity: Int = 1
 )

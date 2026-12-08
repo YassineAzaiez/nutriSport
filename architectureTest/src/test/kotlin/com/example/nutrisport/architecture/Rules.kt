@@ -45,8 +45,13 @@ object Rules {
     // ---- Layers ----
 
     private val domainForbiddenLibraries = listOf(
-        "android.", "androidx.", "org.jetbrains.compose.", "dev.gitlive.",
-        "com.mmk.", "io.ktor.", "org.koin.",
+        "android.",
+        "androidx.",
+        "org.jetbrains.compose.",
+        "dev.gitlive.",
+        "com.mmk.",
+        "io.ktor.",
+        "org.koin."
     )
 
     private fun String.isAppLayer(layer: String) = startsWith("com.example.") && layer in split('.')
@@ -71,7 +76,9 @@ object Rules {
     // ---- Classes, found by what they extend rather than by their name ----
 
     private val androidObjects = setOf(
-        "android.content.Context", "android.app.Application", "androidx.lifecycle.AndroidViewModel",
+        "android.content.Context",
+        "android.app.Application",
+        "androidx.lifecycle.AndroidViewModel"
     )
 
     fun viewModelsUsingAndroidObjects(files: List<SourceFile>) = files
@@ -82,7 +89,10 @@ object Rules {
         val projectInterfaces = files.flatMap { it.interfaces }.toSet()
         return files.inFolder("data").flatMap { file ->
             file.classes
-                .filter { declared -> !declared.isInternalOrPrivate && declared.interfaceParents.any { it in projectInterfaces } }
+                .filter { declared ->
+                    !declared.isInternalOrPrivate &&
+                        declared.interfaceParents.any { it in projectInterfaces }
+                }
                 .map { "${file.path}: ${it.name}" }
         }
     }

@@ -36,11 +36,7 @@ import com.example.domain.entities.Product
 import theme.NutriSportTheme
 
 @Composable
-fun ProductCard(
-    modifier: Modifier = Modifier,
-    product: Product,
-    onClick: (String) -> Unit,
-) {
+fun ProductCard(modifier: Modifier = Modifier, product: Product, onClick: (String) -> Unit) {
     Row(
         modifier = modifier.fillMaxWidth().height(IntrinsicSize.Min).border(
             width = 1.dp,
@@ -54,7 +50,7 @@ fun ProductCard(
             modifier = Modifier
                 .width(120.dp)
                 .fillMaxHeight()
-                .background(Color.Transparent),
+                .background(Color.Transparent)
         ) {
             AsyncImage(
                 modifier = Modifier.matchParentSize(),
@@ -64,7 +60,7 @@ fun ProductCard(
                     .crossfade(true)
                     .build(),
                 contentDescription = "Product thumbnail image",
-                contentScale = ContentScale.Crop,
+                contentScale = ContentScale.Crop
             )
         }
         Column(
@@ -93,7 +89,7 @@ fun ProductCard(
             ProductPriceAndWeightRow(
                 category = product.category,
                 weight = product.weight,
-                price = product.price,
+                price = product.price
             )
         }
     }
@@ -120,7 +116,9 @@ private fun ProductCardLightPreview() {
                     isPopular = true,
                     isDiscounted = false,
                     isNew = true
-                ), onClick = {})
+                ),
+                onClick = {}
+            )
         }
     }
 }
@@ -146,7 +144,9 @@ private fun ProductCardDarkPreview() {
                     isPopular = true,
                     isDiscounted = false,
                     isNew = true
-                ), onClick = {})
+                ),
+                onClick = {}
+            )
         }
     }
 }

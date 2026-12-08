@@ -2,7 +2,6 @@ package com.example.adminpanel.ui.manageProduct
 
 import ContentWithMessageBar
 import MessageBarPosition
-import rememberMessageBarState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -38,15 +37,12 @@ import nutrisport.feature.adminpanel.generated.resources.edit_product_title
 import nutrisport.feature.adminpanel.generated.resources.more_options
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import rememberMessageBarState
 import resource.Resource
 import theme.NutriSportTheme
 
 @Composable
-fun ManageProductScreen(
-    modifier: Modifier = Modifier,
-    viewModel: ManageProductViewModel,
-    onGoBack: () -> Unit,
-) {
+fun ManageProductScreen(modifier: Modifier = Modifier, viewModel: ManageProductViewModel, onGoBack: () -> Unit) {
     val imagePicker = remember { PhotoPicker() }
     imagePicker.InitializePhotoPicker(
         onImageSelect = { file ->
@@ -80,9 +76,13 @@ fun ManageProductScreen(
         containerColor = Color.Transparent,
         topBar = {
             NutriSportTopAppBar(
-                title = if (uiState.state.isEditMode) stringResource(Res.string.edit_product_title) else stringResource(
-                    Res.string.add_product_title
-                ),
+                title = if (uiState.state.isEditMode) {
+                    stringResource(Res.string.edit_product_title)
+                } else {
+                    stringResource(
+                        Res.string.add_product_title
+                    )
+                },
                 onGoBack = onGoBack,
                 actions = {
                     if (uiState.state.isEditMode) {
@@ -91,12 +91,12 @@ fun ManageProductScreen(
                                 Icon(
                                     painter = painterResource(Resource.Icon.VerticalMenu),
                                     contentDescription = stringResource(Res.string.more_options),
-                                    tint = MaterialTheme.colorScheme.primary,
+                                    tint = MaterialTheme.colorScheme.primary
                                 )
                             }
                             DropdownMenu(
                                 expanded = showMenu,
-                                onDismissRequest = { showMenu = false },
+                                onDismissRequest = { showMenu = false }
                             ) {
                                 DropdownMenuItem(
                                     contentPadding = PaddingValues(vertical = 8.dp),
@@ -105,20 +105,20 @@ fun ManageProductScreen(
                                         Icon(
                                             painter = painterResource(Resource.Icon.Delete),
                                             contentDescription = stringResource(Res.string.delete_product_description),
-                                            tint = MaterialTheme.colorScheme.error,
+                                            tint = MaterialTheme.colorScheme.error
                                         )
                                     },
                                     onClick = {
                                         showMenu = false
                                         viewModel.onAction(ManageProductUiAction.OnDeleteProduct)
-                                    },
+                                    }
                                 )
                             }
                         }
                     }
-                },
+                }
             )
-        },
+        }
     ) { innerPadding ->
         ContentWithMessageBar(
             messageBarState = messageBarState,
@@ -127,7 +127,7 @@ fun ManageProductScreen(
             successContainerColor = NutriSportTheme.extraColors.brandYellow,
             successContentColor = MaterialTheme.colorScheme.secondary,
             errorContainerColor = MaterialTheme.colorScheme.error,
-            errorContentColor = MaterialTheme.colorScheme.onSecondary,
+            errorContentColor = MaterialTheme.colorScheme.onSecondary
         ) {
             AddProductScreenContent(
                 modifier = Modifier,
@@ -143,7 +143,7 @@ fun ManageProductScreen(
                 },
                 onSubmit = {
                     viewModel.onAction(ManageProductUiAction.OnSubmit)
-                },
+                }
             )
         }
     }

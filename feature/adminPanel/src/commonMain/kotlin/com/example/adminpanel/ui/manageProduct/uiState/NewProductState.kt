@@ -17,7 +17,7 @@ data class NewProductState(
     val originalImageFile: String = "",
     val isUploadingImage: Boolean = false,
     val uploadingError: UiText? = null,
-    val isFormValidated: Boolean = false,
+    val isFormValidated: Boolean = false
 ) {
     val isValid get() = form.isValid
 
@@ -46,7 +46,7 @@ data class ProductForm(
     val imageFile: String = "",
     val isNew: Boolean = false,
     val isPopular: Boolean = false,
-    val isDiscounted: Boolean = false,
+    val isDiscounted: Boolean = false
 ) {
     val isTitleValid get() = title.trim().length in 3..100
     val isDescriptionValid get() = description.trim().length in 10..1000
@@ -57,23 +57,21 @@ data class ProductForm(
 
     val isValid
         get() = isTitleValid && isDescriptionValid && isCategoryValid &&
-                isWeightValid && isFlavorsValid && isPriceValid
+            isWeightValid && isFlavorsValid && isPriceValid
 
     fun normalized() = copy(
         title = title.trim(),
         description = description.trim(),
         flavors = flavors.map { it.trim() }
             .filter { it.isNotEmpty() }
-            .distinct(),
+            .distinct()
     )
 }
 
 private const val DEFAULT_THUMBNAIL_URL =
     "https://m.media-amazon.com/images/I/71ufL7Ow-kL._AC_SL1500_.jpg"
 
-
-fun NewProductState.toProductRequest(
-): ProductRequest {
+fun NewProductState.toProductRequest(): ProductRequest {
     val f = form.normalized()
     return ProductRequest(
         createdAt = createdAt ?: Clock.System.now().toEpochMilliseconds(),
@@ -87,6 +85,6 @@ fun NewProductState.toProductRequest(
         price = f.price.toDoubleOrNull() ?: 0.0,
         isPopular = f.isPopular,
         isDiscounted = f.isDiscounted,
-        isNew = f.isNew,
+        isNew = f.isNew
     )
 }

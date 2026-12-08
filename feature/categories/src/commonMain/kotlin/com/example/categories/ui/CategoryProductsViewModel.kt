@@ -11,10 +11,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import resource.UiText
 
-class CategoryProductsViewModel(
-    private val categoryName: String,
-    private val getProductsUseCase: GetProductsUseCase,
-) : ViewModel() {
+class CategoryProductsViewModel(private val categoryName: String, private val getProductsUseCase: GetProductsUseCase) :
+    ViewModel() {
 
     private val _uiState = MutableStateFlow(CategoryProductsScreenUiState())
     val uiState: StateFlow<CategoryProductsScreenUiState> = _uiState.asStateFlow()
@@ -27,9 +25,7 @@ class CategoryProductsViewModel(
         viewModelScope.launch {
             searchQueryFlow.collect { loadProducts() }
         }
-
     }
-
 
     fun loadProducts() {
         viewModelScope.launch {
@@ -39,11 +35,12 @@ class CategoryProductsViewModel(
                 is Result.Success -> {
                     _uiState.update { it.copy(products = result.data, isLoading = false) }
                 }
+
                 is Result.Error -> {
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            error = UiText.DynamicString("Failed to load products"),
+                            error = UiText.DynamicString("Failed to load products")
                         )
                     }
                 }

@@ -15,10 +15,7 @@ import com.example.nutrisport.navigation.Screens
 import com.example.nutrisport.navigation.utils.Navigator
 import org.koin.compose.viewmodel.koinViewModel
 
-fun EntryProviderScope<NavKey>.cartEntryProvider(
-    navigator: Navigator,
-    modifier: Modifier = Modifier,
-) {
+fun EntryProviderScope<NavKey>.cartEntryProvider(navigator: Navigator, modifier: Modifier = Modifier) {
     entry<Screens.Cart>(
         metadata = NavDisplay.transitionSpec {
             slideInHorizontally(
@@ -30,10 +27,10 @@ fun EntryProviderScope<NavKey>.cartEntryProvider(
                 initialOffsetX = { -300 },
                 animationSpec = tween(300)
             ) + fadeIn(tween(200)) togetherWith
-                    slideOutHorizontally(
-                        targetOffsetX = { -300 },
-                        animationSpec = tween(300)
-                    ) + fadeOut(tween(200))
+                slideOutHorizontally(
+                    targetOffsetX = { -300 },
+                    animationSpec = tween(300)
+                ) + fadeOut(tween(200))
         }
     ) { _ ->
         CartScreen(
@@ -41,7 +38,7 @@ fun EntryProviderScope<NavKey>.cartEntryProvider(
             cartViewModel = koinViewModel(),
             onCheckoutClick = { totalPrice ->
                 navigator.navigate(Screens.Checkout(totalPrice = totalPrice))
-            },
+            }
         )
     }
 }

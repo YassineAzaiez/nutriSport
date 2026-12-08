@@ -52,7 +52,9 @@ fun CustomTextField(
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
-        } else null,
+        } else {
+            null
+        },
         singleLine = !expanded,
         shape = RoundedCornerShape(size = 6.dp),
         keyboardOptions = keyboardOptions,
@@ -77,4 +79,3 @@ fun CustomTextField(
         )
     )
 }
-

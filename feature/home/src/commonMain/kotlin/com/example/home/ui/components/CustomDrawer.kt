@@ -20,10 +20,7 @@ import nutrisport.core.systemdesign.generated.resources.healthy_lifestyle_text
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun CustomDrawer(
-    modifier: Modifier = Modifier,
-    onClick: (DrawerItem) -> Unit
-) {
+fun CustomDrawer(modifier: Modifier = Modifier, onClick: (DrawerItem) -> Unit) {
     Column(
         modifier = modifier
             .fillMaxHeight()
@@ -57,7 +54,6 @@ fun CustomDrawer(
             drawerItem = DrawerItem.Admin,
             onClick = onClick
         )
-
     }
     Spacer(modifier = Modifier.height(24.dp))
 }

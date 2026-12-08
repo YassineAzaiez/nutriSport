@@ -11,7 +11,7 @@ data class NutriSportFromState(
     val postalCode: Int? = null,
     val address: String? = null,
     val phoneNumber: String? = null,
-    val isFormValidated: Boolean = false,
+    val isFormValidated: Boolean = false
 ) {
 
     private val isFirstNameValid: Boolean get() = firstName.length in 3..50

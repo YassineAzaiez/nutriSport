@@ -1,11 +1,10 @@
 package com.example.home.ui.components
 
-
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -43,7 +42,7 @@ fun MainProductCard(
                 )
             )
         } else {
-            progress.animateTo(0f, tween(400))   // smooth return from wherever it is
+            progress.animateTo(0f, tween(400)) // smooth return from wherever it is
         }
     }
 
@@ -68,7 +67,5 @@ fun MainProductCard(
             contentDescription = "Product thumbnail",
             contentScale = ContentScale.Crop
         )
-
-
     }
 }

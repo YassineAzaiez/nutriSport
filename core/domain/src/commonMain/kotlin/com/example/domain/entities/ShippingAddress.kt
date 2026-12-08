@@ -7,5 +7,5 @@ data class ShippingAddress(
     val city: String? = null,
     val postalCode: Int? = null,
     val address: String? = null,
-    val phoneNumber: String = "",
+    val phoneNumber: String = ""
 )

@@ -15,6 +15,6 @@ interface CartDataSource {
         uid: String,
         paymentMethod: String,
         totalPrice: Double,
-        shippingAddress: ShippingAddressModel,
+        shippingAddress: ShippingAddressModel
     ): ApiResult<Unit>
 }

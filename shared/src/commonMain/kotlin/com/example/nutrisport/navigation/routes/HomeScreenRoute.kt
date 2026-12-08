@@ -15,11 +15,7 @@ import com.example.nutrisport.navigation.Screens
 import com.example.nutrisport.navigation.utils.Navigator
 import org.koin.compose.viewmodel.koinViewModel
 
-
-fun EntryProviderScope<NavKey>.homeEntryProvider(
-    navigator: Navigator,
-    modifier: Modifier = Modifier
-) {
+fun EntryProviderScope<NavKey>.homeEntryProvider(navigator: Navigator, modifier: Modifier = Modifier) {
     entry<Screens.Home>(
         metadata = NavDisplay.transitionSpec {
             slideInHorizontally(
@@ -31,10 +27,10 @@ fun EntryProviderScope<NavKey>.homeEntryProvider(
                 initialOffsetX = { -300 },
                 animationSpec = tween(300)
             ) + fadeIn(tween(200)) togetherWith
-                    slideOutHorizontally(
-                        targetOffsetX = { -300 },
-                        animationSpec = tween(300)
-                    ) + fadeOut(tween(200))
+                slideOutHorizontally(
+                    targetOffsetX = { -300 },
+                    animationSpec = tween(300)
+                ) + fadeOut(tween(200))
         }
     ) { _ ->
         HomeScreen(
@@ -45,5 +41,4 @@ fun EntryProviderScope<NavKey>.homeEntryProvider(
             }
         )
     }
-
 }

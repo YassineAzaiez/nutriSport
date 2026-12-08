@@ -1,9 +1,9 @@
 package com.example.profile.data.repository
 
+import com.example.data.appPreferences.NutriSportAppPreference
+import com.example.data.mappers.toDomainResult
 import com.example.data.mappers.toEntity
 import com.example.data.mappers.toModel
-import com.example.data.mappers.toDomainResult
-import com.example.data.appPreferences.NutriSportAppPreference
 import com.example.domain.Result
 import com.example.domain.entities.CustomerEntity
 import com.example.profile.data.dataSource.ProfileDataSource
@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.Flow
 internal class ProfileRepositoryImpl(
     private val profileDataSource: ProfileDataSource,
     private val appPreference: NutriSportAppPreference,
-    private val fireBaseAuth: FirebaseAuth,
+    private val fireBaseAuth: FirebaseAuth
 ) : ProfileRepository {
 
     override val user: Flow<CustomerEntity?> = appPreference.getSavedUser
@@ -27,6 +27,7 @@ internal class ProfileRepositoryImpl(
                 appPreference.saveUser(customerEntity)
                 Result.Success(Unit)
             }
+
             is Result.Error -> result
         }
     }
@@ -38,6 +39,7 @@ internal class ProfileRepositoryImpl(
                 appPreference.saveUser(customer)
                 Result.Success(Unit)
             }
+
             is Result.Error -> result
         }
     }

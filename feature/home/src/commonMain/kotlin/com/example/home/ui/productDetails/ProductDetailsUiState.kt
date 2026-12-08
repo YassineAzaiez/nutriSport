@@ -8,5 +8,5 @@ data class ProductDetailsUiState(
     val quantity: Int = 1,
     val selectedFlavor: String? = null,
     val error: String? = null,
-    val isAddedSuccessfully: Boolean = false,
+    val isAddedSuccessfully: Boolean = false
 )

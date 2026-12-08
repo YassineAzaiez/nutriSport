@@ -14,10 +14,7 @@ import com.example.categories.ui.CategoriesScreen
 import com.example.nutrisport.navigation.Screens
 import com.example.nutrisport.navigation.utils.Navigator
 
-fun EntryProviderScope<NavKey>.categoriesEntryProvider(
-    navigator: Navigator,
-    modifier: Modifier = Modifier,
-) {
+fun EntryProviderScope<NavKey>.categoriesEntryProvider(navigator: Navigator, modifier: Modifier = Modifier) {
     entry<Screens.Categories>(
         metadata = NavDisplay.transitionSpec {
             slideInHorizontally(
@@ -29,17 +26,17 @@ fun EntryProviderScope<NavKey>.categoriesEntryProvider(
                 initialOffsetX = { -300 },
                 animationSpec = tween(300)
             ) + fadeIn(tween(200)) togetherWith
-                    slideOutHorizontally(
-                        targetOffsetX = { -300 },
-                        animationSpec = tween(300)
-                    ) + fadeOut(tween(200))
+                slideOutHorizontally(
+                    targetOffsetX = { -300 },
+                    animationSpec = tween(300)
+                ) + fadeOut(tween(200))
         }
     ) { _ ->
         CategoriesScreen(
             modifier = modifier,
             onCategoryClick = { categoryId ->
                 navigator.navigate(Screens.CategoryProducts(categoryId))
-            },
+            }
         )
     }
 }

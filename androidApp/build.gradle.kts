@@ -50,7 +50,6 @@ android {
 }
 dependencies {
 
-
     implementation(libs.androidx.activity.compose)
     implementation(projects.shared)
     implementation(libs.koin.android)

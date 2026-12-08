@@ -26,10 +26,12 @@ class Navigator(val state: NavigationState) {
         state.backStacks.forEach { (key, stack) ->
             when {
                 stack.isEmpty() -> stack.add(key)
+
                 stack.first() != key -> {
                     stack.clear()
                     stack.add(key)
                 }
+
                 else -> while (stack.size > 1) stack.removeAt(stack.lastIndex)
             }
         }
@@ -51,12 +53,9 @@ class Navigator(val state: NavigationState) {
         val currentStack = state.backStacks[state.topLevelRoute] ?: return
 
         if (currentStack.size > 1) {
-
             currentStack.removeAt(currentStack.lastIndex)
         } else if (state.topLevelRoute != state.startRoute) {
-
             state.topLevelRoute = state.startRoute
         }
-
     }
 }

@@ -1,7 +1,5 @@
 package com.example.data
 
-import com.example.domain.entities.AuthUser
-import com.example.domain.entities.PhoneNumberEntity
 import com.example.data.mappers.toCustomerModel
 import com.example.data.mappers.toEntity
 import com.example.data.mappers.toModel
@@ -9,6 +7,8 @@ import com.example.data.models.CartItemModel
 import com.example.data.models.CustomerModel
 import com.example.data.models.PhoneNumberModel
 import com.example.data.models.ShippingAddressModel
+import com.example.domain.entities.AuthUser
+import com.example.domain.entities.PhoneNumberEntity
 import com.example.domain.entities.ShippingAddress
 import kotlin.test.Test
 import kotlin.test.assertEquals

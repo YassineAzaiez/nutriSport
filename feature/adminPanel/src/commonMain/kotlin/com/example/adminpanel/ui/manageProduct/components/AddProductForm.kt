@@ -21,17 +21,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.example.adminpanel.ui.manageProduct.components.ImagePicker
 import com.example.adminpanel.ui.manageProduct.uiState.NewProductState
 import com.example.domain.enums.ProductCategory
 import components.CustomTextField
-import com.example.adminpanel.ui.manageProduct.components.ImagePicker
 import components.NutriSportButton
 import nutrisport.feature.adminpanel.generated.resources.Res
 import nutrisport.feature.adminpanel.generated.resources.add_product_button
 import nutrisport.feature.adminpanel.generated.resources.update_product_button
 import org.jetbrains.compose.resources.stringResource
 import resource.Resource
-
 
 @Composable
 fun AddProductScreenContent(
@@ -40,19 +39,19 @@ fun AddProductScreenContent(
     onStateChange: (NewProductState) -> Unit,
     onPickImage: () -> Unit,
     onDeleteImage: () -> Unit,
-    onSubmit: () -> Unit,
+    onSubmit: () -> Unit
 ) {
     Box(
         modifier = modifier
             .fillMaxSize()
-            .imePadding(),
+            .imePadding()
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(top = 12.dp, start = 16.dp, end = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             ImagePicker(
                 modifier = Modifier.fillMaxWidth(),
@@ -61,14 +60,14 @@ fun AddProductScreenContent(
                 errorMessage = state.uploadingError?.asStringComposable(),
                 onPick = onPickImage,
                 onDelete = onDeleteImage,
-                onRetry = onPickImage,
+                onRetry = onPickImage
             )
             CustomTextField(
                 modifier = Modifier.fillMaxWidth(),
                 value = state.form.imageFile,
                 onValueChange = { onStateChange(state.copy(form = state.form.copy(title = it))) },
                 placeholder = "Title",
-                error = state.showTitleError,
+                error = state.showTitleError
             )
             CustomTextField(
                 modifier = Modifier
@@ -78,7 +77,7 @@ fun AddProductScreenContent(
                 onValueChange = { onStateChange(state.copy(form = state.form.copy(description = it))) },
                 placeholder = "Description",
                 expanded = true,
-                error = state.showDescriptionError,
+                error = state.showDescriptionError
             )
             CustomDropdown(
                 modifier = Modifier.fillMaxWidth(),
@@ -87,7 +86,7 @@ fun AddProductScreenContent(
                 onItemSelected = { onStateChange(state.copy(form = state.form.copy(category = it))) },
                 itemLabel = { it.name },
                 placeholder = "Category",
-                error = state.showCategoryError,
+                error = state.showCategoryError
             )
             CustomTextField(
                 modifier = Modifier.fillMaxWidth(),
@@ -105,7 +104,7 @@ fun AddProductScreenContent(
                 },
                 placeholder = "Weight",
                 error = state.showWeightError,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
             )
             CustomTextField(
                 modifier = Modifier.fillMaxWidth(),
@@ -122,7 +121,7 @@ fun AddProductScreenContent(
                     )
                 },
                 placeholder = "Flavors",
-                error = state.showFlavorsError,
+                error = state.showFlavorsError
             )
             CustomTextField(
                 modifier = Modifier.fillMaxWidth(),
@@ -130,23 +129,23 @@ fun AddProductScreenContent(
                 onValueChange = { onStateChange(state.copy(form = state.form.copy(price = it))) },
                 placeholder = "Price",
                 error = state.showPriceError,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)
             )
 
             SwitchRow(
                 label = "New",
                 checked = state.form.isNew,
-                onCheckedChange = { onStateChange(state.copy(form = state.form.copy(isNew = it))) },
+                onCheckedChange = { onStateChange(state.copy(form = state.form.copy(isNew = it))) }
             )
             SwitchRow(
                 label = "Popular",
                 checked = state.form.isPopular,
-                onCheckedChange = { onStateChange(state.copy(form = state.form.copy(isPopular = it))) },
+                onCheckedChange = { onStateChange(state.copy(form = state.form.copy(isPopular = it))) }
             )
             SwitchRow(
                 label = "Discounted",
                 checked = state.form.isDiscounted,
-                onCheckedChange = { onStateChange(state.copy(form = state.form.copy(isDiscounted = it))) },
+                onCheckedChange = { onStateChange(state.copy(form = state.form.copy(isDiscounted = it))) }
             )
 
             Spacer(modifier = Modifier.height(80.dp))
@@ -158,18 +157,22 @@ fun AddProductScreenContent(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(topEnd = 12.dp, topStart = 12.dp))
                 .background(MaterialTheme.colorScheme.surface)
-                .padding(all = 16.dp),
+                .padding(all = 16.dp)
         ) {
             NutriSportButton(
                 modifier = Modifier.fillMaxWidth(),
-                text = if (state.isEditMode) stringResource(Res.string.update_product_button) else stringResource(
-                    Res.string.add_product_button
-                ),
+                text = if (state.isEditMode) {
+                    stringResource(Res.string.update_product_button)
+                } else {
+                    stringResource(
+                        Res.string.add_product_button
+                    )
+                },
                 icon = Resource.Icon.Plus,
                 enabled = !state.isEditMode || state.hasChanges,
                 onClick = {
                     if (state.isValid) onSubmit() else onStateChange(state.validate())
-                },
+                }
             )
         }
     }

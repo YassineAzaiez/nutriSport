@@ -8,15 +8,13 @@ import dev.gitlive.firebase.firestore.WriteBatch
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.SerializationStrategy
 
-internal class FireBaseApiServiceImp(
-    private val firestoreDBInstance: FirebaseFirestore,
-) : FireBaseServiceApi {
+internal class FireBaseApiServiceImp(private val firestoreDBInstance: FirebaseFirestore) : FireBaseServiceApi {
 
     override suspend fun setBatch(
         id: String,
         kFireStoreKey: String,
         data: Map<String, Any>,
-        forceMerge: Boolean,
+        forceMerge: Boolean
     ): Unit = runFirestoreCatching("set a document", kFireStoreKey, "id:$id , data: $data") {
         val batch = firestoreDBInstance.batch()
         val document = firestoreDBInstance.collection(kFireStoreKey).document(id)
@@ -33,7 +31,7 @@ internal class FireBaseApiServiceImp(
         id: String,
         kFireStoreKey: String,
         data: T,
-        strategy: SerializationStrategy<T>,
+        strategy: SerializationStrategy<T>
     ): Unit = runFirestoreCatching("update a document", kFireStoreKey, "id:$id , data: $data") {
         val document = firestoreDBInstance.collection(kFireStoreKey).document(id)
         document.update(strategy = strategy, data = data) { encodeDefaults = false }
@@ -44,18 +42,17 @@ internal class FireBaseApiServiceImp(
             firestoreDBInstance.collection(kFireStoreKey).document(id).delete()
         }
 
-    override suspend fun genericBatch(
-        action: suspend (WriteBatch, FirebaseFirestore) -> WriteBatch,
-    ): Unit = runFirestoreCatching("run a batch") {
-        val batch = action(firestoreDBInstance.batch(), firestoreDBInstance)
-        batch.commit()
-    }
+    override suspend fun genericBatch(action: suspend (WriteBatch, FirebaseFirestore) -> WriteBatch): Unit =
+        runFirestoreCatching("run a batch") {
+            val batch = action(firestoreDBInstance.batch(), firestoreDBInstance)
+            batch.commit()
+        }
 
     override suspend fun <T : Any> create(
         kFireStoreKey: String,
-        data: T,                                  // the object, not a Map
+        data: T, // the object, not a Map
         id: String,
-        strategy: SerializationStrategy<T>,
+        strategy: SerializationStrategy<T>
     ) = runFirestoreCatching("create a document", kFireStoreKey, "id:$id, data:$data") {
         val document = firestoreDBInstance.collection(kFireStoreKey).document(id)
 
@@ -64,28 +61,22 @@ internal class FireBaseApiServiceImp(
         }
     }
 
-    override  suspend fun <T : Any> add(
-        kFireStoreKey: String,
-        data: T,
-        strategy: SerializationStrategy<T>,
-    ) = runFirestoreCatching("add a document", kFireStoreKey, "data: $data") {
-        val docRef = firestoreDBInstance.collection(kFireStoreKey).add(strategy = strategy, data = data){ encodeDefaults = false }
-        val id = docRef.id
-        docRef.set(mapOf("id" to id), merge = true)
+    override suspend fun <T : Any> add(kFireStoreKey: String, data: T, strategy: SerializationStrategy<T>) =
+        runFirestoreCatching("add a document", kFireStoreKey, "data: $data") {
+            val docRef = firestoreDBInstance.collection(kFireStoreKey).add(strategy = strategy, data = data) {
+                encodeDefaults =
+                    false
+            }
+            val id = docRef.id
+            docRef.set(mapOf("id" to id), merge = true)
+        }
 
-    }
-
-
-    override suspend fun <T> get(
-        id: String,
-        kFireStoreKey: String,
-        strategy: DeserializationStrategy<T>,
-    ): T? = runFirestoreCatching("get a document", kFireStoreKey, "id: $id") {
-        val doc = firestoreDBInstance.collection(kFireStoreKey).document(id).get()
-        if (!doc.exists) return@runFirestoreCatching null
-        doc.data(strategy)
-
-    }
+    override suspend fun <T> get(id: String, kFireStoreKey: String, strategy: DeserializationStrategy<T>): T? =
+        runFirestoreCatching("get a document", kFireStoreKey, "id: $id") {
+            val doc = firestoreDBInstance.collection(kFireStoreKey).document(id).get()
+            if (!doc.exists) return@runFirestoreCatching null
+            doc.data(strategy)
+        }
 
     override suspend fun fireStoreGetCollection(kFireStoreKey: String): QuerySnapshot =
         runFirestoreCatching("get a collection", kFireStoreKey) {
@@ -95,7 +86,7 @@ internal class FireBaseApiServiceImp(
     override suspend fun <T> getAllInCollection(
         path: String,
         strategy: DeserializationStrategy<T>,
-        applyActionOnCollection: (suspend (CollectionReference) -> Query)?,
+        applyActionOnCollection: (suspend (CollectionReference) -> Query)?
     ): List<T> = runFirestoreCatching("get all documents", path) {
         val collection = firestoreDBInstance.collection(path)
         val query = applyActionOnCollection?.invoke(collection) ?: collection
@@ -104,7 +95,7 @@ internal class FireBaseApiServiceImp(
 
     override suspend fun getAllInCollectionGroup(
         path: String,
-        applyActionOnCollection: (suspend (Query) -> Query)?,
+        applyActionOnCollection: (suspend (Query) -> Query)?
     ): List<Map<String, Any>> = runFirestoreCatching("get all documents (collection group)", path) {
         val collectionGroup = firestoreDBInstance.collectionGroup(path)
         val query = applyActionOnCollection?.invoke(collectionGroup) ?: collectionGroup
@@ -113,7 +104,7 @@ internal class FireBaseApiServiceImp(
 
     override suspend fun getCollectionCount(
         path: String,
-        applyActionOnCollection: (suspend (CollectionReference) -> Query)?,
+        applyActionOnCollection: (suspend (CollectionReference) -> Query)?
     ): Int = runFirestoreCatching("count a collection", path) {
         val collection = firestoreDBInstance.collection(path)
         val query: Query = applyActionOnCollection?.invoke(collection) ?: collection
@@ -122,7 +113,7 @@ internal class FireBaseApiServiceImp(
 
     override suspend fun getCollectionGroupCount(
         path: String,
-        applyActionOnCollection: (suspend (Query) -> Query)?,
+        applyActionOnCollection: (suspend (Query) -> Query)?
     ): Int = runFirestoreCatching("count a collection group", path) {
         val collectionGroup = firestoreDBInstance.collectionGroup(path)
         val query: Query = applyActionOnCollection?.invoke(collectionGroup) ?: collectionGroup
@@ -133,7 +124,7 @@ internal class FireBaseApiServiceImp(
         operation: String,
         kFireStoreKey: String? = null,
         dataDetails: String? = null,
-        block: suspend () -> T,
+        block: suspend () -> T
     ): T = try {
         block()
     } catch (error: Exception) {
@@ -150,7 +141,7 @@ internal class FireBaseApiServiceImp(
             dataDetails = dataDetails,
             kFireStoreKey = kFireStoreKey,
             code = code,
-            cause = error,
+            cause = error
         )
     }
 }

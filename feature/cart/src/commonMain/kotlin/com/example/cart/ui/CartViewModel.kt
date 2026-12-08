@@ -6,9 +6,10 @@ import com.example.cart.domain.usecase.CalculateTotalPriceUseCase
 import com.example.cart.domain.usecase.GetCartItemsUseCase
 import com.example.cart.domain.usecase.RemoveFromCartUseCase
 import com.example.cart.domain.usecase.UpdateCartItemQuantityUseCase
-import com.example.domain.cart.CartStateHolder
 import com.example.domain.Result
+import com.example.domain.cart.CartStateHolder
 import com.example.domain.retryWithExponentialBackoff
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -26,14 +27,13 @@ import nutrisport.core.systemdesign.generated.resources.Res
 import nutrisport.core.systemdesign.generated.resources.error_remove_item
 import nutrisport.core.systemdesign.generated.resources.error_update_quantity
 import resource.UiText
-import kotlin.time.Duration.Companion.milliseconds
 
 class CartViewModel(
     private val getCartItemsUseCase: GetCartItemsUseCase,
     private val removeFromCartUseCase: RemoveFromCartUseCase,
     private val updateCartItemQuantityUseCase: UpdateCartItemQuantityUseCase,
     private val calculateTotalPriceUseCase: CalculateTotalPriceUseCase,
-    private val cartStateHolder: CartStateHolder,
+    private val cartStateHolder: CartStateHolder
 ) : ViewModel() {
 
     private companion object {
@@ -69,7 +69,7 @@ class CartViewModel(
                     is Result.Success -> {
                         state.copy(
                             cartItems = itemsResult.data,
-                            isLoading = false,
+                            isLoading = false
                         )
                     }
 
@@ -83,7 +83,7 @@ class CartViewModel(
                         }
                         state.copy(
                             isLoading = false,
-                            error = UiText.DynamicString(errorMessage),
+                            error = UiText.DynamicString(errorMessage)
                         )
                     }
                 }
@@ -135,6 +135,7 @@ class CartViewModel(
 
             when (updateCartItemQuantityUseCase(cartItemId, newQuantity)) {
                 is Result.Success -> return@launch
+
                 else -> {
                     loadCart()
                     _events.send(CartEvent.ShowError(UiText.Resource(Res.string.error_update_quantity)))
@@ -152,7 +153,7 @@ class CartViewModel(
                     } else {
                         item
                     }
-                },
+                }
             )
         }
     }
@@ -169,6 +170,7 @@ class CartViewModel(
         viewModelScope.launch {
             when (removeFromCartUseCase(cartItemId)) {
                 is Result.Success -> Unit
+
                 else -> {
                     loadCart()
                     _events.send(CartEvent.ShowError(UiText.Resource(Res.string.error_remove_item)))

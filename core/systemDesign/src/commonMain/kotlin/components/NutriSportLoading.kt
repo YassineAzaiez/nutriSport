@@ -12,10 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun NutriSportLoading(
-    modifier: Modifier = Modifier,
-    fillMax: Boolean = true,
-) {
+fun NutriSportLoading(modifier: Modifier = Modifier, fillMax: Boolean = true) {
     Box(
         modifier = if (fillMax) modifier.fillMaxSize() else modifier.fillMaxWidth().padding(16.dp),
         contentAlignment = Alignment.Center

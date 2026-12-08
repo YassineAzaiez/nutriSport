@@ -30,7 +30,7 @@ fun ProductsByCategoryScreen(
     categoryName: String,
     viewModel: CategoryProductsViewModel,
     onGoBack: () -> Unit,
-    onProductClick: (productId: String) -> Unit,
+    onProductClick: (productId: String) -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -44,16 +44,16 @@ fun ProductsByCategoryScreen(
                 onSearchQueryChange = viewModel::onSearchQueryChanged,
                 isSearchActive = state.isSearchActive,
                 onSearchActiveChange = viewModel::toggleSearch,
-                onGoBack = onGoBack,
+                onGoBack = onGoBack
             )
-        },
+        }
     ) { innerPadding ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
                 .padding(horizontal = 16.dp),
-            contentAlignment = Alignment.Center,
+            contentAlignment = Alignment.Center
         ) {
             when {
                 state.isLoading && state.products.isEmpty() -> {
@@ -63,14 +63,14 @@ fun ProductsByCategoryScreen(
                 (state.error != null) && state.products.isEmpty() -> {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         ErrorCard(message = state.error?.asStringComposable() ?: "Error loading products")
                         TextButton(onClick = viewModel::loadProducts) {
                             Text(
                                 text = "Retry",
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.primary,
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
@@ -84,15 +84,15 @@ fun ProductsByCategoryScreen(
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
                         contentPadding = PaddingValues(vertical = 12.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         items(
                             items = state.products,
-                            key = { it.id },
+                            key = { it.id }
                         ) { product ->
                             ProductCard(
                                 product = product,
-                                onClick = onProductClick,
+                                onClick = onProductClick
                             )
                         }
                     }

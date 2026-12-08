@@ -16,11 +16,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import kotlinx.serialization.PolymorphicSerializer
 
 @Composable
-fun rememberNavigationState(
-    startRoute: NavKey,
-    topLevelRoutes: Set<NavKey>,
-): NavigationState {
-
+fun rememberNavigationState(startRoute: NavKey, topLevelRoutes: Set<NavKey>): NavigationState {
     val allRouteKeys = remember(startRoute, topLevelRoutes) {
         topLevelRoutes + startRoute
     }
@@ -58,17 +54,16 @@ fun rememberNavigationState(
         NavigationState(
             startRoute = startRoute,
             topLevelRoute = topLevelRoute,
-            backStacks = backStacks,
+            backStacks = backStacks
         )
     }
 }
-
 
 @Stable
 class NavigationState(
     val startRoute: NavKey,
     topLevelRoute: MutableState<NavKey>,
-    val backStacks: Map<NavKey, NavBackStack<NavKey>>,
+    val backStacks: Map<NavKey, NavBackStack<NavKey>>
 ) {
     var topLevelRoute: NavKey by topLevelRoute
 
@@ -82,10 +77,9 @@ class NavigationState(
             }
         }
 
-
-    internal fun displayedKeys(): List<NavKey> =
-        if (topLevelRoute == startRoute) listOf(startRoute)
-        else listOf(startRoute, topLevelRoute)
+    internal fun displayedKeys(): List<NavKey> = if (topLevelRoute == startRoute) {
+        listOf(startRoute)
+    } else {
+        listOf(startRoute, topLevelRoute)
+    }
 }
-
-

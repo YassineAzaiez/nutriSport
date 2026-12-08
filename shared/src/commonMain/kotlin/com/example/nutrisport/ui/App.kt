@@ -12,11 +12,9 @@ import com.mmk.kmpauth.core.KMPAuth
 import com.mmk.kmpauth.google.google
 import theme.NutriSportTheme
 
-
 @Composable
 @Preview
 fun App() {
-
     val isPreview = LocalInspectionMode.current
 
     remember {
@@ -26,7 +24,6 @@ fun App() {
             }
         }
     }
-
 
     NutriSportTheme {
         Surface(color = MaterialTheme.colorScheme.background) {

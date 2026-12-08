@@ -14,7 +14,7 @@ data class SourceFile(
     val packageName: String = "",
     val imports: List<String> = emptyList(),
     val classes: List<SourceClass> = emptyList(),
-    val interfaces: List<String> = emptyList(),
+    val interfaces: List<String> = emptyList()
 ) {
     /** Folders below the source root, e.g. [com, example, cart, ui]. */
     val folders: List<String> get() = path.substringAfter("/kotlin/").split('/').dropLast(1)
@@ -31,7 +31,7 @@ data class SourceClass(
     val parents: List<String> = emptyList(),
     val interfaceParents: List<String> = emptyList(),
     val isInternalOrPrivate: Boolean = false,
-    val hasMutableProperty: Boolean = false,
+    val hasMutableProperty: Boolean = false
 )
 
 private val productionPath = Regex("^/(core|feature|shared)/.*src/[A-Za-z]*[Mm]ain/kotlin/")
@@ -51,10 +51,10 @@ val projectSources: List<SourceFile> by lazy {
                         parents = declared.parents().map { it.name.substringBefore('<') },
                         interfaceParents = declared.parentInterfaces().map { it.name.substringBefore('<') },
                         isInternalOrPrivate = declared.hasInternalModifier || declared.hasPrivateModifier,
-                        hasMutableProperty = declared.properties().any { it.isVar },
+                        hasMutableProperty = declared.properties().any { it.isVar }
                     )
                 },
-                interfaces = file.interfaces().map { it.name },
+                interfaces = file.interfaces().map { it.name }
             )
         }
     // Fails instead of letting every rule pass because nothing was scanned.

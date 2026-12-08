@@ -1,7 +1,7 @@
 package com.example.nutrisport.architecture
 
-import org.junit.Ignore
 import kotlin.test.Test
+import org.junit.Ignore
 
 /**
  * The project against the Clean Architecture dependency rule (data and ui depend on domain,
@@ -16,43 +16,43 @@ class LayerRulesTest {
     @Test
     fun `domain does not import ui or data`() = assertNoViolations(
         "domain must not depend on outer layers:",
-        Rules.domainImportingOuterLayers(projectSources),
+        Rules.domainImportingOuterLayers(projectSources)
     )
 
     @Test
     fun `domain does not import frameworks`() = assertNoViolations(
         "domain must be plain Kotlin:",
-        Rules.domainImportingFrameworks(projectSources),
+        Rules.domainImportingFrameworks(projectSources)
     )
 
     @Test
     fun `only data and di use the data layer`() = assertNoViolations(
         "Use domain types and repository interfaces instead:",
-        Rules.dataUsedOutsideDataAndDi(projectSources),
+        Rules.dataUsedOutsideDataAndDi(projectSources)
     )
 
     @Test
     fun `ui does not import Firebase`() = assertNoViolations(
         "ui must not depend on Firebase:",
-        Rules.firebaseInUi(projectSources),
+        Rules.firebaseInUi(projectSources)
     )
 
     @Test
     fun `ViewModels do not depend on Context or Application`() = assertNoViolations(
         "ViewModels must not hold Android objects:",
-        Rules.viewModelsUsingAndroidObjects(projectSources),
+        Rules.viewModelsUsingAndroidObjects(projectSources)
     )
 
     @Test
     fun `implementations in data are internal`() = assertNoViolations(
         "Modules expose interfaces, not implementations:",
-        Rules.publicImplementationsInData(projectSources),
+        Rules.publicImplementationsInData(projectSources)
     )
 
     @Ignore("Waiting for the cart badge rework: CartStateHolder")
     @Test
     fun `domain holds no mutable state`() = assertNoViolations(
         "State belongs in the data or ui layer:",
-        Rules.mutableStateInDomain(projectSources),
+        Rules.mutableStateInDomain(projectSources)
     )
 }

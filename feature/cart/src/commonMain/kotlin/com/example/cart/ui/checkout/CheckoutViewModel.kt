@@ -1,14 +1,14 @@
 package com.example.cart.ui.checkout
 
-import enums.Countries
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.cart.domain.usecase.PlaceOrderUseCase
+import com.example.domain.Result
 import com.example.domain.cart.CartStateHolder
 import com.example.domain.entities.ShippingAddress
-import com.example.domain.Result
 import com.example.domain.repository.CustomerRepository
 import components.nutriSportForm.NutriSportFromState
+import enums.Countries
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -31,7 +31,7 @@ class CheckoutViewModel(
     private val totalPrice: Double,
     private val placeOrderUseCase: PlaceOrderUseCase,
     private val customerRepository: CustomerRepository,
-    private val cartStateHolder: CartStateHolder,
+    private val cartStateHolder: CartStateHolder
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CheckoutUiState(totalPrice = totalPrice))
@@ -71,10 +71,10 @@ class CheckoutViewModel(
                                         city = user.city,
                                         postalCode = if (user.postalCode == 0) null else user.postalCode,
                                         address = user.address,
-                                        phoneNumber = user.phoneNumber.number,
+                                        phoneNumber = user.phoneNumber.number
                                     ),
                                     selectedCountry = matchingCountry,
-                                    isLoading = false,
+                                    isLoading = false
                                 )
                             } else {
                                 state.copy(user = user, isLoading = false)
@@ -127,13 +127,13 @@ class CheckoutViewModel(
                 city = currentState.formState.city,
                 postalCode = currentState.formState.postalCode,
                 address = currentState.formState.address,
-                phoneNumber = currentState.formState.phoneNumber ?: "",
+                phoneNumber = currentState.formState.phoneNumber ?: ""
             )
 
             val result = placeOrderUseCase(
                 paymentMethod = paymentMethod,
                 totalPrice = totalPrice,
-                shippingAddress = shippingAddress,
+                shippingAddress = shippingAddress
             )
 
             if (result is Result.Success) {

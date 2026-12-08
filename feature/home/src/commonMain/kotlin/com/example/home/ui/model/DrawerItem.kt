@@ -11,10 +11,7 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import resource.Resource
 
-enum class DrawerItem(
-    val title: StringResource,
-    val icon: DrawableResource
-) {
+enum class DrawerItem(val title: StringResource, val icon: DrawableResource) {
     Profile(
         title = Res.string.profile_text,
         icon = Resource.Icon.Person
@@ -32,11 +29,11 @@ enum class DrawerItem(
         icon = Resource.Icon.Edit
     ),
     SignOut(
-        title =Res.string.sign_out_text,
+        title = Res.string.sign_out_text,
         icon = Resource.Icon.SignOut
     ),
     Admin(
-        title =Res.string.admin_panel_text,
+        title = Res.string.admin_panel_text,
         icon = Resource.Icon.Unlock
     )
 }

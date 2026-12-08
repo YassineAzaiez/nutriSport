@@ -13,9 +13,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.example.nutrisport.navigation.Screens
 import com.example.profile.ui.ProfileScreen
 
-fun EntryProviderScope<NavKey>.profileEntryProvider(
-    modifier: Modifier = Modifier
-) {
+fun EntryProviderScope<NavKey>.profileEntryProvider(modifier: Modifier = Modifier) {
     entry<Screens.Profile>(
         metadata = NavDisplay.transitionSpec {
             slideInHorizontally(
@@ -27,13 +25,12 @@ fun EntryProviderScope<NavKey>.profileEntryProvider(
                 initialOffsetX = { -300 },
                 animationSpec = tween(300)
             ) + fadeIn(tween(200)) togetherWith
-                    slideOutHorizontally(
-                        targetOffsetX = { -300 },
-                        animationSpec = tween(300)
-                    ) + fadeOut(tween(200))
+                slideOutHorizontally(
+                    targetOffsetX = { -300 },
+                    animationSpec = tween(300)
+                ) + fadeOut(tween(200))
         }
     ) { _ ->
         ProfileScreen(modifier)
     }
-
 }

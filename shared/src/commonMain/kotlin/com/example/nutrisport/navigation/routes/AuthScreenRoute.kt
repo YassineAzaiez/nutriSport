@@ -14,11 +14,7 @@ import com.example.auth.ui.screens.AuthScreen
 import com.example.nutrisport.navigation.Screens
 import org.koin.compose.viewmodel.koinViewModel
 
-fun EntryProviderScope<NavKey>.authEntryProvider(
-    modifier: Modifier = Modifier,
-) {
-
-
+fun EntryProviderScope<NavKey>.authEntryProvider(modifier: Modifier = Modifier) {
     entry<Screens.Auth>(
         metadata = NavDisplay.transitionSpec {
             slideInHorizontally(
@@ -30,17 +26,16 @@ fun EntryProviderScope<NavKey>.authEntryProvider(
                 initialOffsetX = { -300 },
                 animationSpec = tween(300)
             ) + fadeIn(tween(200)) togetherWith
-                    slideOutHorizontally(
-                        targetOffsetX = { -300 },
-                        animationSpec = tween(300)
-                    ) + fadeOut(tween(200))
+                slideOutHorizontally(
+                    targetOffsetX = { -300 },
+                    animationSpec = tween(300)
+                ) + fadeOut(tween(200))
         }
     ) { _ ->
         AuthScreen(
             modifier = modifier,
-            viewModel = koinViewModel(),
+            viewModel = koinViewModel()
 
         )
-
     }
 }
