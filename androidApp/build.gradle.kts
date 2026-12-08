@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.serialization)
     alias(libs.plugins.google.services)
     alias(libs.plugins.convention.ktlint)
+    alias(libs.plugins.convention.detekt)
 }
 
 kotlin {

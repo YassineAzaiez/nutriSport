@@ -1,0 +1,18 @@
+# Changes on top of detekt's default rules. Formatting rules are not enabled: ktlint owns those.
+
+naming:
+  FunctionNaming:
+    # Composables are named like types.
+    ignoreAnnotated: ['Composable']
+    excludes: ['**/commonTest/**', '**/androidHostTest/**', '**/androidDeviceTest/**', '**/iosTest/**', '**/test/**']
+
+complexity:
+  LongParameterList:
+    # Composables take many parameters by design.
+    ignoreAnnotated: ['Composable']
+
+style:
+  MagicNumber:
+    # Sizes, alphas and durations are written inline in Compose code.
+    ignoreAnnotated: ['Composable']
+    excludes: ['**/commonTest/**', '**/androidHostTest/**', '**/androidDeviceTest/**', '**/iosTest/**', '**/test/**']

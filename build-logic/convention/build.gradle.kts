@@ -6,6 +6,7 @@ dependencies {
     compileOnly(libs.android.gradle.plugin)
     compileOnly(libs.kotlin.gradle.plugin)
     compileOnly(libs.ktlint.gradle.plugin)
+    compileOnly(libs.detekt.gradle.plugin)
 }
 
 gradlePlugin {
@@ -25,6 +26,10 @@ gradlePlugin {
         register("ktlint") {
             id = libs.plugins.convention.ktlint.get().pluginId
             implementationClass = "KtlintConventionPlugin"
+        }
+        register("detekt") {
+            id = libs.plugins.convention.detekt.get().pluginId
+            implementationClass = "DetektConventionPlugin"
         }
     }
 }
