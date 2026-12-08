@@ -7,7 +7,8 @@ import com.example.data.helpers.COLLECTION_PRODUCTS
 import com.example.data.helpers.fireBaseService.FireBaseServiceApi
 import com.example.data.helpers.fireBaseService.FirestoreApiException
 import dev.gitlive.firebase.firestore.Direction
-import dev.gitlive.firebase.storage.File
+import com.example.adminpanel.data.mapper.toStorageFile
+import com.example.adminpanel.domain.model.ImageFile
 import dev.gitlive.firebase.storage.FirebaseStorage
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
@@ -110,7 +111,7 @@ class AdminPanelDataSourceImp(
     }
 
     @OptIn(ExperimentalUuidApi::class)
-    override suspend fun uploadImageToStorage(file: File, fileName: String): ApiResult<String> {
+    override suspend fun uploadImageToStorage(file: ImageFile, fileName: String): ApiResult<String> {
         val extractedPath = extractStoragePathFromUrl(fileName)
         val storagePath = when {
             extractedPath != null -> extractedPath
@@ -123,7 +124,7 @@ class AdminPanelDataSourceImp(
 
         return try {
             withTimeout(timeMillis = UPLOAD_TIMEOUT_MS) {
-                imageRef.putFile(file)
+                imageRef.putFile(file.toStorageFile())
                 val downloadUrl = imageRef.getDownloadUrl()
                 ApiResult.Success(downloadUrl)
             }

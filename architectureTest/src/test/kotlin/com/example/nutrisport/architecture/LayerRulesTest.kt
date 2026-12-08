@@ -30,7 +30,6 @@ class LayerRulesTest {
         domainFiles.assertNoImports("domain must not depend on data:") { it.isAppLayer("data") }
     }
 
-    @Ignore("Firebase File (adminPanel), KMPAuthUser (auth), Compose resources (home)")
     @Test
     fun `domain does not import frameworks`() {
         domainFiles.assertNoImports("domain must be plain Kotlin:") { import ->
@@ -43,7 +42,6 @@ class LayerRulesTest {
         uiFiles.assertNoImports("ui must use domain types, not data types:") { it.isAppLayer("data") }
     }
 
-    @Ignore("Step 6: Firebase File is used to upload product images")
     @Test
     fun `ui does not import Firebase`() {
         uiFiles.assertNoImports("ui must not depend on Firebase:") { it.startsWith("dev.gitlive.") }

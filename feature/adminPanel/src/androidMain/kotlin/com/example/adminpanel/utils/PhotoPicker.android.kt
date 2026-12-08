@@ -6,7 +6,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
-import dev.gitlive.firebase.storage.File
+import com.example.adminpanel.domain.model.ImageFile
 
 @Suppress("EXPECT_ACTUAL_CLASSIFIERS_ARE_IN_BETA_WARNING")
 actual class PhotoPicker actual constructor() {
@@ -20,9 +20,9 @@ actual class PhotoPicker actual constructor() {
     }
 
     @Composable
-    actual fun InitializePhotoPicker(onImageSelect: (File?) -> Unit) {
+    actual fun InitializePhotoPicker(onImageSelect: (ImageFile?) -> Unit) {
         launcher = rememberLauncherForActivityResult(
             ActivityResultContracts.PickVisualMedia()
-        ) { uri -> onImageSelect(uri?.let { File(it) }) }
+        ) { uri -> onImageSelect(uri?.let { ImageFile(it.toString()) }) }
     }
 }

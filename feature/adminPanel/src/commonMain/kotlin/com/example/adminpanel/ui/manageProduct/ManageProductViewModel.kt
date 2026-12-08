@@ -11,7 +11,7 @@ import com.example.adminpanel.ui.manageProduct.uiState.ProductForm
 import com.example.adminpanel.utils.ProductChangeBus
 import com.example.domain.Result
 import com.example.domain.enums.ProductCategory
-import dev.gitlive.firebase.storage.File
+import com.example.adminpanel.domain.model.ImageFile
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -326,7 +326,7 @@ class ManageProductViewModel(
         }
     }
 
-    private fun uploadImageToStorage(file: File?) = viewModelScope.launch {
+    private fun uploadImageToStorage(file: ImageFile?) = viewModelScope.launch {
 
         if (file == null) {
             _uiEvent.emit(

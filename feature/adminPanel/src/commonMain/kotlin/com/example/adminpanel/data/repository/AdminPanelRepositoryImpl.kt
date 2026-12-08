@@ -9,7 +9,7 @@ import com.example.data.mappers.toDomainResult
 import com.example.data.mappers.toEntity
 import com.example.domain.Result
 import com.example.domain.entities.Product
-import dev.gitlive.firebase.storage.File
+import com.example.adminpanel.domain.model.ImageFile
 
 class AdminPanelRepositoryImpl(
     private val dataSource: AdminPanelDataSource,
@@ -26,7 +26,7 @@ class AdminPanelRepositoryImpl(
         return dataSource.deleteProduct(id).toDomainResult()
     }
 
-    override suspend fun uploadImageToStorage(file: File, fileName: String): Result<String> {
+    override suspend fun uploadImageToStorage(file: ImageFile, fileName: String): Result<String> {
         return when (val result = dataSource.uploadImageToStorage(file, fileName)) {
             is ApiResult.Success -> Result.Success(result.data)
             is ApiResult.Error.Timeout -> Result.Error.Timeout
