@@ -40,7 +40,7 @@ import rememberMessageBarState
 import theme.NutriSportTheme
 
 @Composable
-fun AuthScreen(modifier: Modifier, viewModel: AuthViewModel) {
+fun AuthScreen(viewModel: AuthViewModel, modifier: Modifier = Modifier) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val messageBarState = rememberMessageBarState()
     val googleSignIn = rememberGoogleAuthState(onResult = viewModel::onGoogleSignInResult)

@@ -55,5 +55,4 @@ fun CustomDrawer(modifier: Modifier = Modifier, onClick: (DrawerItem) -> Unit) {
             onClick = onClick
         )
     }
-    Spacer(modifier = Modifier.height(24.dp))
 }

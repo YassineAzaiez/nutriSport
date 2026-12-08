@@ -18,6 +18,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -52,6 +53,7 @@ fun ManageProductScreen(modifier: Modifier = Modifier, viewModel: ManageProductV
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val messageBarState = rememberMessageBarState()
     var showMenu by remember { mutableStateOf(false) }
+    val currentOnGoBack by rememberUpdatedState(onGoBack)
 
     LaunchedEffect(Unit) {
         viewModel.uiEvent.collectLatest { event ->
@@ -65,7 +67,7 @@ fun ManageProductScreen(modifier: Modifier = Modifier, viewModel: ManageProductV
                 }
 
                 is ManageProductUiEvent.NavigateBack -> {
-                    onGoBack()
+                    currentOnGoBack()
                 }
             }
         }

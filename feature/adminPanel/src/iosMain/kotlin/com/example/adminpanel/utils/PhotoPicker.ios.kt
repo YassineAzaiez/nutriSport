@@ -5,6 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import com.example.adminpanel.domain.model.ImageFile
 import platform.Foundation.NSURL
 import platform.UIKit.UIApplication
@@ -30,6 +31,7 @@ actual class PhotoPicker actual constructor() {
     @Composable
     actual fun InitializePhotoPicker(onImageSelect: (ImageFile?) -> Unit) {
         val openPhotoPickerState by remember { openPhotoPicker }
+        val currentOnImageSelect by rememberUpdatedState(onImageSelect)
 
         LaunchedEffect(openPhotoPickerState) {
             if (openPhotoPickerState) {
@@ -40,7 +42,7 @@ actual class PhotoPicker actual constructor() {
                     mediaTypes = listOf("public.image", "public.heif")
                     delegate = PickerDelegate(
                         callback = { file ->
-                            onImageSelect(file)
+                            currentOnImageSelect(file)
                             openPhotoPicker.value = false
                         }
                     )
