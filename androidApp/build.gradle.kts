@@ -47,6 +47,12 @@ android {
     buildFeatures {
         compose = true
     }
+    lint {
+        // One run on the app also checks every module it depends on.
+        checkDependencies = true
+        // Version updates are handled separately; these notices bury the real findings.
+        disable += setOf("NewerVersionAvailable", "GradleDependency", "AndroidGradlePluginVersion")
+    }
 }
 dependencies {
 
