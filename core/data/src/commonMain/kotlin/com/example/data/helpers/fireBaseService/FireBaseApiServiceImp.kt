@@ -5,6 +5,7 @@ import dev.gitlive.firebase.firestore.FirebaseFirestore
 import dev.gitlive.firebase.firestore.Query
 import dev.gitlive.firebase.firestore.QuerySnapshot
 import dev.gitlive.firebase.firestore.WriteBatch
+import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.SerializationStrategy
 
@@ -120,6 +121,8 @@ internal class FireBaseApiServiceImp(private val firestoreDBInstance: FirebaseFi
         query.get().documents.size
     }
 
+    // Firestore failures have no common type, so everything except cancellation is wrapped.
+    @Suppress("TooGenericExceptionCaught")
     private suspend fun <T> runFirestoreCatching(
         operation: String,
         kFireStoreKey: String? = null,
@@ -127,6 +130,8 @@ internal class FireBaseApiServiceImp(private val firestoreDBInstance: FirebaseFi
         block: suspend () -> T
     ): T = try {
         block()
+    } catch (e: CancellationException) {
+        throw e
     } catch (error: Exception) {
         val errorString = error.toString() + " " + (error.message ?: "")
         val code = when {
