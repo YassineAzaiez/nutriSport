@@ -75,32 +75,34 @@ fun ProductDetailsScreen(viewModel: ProductDetailsViewModel, onGoBack: () -> Uni
                 )
             }
         }
-    ) { _ ->
-        when {
-            state.isLoading && product == null -> {
-                NutriSportLoading()
-            }
-
-            product == null -> Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                ErrorCard(message = state.error ?: "Product not found")
-                TextButton(onClick = viewModel::loadProduct) {
-                    Text(
-                        text = stringResource(HomeRes.string.retry),
-                        color = MaterialTheme.colorScheme.primary
-                    )
+    ) { innerPadding ->
+        Box(modifier = Modifier.padding(innerPadding)) {
+            when {
+                state.isLoading && product == null -> {
+                    NutriSportLoading()
                 }
+
+                product == null -> Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    ErrorCard(message = state.error ?: "Product not found")
+                    TextButton(onClick = viewModel::loadProduct) {
+                        Text(
+                            text = stringResource(HomeRes.string.retry),
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+
+                else -> ProductContent(
+                    product = product
+
+                )
             }
-
-            else -> ProductContent(
-                product = product
-
-            )
         }
     }
 }
