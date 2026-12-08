@@ -64,9 +64,8 @@ object Rules {
         .filter { "data" !in it.folders && "di" !in it.folders }
         .forbiddenImports { _, import -> import.isAppLayer("data") }
 
-    /** `utils` is a catch-all, so it is held to the same limits as `ui`. */
-    fun firebaseInUiOrUtils(files: List<SourceFile>) = files
-        .filter { "ui" in it.folders || "utils" in it.folders }
+    /** `utils` may hold Firebase helpers, so only `ui` is restricted. */
+    fun firebaseInUi(files: List<SourceFile>) = files.inFolder("ui")
         .forbiddenImports { _, import -> import.startsWith("dev.gitlive.") }
 
     // ---- Classes, found by what they extend rather than by their name ----

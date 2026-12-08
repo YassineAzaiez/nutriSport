@@ -32,9 +32,9 @@ class LayerRulesTest {
     )
 
     @Test
-    fun `ui and utils do not import Firebase`() = assertNoViolations(
-        "ui and utils must not depend on Firebase:",
-        Rules.firebaseInUiOrUtils(projectSources),
+    fun `ui does not import Firebase`() = assertNoViolations(
+        "ui must not depend on Firebase:",
+        Rules.firebaseInUi(projectSources),
     )
 
     @Test

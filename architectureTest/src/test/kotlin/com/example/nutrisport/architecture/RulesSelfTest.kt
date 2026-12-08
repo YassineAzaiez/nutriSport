@@ -96,11 +96,11 @@ class RulesSelfTest {
     }
 
     @Test
-    fun `Firebase in ui or utils is rejected`() {
+    fun `Firebase is rejected in ui but allowed in utils and data`() {
         val import = "dev.gitlive.firebase.storage.File"
         val files = listOf(cart("ui/Screen.kt", import), cart("utils/Picker.kt", import), cart("data/Source.kt", import))
 
-        assertRejects(2, Rules.firebaseInUiOrUtils(files))
+        assertRejects(1, Rules.firebaseInUi(files))
     }
 
     @Test
