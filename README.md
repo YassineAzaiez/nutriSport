@@ -34,10 +34,13 @@ Arrows mean "depends on".
 flowchart TD
     androidApp["androidApp"] --> shared
     iosApp["iosApp (Xcode)"] --> shared
-    shared --> features
-    shared --> core
 
-    subgraph features["feature"]
+    shared --> features
+    shared --> data
+    shared --> systemDesign
+    shared --> domain
+
+    subgraph features["feature (no dependencies between features)"]
         auth
         home
         categories
@@ -46,16 +49,21 @@ flowchart TD
         adminPanel
     end
 
-    features --> core
+    features --> data
+    features --> systemDesign
+    features --> domain
 
     subgraph core["core"]
         data
-        domain
         systemDesign
-        data --> domain
-        systemDesign --> domain
+        domain
     end
+
+    data --> domain
+    systemDesign --> domain
 ```
+
+`domain` depends on no other module. The rules in `architectureTest/` fail if a feature depends on another feature, or `core` depends on a feature.
 
 ### Layers
 
