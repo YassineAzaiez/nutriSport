@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>LongMethod:CartItemCard.kt:@Composable fun CartItemCard</ID>
+    <ID>LongMethod:CartScreen.kt:@Composable fun CartScreen</ID>
+    <ID>LongMethod:CheckoutScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun CheckoutScreen</ID>
+  </CurrentIssues>
+</SmellBaseline>

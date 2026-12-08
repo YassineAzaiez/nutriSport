@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>LongMethod:AddProductForm.kt:@Composable fun AddProductScreenContent</ID>
+    <ID>LongMethod:AdminPanelScreen.kt:@Composable private fun AdminPanelContent</ID>
+    <ID>LongMethod:ImagePicker.kt:@Composable fun ImagePicker</ID>
+    <ID>LongMethod:ManageProductScreen.kt:@Composable fun ManageProductScreen</ID>
+  </CurrentIssues>
+</SmellBaseline>
