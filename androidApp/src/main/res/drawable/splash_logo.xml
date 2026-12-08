@@ -1,4 +1,7 @@
+<!-- A splash screen icon is 240dp by design, above the usual limit for icons. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="VectorRaster"
     android:width="240dp"
     android:height="240dp"
     android:viewportWidth="240"
