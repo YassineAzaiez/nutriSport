@@ -12,25 +12,12 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.NavDisplay
 import com.example.categories.ui.CategoriesScreen
 import com.example.nutrisport.navigation.Screens
+import com.example.nutrisport.navigation.slideTransitions
 import com.example.nutrisport.navigation.utils.Navigator
 
 fun EntryProviderScope<NavKey>.categoriesEntryProvider(navigator: Navigator, modifier: Modifier = Modifier) {
     entry<Screens.Categories>(
-        metadata = NavDisplay.transitionSpec {
-            slideInHorizontally(
-                initialOffsetX = { 300 },
-                animationSpec = tween(300)
-            ) togetherWith fadeOut(tween(200))
-        } + NavDisplay.popTransitionSpec {
-            slideInHorizontally(
-                initialOffsetX = { -300 },
-                animationSpec = tween(300)
-            ) + fadeIn(tween(200)) togetherWith
-                slideOutHorizontally(
-                    targetOffsetX = { -300 },
-                    animationSpec = tween(300)
-                ) + fadeOut(tween(200))
-        }
+        metadata = slideTransitions
     ) { _ ->
         CategoriesScreen(
             modifier = modifier,
