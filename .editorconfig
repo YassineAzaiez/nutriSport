@@ -1,0 +1,14 @@
+root = true
+
+# Read by both ktlint and Android Studio.
+[*.{kt,kts}]
+indent_size = 4
+indent_style = space
+insert_final_newline = true
+max_line_length = 120
+
+# Follow the Android Kotlin style guide.
+ktlint_code_style = android_studio
+
+# Composables are named like types (PascalCase), not like functions.
+ktlint_function_naming_ignore_when_annotated_with = Composable

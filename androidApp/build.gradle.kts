@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.serialization)
     alias(libs.plugins.google.services)
+    alias(libs.plugins.convention.ktlint)
 }
 
 kotlin {
