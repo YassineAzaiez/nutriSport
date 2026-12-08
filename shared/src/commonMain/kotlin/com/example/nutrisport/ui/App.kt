@@ -1,4 +1,4 @@
-package com.example.nutrisport
+package com.example.nutrisport.ui
 
 import NutriSport.shared.BuildConfig
 import androidx.compose.material3.MaterialTheme

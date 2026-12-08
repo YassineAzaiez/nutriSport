@@ -1,6 +1,6 @@
 package com.example.profile.ui.uiState
 
-import Countries
+import enums.Countries
 import components.nutriSportForm.NutriSportFromState
 
 sealed interface ProfileUiAction {

@@ -1,6 +1,6 @@
 package com.example.cart.ui.checkout
 
-import Countries
+import enums.Countries
 import androidx.compose.runtime.Immutable
 import com.example.domain.entities.CustomerEntity
 import components.nutriSportForm.NutriSportFromState

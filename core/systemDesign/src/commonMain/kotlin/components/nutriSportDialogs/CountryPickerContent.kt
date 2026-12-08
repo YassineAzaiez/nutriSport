@@ -1,6 +1,6 @@
 package components.nutriSportDialogs
 
-import Countries
+import enums.Countries
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable

@@ -1,6 +1,6 @@
 package com.example.profile.ui
 
-import Countries
+import enums.Countries
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.domain.Result

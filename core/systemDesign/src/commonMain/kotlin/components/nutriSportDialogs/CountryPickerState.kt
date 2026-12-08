@@ -1,6 +1,6 @@
 package components.nutriSportDialogs
 
-import Countries
+import enums.Countries
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf

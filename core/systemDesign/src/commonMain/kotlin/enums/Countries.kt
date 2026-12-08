@@ -1,3 +1,5 @@
+package enums
+
 import org.jetbrains.compose.resources.DrawableResource
 import resource.Resource
 

@@ -1,4 +1,4 @@
-package com.example.home.ui.homeState
+package com.example.home.ui.home.homeState
 
 import resource.UiText
 
