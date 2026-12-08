@@ -44,21 +44,14 @@ flowchart TD
         cart
         profile
         adminPanel
-        home --> cart
-        home --> adminPanel
-        categories --> adminPanel
-        cart --> adminPanel
-        cart --> profile
     end
 
     features --> core
 
     subgraph core["core"]
-        di
         data
         domain
         systemDesign
-        di --> data
         data --> domain
         systemDesign --> domain
     end
@@ -88,7 +81,6 @@ nutriSport/
 ├── core/
 │   ├── domain/        Entities, repository contracts, use cases
 │   ├── data/          Firebase access, models, mappers, preferences
-│   ├── di/            Koin initialisation
 │   └── systemDesign/  Theme, reusable components, resources
 └── feature/
     ├── auth/          Sign-in

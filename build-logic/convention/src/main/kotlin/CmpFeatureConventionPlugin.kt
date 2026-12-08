@@ -15,7 +15,6 @@ class CmpFeatureConventionPlugin : Plugin<Project> {
                 "commonMainImplementation"(project(":core:domain"))
                 "commonMainImplementation"(project(":core:data"))
                 "commonMainImplementation"(project(":core:systemDesign"))
-                "commonMainImplementation"(project(":core:di"))
                 "commonMainImplementation"(library("koin-compose-viewmodel"))
                 "commonMainImplementation"(library("compose-resources"))
             }

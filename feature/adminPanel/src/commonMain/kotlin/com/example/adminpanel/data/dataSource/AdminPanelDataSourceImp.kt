@@ -18,7 +18,7 @@ import kotlin.uuid.ExperimentalUuidApi
 
 private const val UPLOAD_TIMEOUT_MS = 30_000L
 
-class AdminPanelDataSourceImp(
+internal class AdminPanelDataSourceImp(
     private val fireBaseService: FireBaseServiceApi,
     private val fireBaseStorage: FirebaseStorage,
 ) : AdminPanelDataSource {

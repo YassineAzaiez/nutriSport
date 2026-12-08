@@ -37,7 +37,6 @@ include(":shared")
 include(":feature:auth")
 include(":core:systemDesign")
 
-include(":core:di")
 include(":core:domain")
 include(":core:data")
 include(":feature:home")

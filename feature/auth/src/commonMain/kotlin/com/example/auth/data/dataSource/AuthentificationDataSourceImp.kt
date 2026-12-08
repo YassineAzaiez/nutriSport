@@ -11,7 +11,7 @@ import dev.gitlive.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class AuthentificationDataSourceImp(
+internal class AuthentificationDataSourceImp(
     val fireBaseService: FireBaseServiceApi,
     val fireBaseAuth: FirebaseAuth
 ) : AuthentificationDataSource {

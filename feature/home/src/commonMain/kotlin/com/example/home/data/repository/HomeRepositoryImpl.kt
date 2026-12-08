@@ -8,7 +8,7 @@ import com.example.home.data.dataSource.HomeDataSource
 import com.example.home.domain.enums.ProductFilterType
 import com.example.home.domain.repository.HomeRepository
 
-class HomeRepositoryImpl(
+internal class HomeRepositoryImpl(
     private val homeDataSource: HomeDataSource,
 ) : HomeRepository {
 

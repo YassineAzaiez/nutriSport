@@ -10,7 +10,7 @@ import com.example.data.models.ProductModel
 import dev.gitlive.firebase.firestore.Direction
 import dev.gitlive.firebase.firestore.Query
 
-class SharedDataSourceImp(
+internal class SharedDataSourceImp(
     private val fireBaseService: FireBaseServiceApi,
 ) : SharedDataSource {
 

@@ -11,7 +11,7 @@ import com.example.domain.Result
 import com.example.domain.entities.Product
 import com.example.adminpanel.domain.model.ImageFile
 
-class AdminPanelRepositoryImpl(
+internal class AdminPanelRepositoryImpl(
     private val dataSource: AdminPanelDataSource,
 ) : AdminPanelRepository {
     override suspend fun addProduct(product: ProductRequest): Result<Unit> {

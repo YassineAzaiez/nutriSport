@@ -8,7 +8,7 @@ import com.example.data.models.ProductModel
 import com.example.home.domain.enums.ProductFilterType
 import dev.gitlive.firebase.firestore.Direction
 
-class HomeDataSourceImp(
+internal class HomeDataSourceImp(
     private val fireBaseService: FireBaseServiceApi,
 ) : HomeDataSource {
     override suspend fun getProducts(filterType: ProductFilterType): ApiResult<List<ProductModel>> {

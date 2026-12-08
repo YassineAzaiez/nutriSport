@@ -10,7 +10,7 @@ import com.example.domain.entities.Product
 import com.example.domain.repository.SharedRepository
 import dev.gitlive.firebase.auth.FirebaseAuth
 
-class SharedRepositoryImpl(
+internal class SharedRepositoryImpl(
     private val sharedDataSource: SharedDataSource,
     private val firebaseAuth: FirebaseAuth,
 ) : SharedRepository {

@@ -4,10 +4,11 @@ import com.example.adminpanel.di.adminPanelModule
 import com.example.auth.di.authModule
 import com.example.cart.di.cartModule
 import com.example.categories.di.categoriesModule
-import com.example.di.startKoin
+import com.example.data.di.coreDataModule
 import com.example.home.di.homeModule
 import com.example.profile.di.profileModule
 import org.koin.core.KoinApplication
+import org.koin.core.context.startKoin as startKoinApplication
 
 private val allFeatureModules = listOf(
     authModule,
@@ -20,8 +21,8 @@ private val allFeatureModules = listOf(
 )
 
 fun startKoin(config: (KoinApplication.() -> Unit)? = null) {
-    startKoin(
-        config = config,
-        featureModules = allFeatureModules,
-    )
+    startKoinApplication {
+        config?.invoke(this)
+        modules(allFeatureModules + coreDataModule)
+    }
 }

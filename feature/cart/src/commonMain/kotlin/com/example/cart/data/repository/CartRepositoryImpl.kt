@@ -10,7 +10,7 @@ import com.example.domain.Result
 import com.example.domain.entities.CartItemEntity
 import dev.gitlive.firebase.auth.FirebaseAuth
 
-class CartRepositoryImpl(
+internal class CartRepositoryImpl(
     private val cartDataSource: CartDataSource,
     private val firebaseAuth: FirebaseAuth,
 ) : CartRepository {

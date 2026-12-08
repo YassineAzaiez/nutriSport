@@ -11,7 +11,7 @@ import com.example.profile.domain.repository.ProfileRepository
 import dev.gitlive.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.flow.Flow
 
-class ProfileRepositoryImpl(
+internal class ProfileRepositoryImpl(
     private val profileDataSource: ProfileDataSource,
     private val appPreference: NutriSportAppPreference,
     private val fireBaseAuth: FirebaseAuth,

@@ -9,7 +9,7 @@ import com.example.domain.Result
 import com.example.domain.entities.AuthUser
 import kotlinx.coroutines.flow.Flow
 
-class AuthentificationRepositoryImp(
+internal class AuthentificationRepositoryImp(
     private val authentificationDataSource: AuthentificationDataSource,
     private val appPreference: NutriSportAppPreference
 ) : AuthentificationRepository {

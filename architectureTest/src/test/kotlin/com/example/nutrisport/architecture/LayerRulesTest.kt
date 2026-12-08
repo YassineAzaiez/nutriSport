@@ -75,7 +75,6 @@ class LayerRulesTest {
         assertNoViolations("State belongs in the data or ui layer:", violations)
     }
 
-    @Ignore("Step 8: implementations are still public")
     @Test
     fun `data source and repository implementations are internal`() {
         val implementationName = Regex("(DataSource|Repository)(Imp|Impl)?$")

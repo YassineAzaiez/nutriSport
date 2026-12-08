@@ -12,7 +12,7 @@ import com.example.data.models.ProductModel
 import com.example.data.models.ShippingAddressModel
 import kotlin.time.Clock
 
-class CartDataSourceImp(
+internal class CartDataSourceImp(
     private val fireBaseService: FireBaseServiceApi,
 ) : CartDataSource {
 

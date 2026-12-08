@@ -5,7 +5,7 @@ import com.example.domain.entities.CustomerEntity
 import com.example.domain.repository.CustomerRepository
 import kotlinx.coroutines.flow.Flow
 
-class DataStoreCustomerRepository(
+internal class DataStoreCustomerRepository(
     appPreference: NutriSportAppPreference,
 ) : CustomerRepository {
 

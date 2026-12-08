@@ -6,7 +6,7 @@ import com.example.data.helpers.COLLECTION_CUSTOMERS
 import com.example.data.helpers.fireBaseService.FireBaseServiceApi
 import com.example.data.helpers.fireBaseService.FirestoreApiException
 
-class ProfileDataSourceImp(
+internal class ProfileDataSourceImp(
     private val fireBaseService: FireBaseServiceApi,
 ) : ProfileDataSource {
 

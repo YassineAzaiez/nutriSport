@@ -92,7 +92,6 @@ kotlin {
             implementation(libs.auth.firebase.kmp)
             implementation(projects.core.systemDesign)
             implementation(projects.core.data)
-            implementation(projects.core.di)
             api(libs.bundles.koin.bundle)
             api(libs.bundles.coil.bundle)
             api(libs.bundles.settings.bundle)
