@@ -1,3 +1,6 @@
+// Named after what a theme folder usually holds; typography belongs here next to FontSize.
+@file:Suppress("MatchingDeclarationName")
+
 package theme
 
 import androidx.compose.material3.Typography

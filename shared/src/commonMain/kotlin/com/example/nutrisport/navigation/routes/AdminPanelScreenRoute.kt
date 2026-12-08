@@ -14,6 +14,7 @@ import com.example.adminpanel.ui.adminPanel.AdminPanelScreen
 import com.example.adminpanel.ui.manageProduct.ManageProductScreen
 import com.example.adminpanel.ui.manageProduct.ManageProductViewModel
 import com.example.nutrisport.navigation.Screens
+import com.example.nutrisport.navigation.slideTransitions
 import com.example.nutrisport.navigation.utils.Navigator
 import io.ktor.http.parametersOf
 import org.koin.compose.viewmodel.koinViewModel
@@ -21,21 +22,7 @@ import org.koin.core.parameter.parametersOf
 
 fun EntryProviderScope<NavKey>.adminPanelEntryProvider(navigator: Navigator, modifier: Modifier = Modifier) {
     entry<Screens.AdminPanel>(
-        metadata = NavDisplay.transitionSpec {
-            slideInHorizontally(
-                initialOffsetX = { 300 },
-                animationSpec = tween(300)
-            ) togetherWith fadeOut(tween(200))
-        } + NavDisplay.popTransitionSpec {
-            slideInHorizontally(
-                initialOffsetX = { -300 },
-                animationSpec = tween(300)
-            ) + fadeIn(tween(200)) togetherWith
-                slideOutHorizontally(
-                    targetOffsetX = { -300 },
-                    animationSpec = tween(300)
-                ) + fadeOut(tween(200))
-        }
+        metadata = slideTransitions
     ) { _ ->
         AdminPanelScreen(
             viewModel = koinViewModel(),
@@ -49,21 +36,7 @@ fun EntryProviderScope<NavKey>.adminPanelEntryProvider(navigator: Navigator, mod
 
 fun EntryProviderScope<NavKey>.manageProductEntryProvider(navigator: Navigator, modifier: Modifier = Modifier) {
     entry<Screens.ManageProduct>(
-        metadata = NavDisplay.transitionSpec {
-            slideInHorizontally(
-                initialOffsetX = { 300 },
-                animationSpec = tween(300)
-            ) togetherWith fadeOut(tween(200))
-        } + NavDisplay.popTransitionSpec {
-            slideInHorizontally(
-                initialOffsetX = { -300 },
-                animationSpec = tween(300)
-            ) + fadeIn(tween(200)) togetherWith
-                slideOutHorizontally(
-                    targetOffsetX = { -300 },
-                    animationSpec = tween(300)
-                ) + fadeOut(tween(200))
-        }
+        metadata = slideTransitions
     ) { key ->
 
         val viewModel: ManageProductViewModel = koinViewModel(

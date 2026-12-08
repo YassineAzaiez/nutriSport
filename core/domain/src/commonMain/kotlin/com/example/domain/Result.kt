@@ -16,6 +16,8 @@ sealed interface Result<out T> {
     }
 }
 
+// Any failure of the block becomes a result and is retried. Cancellation is rethrown.
+@Suppress("TooGenericExceptionCaught")
 suspend fun <T> retryWithExponentialBackoff(
     maxRetries: Int = 3,
     initialDelayMs: Long = 500L,
