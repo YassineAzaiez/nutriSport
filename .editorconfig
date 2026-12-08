@@ -12,3 +12,6 @@ ktlint_code_style = android_studio
 
 # Composables are named like types (PascalCase), not like functions.
 ktlint_function_naming_ignore_when_annotated_with = Composable
+
+# The theme colours are passed down on purpose.
+compose_allowed_composition_locals = LocalNutriSportCategoriesColors
