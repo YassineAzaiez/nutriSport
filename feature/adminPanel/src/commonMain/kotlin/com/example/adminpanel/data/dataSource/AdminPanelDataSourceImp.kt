@@ -100,6 +100,8 @@ internal class AdminPanelDataSourceImp(
         ApiResult.Error.Unknown
     }
 
+    // Storage failures have no common type. Cancellation is rethrown.
+    @Suppress("TooGenericExceptionCaught")
     @OptIn(ExperimentalUuidApi::class)
     override suspend fun uploadImageToStorage(file: ImageFile, fileName: String): ApiResult<String> {
         val extractedPath = extractStoragePathFromUrl(fileName)
@@ -127,8 +129,7 @@ internal class AdminPanelDataSourceImp(
             ApiResult.Error.Timeout
         } catch (e: CancellationException) {
             throw e
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (_: Exception) {
             ApiResult.Error.Unknown
         }
     }
@@ -147,14 +148,8 @@ internal class AdminPanelDataSourceImp(
     }
 
     private fun extractStoragePathFromUrl(url: String): String? {
-        return try {
-            val oIndex = url.indexOf("/o/")
-            if (oIndex == -1) return null
-            val pathPart = url.substring(oIndex + 3).substringBefore("?")
-            if (pathPart.isBlank()) return null
-            pathPart.replace("%2F", "/", ignoreCase = true)
-        } catch (_: Exception) {
-            null
-        }
+        // Empty when the URL has no "/o/" part.
+        val path = url.substringAfter("/o/", missingDelimiterValue = "").substringBefore("?")
+        return path.takeIf { it.isNotBlank() }?.replace("%2F", "/", ignoreCase = true)
     }
 }
