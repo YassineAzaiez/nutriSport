@@ -24,10 +24,10 @@ import utils.noRippleClickable
 
 @Composable
 fun AppBottomBar(
-    modifier: Modifier = Modifier,
     currentDestination: BottomBarDestination,
-    hasItems: Boolean = false,
     onNavigateToDestination: (BottomBarDestination) -> Unit,
+    modifier: Modifier = Modifier,
+    hasItems: Boolean = false
 ) {
     Row(
         modifier = modifier

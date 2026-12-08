@@ -3,6 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 // Architecture rules for the whole project. Test code only: no module depends on this one.
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.convention.ktlint)
 }
 
 java {

@@ -1,9 +1,9 @@
 package com.example.cart.ui.checkout
 
-import enums.Countries
 import androidx.compose.runtime.Immutable
 import com.example.domain.entities.CustomerEntity
 import components.nutriSportForm.NutriSportFromState
+import enums.Countries
 import resource.UiText
 
 @Immutable
@@ -14,5 +14,5 @@ data class CheckoutUiState(
     val isCountryPickerOpen: Boolean = false,
     val isLoading: Boolean = false,
     val error: UiText? = null,
-    val user: CustomerEntity? = null,
+    val user: CustomerEntity? = null
 )

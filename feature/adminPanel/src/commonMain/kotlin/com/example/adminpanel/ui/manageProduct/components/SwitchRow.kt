@@ -14,17 +14,11 @@ import androidx.compose.ui.graphics.Color
 import theme.NutriSportTheme
 
 @Composable
- fun SwitchRow(
-    modifier: Modifier = Modifier,
-    label: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-) {
-
+fun SwitchRow(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Text(
             text = label,
@@ -35,7 +29,7 @@ import theme.NutriSportTheme
             onCheckedChange = onCheckedChange,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = MaterialTheme.colorScheme.background,
-                checkedTrackColor =  NutriSportTheme.extraColors.brandOrange,
+                checkedTrackColor = NutriSportTheme.extraColors.brandOrange,
                 checkedBorderColor = NutriSportTheme.extraColors.brandOrange,
                 uncheckedThumbColor = Color.White,
                 uncheckedTrackColor = MaterialTheme.colorScheme.outline,

@@ -18,10 +18,7 @@ import org.jetbrains.compose.resources.painterResource
 import resource.Resource
 
 @Composable
-internal fun Selector(
-    modifier: Modifier = Modifier,
-    isSelected: Boolean = false,
-) {
+internal fun Selector(modifier: Modifier = Modifier, isSelected: Boolean = false) {
     val animatedBackground by animateColorAsState(
         targetValue = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.background
     )

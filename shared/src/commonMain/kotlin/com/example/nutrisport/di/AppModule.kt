@@ -17,7 +17,7 @@ private val allFeatureModules = listOf(
     homeModule,
     cartModule,
     categoriesModule,
-    navigationModule,
+    navigationModule
 )
 
 fun startKoin(config: (KoinApplication.() -> Unit)? = null) {

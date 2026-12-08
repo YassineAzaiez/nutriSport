@@ -2,8 +2,8 @@ package com.example.home.ui.productDetails
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.domain.cart.CartStateHolder
 import com.example.domain.Result
+import com.example.domain.cart.CartStateHolder
 import com.example.domain.entities.CartItemEntity
 import com.example.domain.usecase.AddToCartUseCase
 import com.example.domain.usecase.GetProductByIdUseCase
@@ -17,7 +17,7 @@ class ProductDetailsViewModel(
     private val productId: String,
     private val getProductByIdUseCase: GetProductByIdUseCase,
     private val addToCartUseCase: AddToCartUseCase,
-    private val cartStateHolder: CartStateHolder,
+    private val cartStateHolder: CartStateHolder
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProductDetailsUiState(isLoading = true))
@@ -39,7 +39,7 @@ class ProductDetailsViewModel(
                         it.copy(
                             isLoading = false,
                             product = product,
-                            selectedFlavor = defaultFlavor,
+                            selectedFlavor = defaultFlavor
                         )
                     }
                 }
@@ -86,15 +86,19 @@ class ProductDetailsViewModel(
         }
 
         val cartItem = CartItemEntity(
-            id = if (selectedFlavor.isBlank()) product.id else "${product.id}_${
-                selectedFlavor.trim().replace("/", "_").lowercase()
-            }",
+            id = if (selectedFlavor.isBlank()) {
+                product.id
+            } else {
+                "${product.id}_${
+                    selectedFlavor.trim().replace("/", "_").lowercase()
+                }"
+            },
             productId = product.id,
             title = product.title,
             thumbnail = product.thumbnail ?: "",
             priceAtAdd = product.price,
             flavor = selectedFlavor,
-            quantity = quantity,
+            quantity = quantity
         )
 
         viewModelScope.launch {

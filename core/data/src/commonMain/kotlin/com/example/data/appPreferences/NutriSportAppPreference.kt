@@ -9,9 +9,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.Json
 
-class NutriSportAppPreference(
-    private val dataStore: DataStore<Preferences>
-) {
+class NutriSportAppPreference(private val dataStore: DataStore<Preferences>) {
 
     val getSavedUser: Flow<CustomerEntity?> = dataStore.data.map { prefs ->
         val jsonString = prefs[USER_KEY] ?: return@map null

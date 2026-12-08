@@ -1,11 +1,10 @@
 package com.example.home.ui.components
 
-
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,10 +25,10 @@ import com.example.domain.entities.Product
 
 @Composable
 fun MainProductCard(
-    modifier: Modifier = Modifier,
     product: Product,
-    isLarge: Boolean = false,
-    onClick: (String) -> Unit
+    onClick: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    isLarge: Boolean = false
 ) {
     val progress = remember { Animatable(0f) }
 
@@ -43,7 +42,7 @@ fun MainProductCard(
                 )
             )
         } else {
-            progress.animateTo(0f, tween(400))   // smooth return from wherever it is
+            progress.animateTo(0f, tween(400)) // smooth return from wherever it is
         }
     }
 
@@ -68,7 +67,5 @@ fun MainProductCard(
             contentDescription = "Product thumbnail",
             contentScale = ContentScale.Crop
         )
-
-
     }
 }

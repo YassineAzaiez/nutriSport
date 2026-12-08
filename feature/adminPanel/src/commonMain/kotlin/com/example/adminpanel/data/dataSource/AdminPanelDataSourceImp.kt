@@ -1,113 +1,103 @@
 package com.example.adminpanel.data.dataSource
 
+import com.example.adminpanel.data.mapper.toStorageFile
 import com.example.adminpanel.domain.ProductRequest
-import com.example.data.models.ProductModel
+import com.example.adminpanel.domain.model.ImageFile
 import com.example.data.helpers.ApiResult
 import com.example.data.helpers.COLLECTION_PRODUCTS
 import com.example.data.helpers.fireBaseService.FireBaseServiceApi
 import com.example.data.helpers.fireBaseService.FirestoreApiException
+import com.example.data.models.ProductModel
 import dev.gitlive.firebase.firestore.Direction
-import com.example.adminpanel.data.mapper.toStorageFile
-import com.example.adminpanel.domain.model.ImageFile
 import dev.gitlive.firebase.storage.FirebaseStorage
-import kotlinx.coroutines.TimeoutCancellationException
-import kotlinx.coroutines.withTimeout
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Clock
 import kotlin.uuid.ExperimentalUuidApi
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.withTimeout
 
 private const val UPLOAD_TIMEOUT_MS = 30_000L
 
 internal class AdminPanelDataSourceImp(
     private val fireBaseService: FireBaseServiceApi,
-    private val fireBaseStorage: FirebaseStorage,
+    private val fireBaseStorage: FirebaseStorage
 ) : AdminPanelDataSource {
-    override suspend fun addProduct(product: ProductRequest): ApiResult<Unit> {
-        return try {
-            fireBaseService.add(
-                kFireStoreKey = COLLECTION_PRODUCTS,
-                data = product,
-                strategy = ProductRequest.serializer(),
-            )
-            ApiResult.Success(Unit)
-        } catch (exception: FirestoreApiException) {
-            ApiResult.Error.FirestoreError(exception)
-        } catch (_: Exception) {
-            ApiResult.Error.Unknown
-        }
+    override suspend fun addProduct(product: ProductRequest): ApiResult<Unit> = try {
+        fireBaseService.add(
+            kFireStoreKey = COLLECTION_PRODUCTS,
+            data = product,
+            strategy = ProductRequest.serializer()
+        )
+        ApiResult.Success(Unit)
+    } catch (exception: FirestoreApiException) {
+        ApiResult.Error.FirestoreError(exception)
+    } catch (_: Exception) {
+        ApiResult.Error.Unknown
     }
 
-    override suspend fun updateProduct(id: String, product: ProductRequest): ApiResult<Unit> {
-        return try {
-            fireBaseService.update(
-                id = id,
-                kFireStoreKey = COLLECTION_PRODUCTS,
-                data = product,
-                strategy = ProductRequest.serializer(),
-            )
-            ApiResult.Success(Unit)
-        } catch (exception: FirestoreApiException) {
-            ApiResult.Error.FirestoreError(exception)
-        } catch (_: Exception) {
-            ApiResult.Error.Unknown
-        }
+    override suspend fun updateProduct(id: String, product: ProductRequest): ApiResult<Unit> = try {
+        fireBaseService.update(
+            id = id,
+            kFireStoreKey = COLLECTION_PRODUCTS,
+            data = product,
+            strategy = ProductRequest.serializer()
+        )
+        ApiResult.Success(Unit)
+    } catch (exception: FirestoreApiException) {
+        ApiResult.Error.FirestoreError(exception)
+    } catch (_: Exception) {
+        ApiResult.Error.Unknown
     }
 
-    override suspend fun deleteProduct(id: String): ApiResult<Unit> {
-        return try {
-            fireBaseService.remove(
-                id = id,
-                kFireStoreKey = COLLECTION_PRODUCTS,
-            )
-            ApiResult.Success(Unit)
-        } catch (exception: FirestoreApiException) {
-            ApiResult.Error.FirestoreError(exception)
-        } catch (_: Exception) {
-            ApiResult.Error.Unknown
-        }
+    override suspend fun deleteProduct(id: String): ApiResult<Unit> = try {
+        fireBaseService.remove(
+            id = id,
+            kFireStoreKey = COLLECTION_PRODUCTS
+        )
+        ApiResult.Success(Unit)
+    } catch (exception: FirestoreApiException) {
+        ApiResult.Error.FirestoreError(exception)
+    } catch (_: Exception) {
+        ApiResult.Error.Unknown
     }
 
-    override suspend fun getProducts(query: String?): ApiResult<List<ProductModel>> {
-        return try {
-            val list = fireBaseService.getAllInCollection(
-                COLLECTION_PRODUCTS,
-                strategy = ProductModel.serializer(),
-            ) { collection ->
-                if (!query.isNullOrBlank()) {
-                    val trimmed = query.trim()
-                    collection.orderBy("title", Direction.ASCENDING)
-                        .startAtFieldValues { add(trimmed) }
-                        .endAtFieldValues { add("$trimmed\uf8ff") }
-                } else {
-                    collection.orderBy("createdAt", Direction.DESCENDING)
-                }
-            }
-
-            ApiResult.Success(list)
-        } catch (exception: FirestoreApiException) {
-            ApiResult.Error.FirestoreError(exception)
-        } catch (_: Exception) {
-            ApiResult.Error.Unknown
-        }
-    }
-
-    override suspend fun getProductById(id: String): ApiResult<ProductModel> {
-        return try {
-            val product = fireBaseService.get(
-                id = id,
-                kFireStoreKey = COLLECTION_PRODUCTS,
-                strategy = ProductModel.serializer(),
-            )
-            if (product != null) {
-                ApiResult.Success(product)
+    override suspend fun getProducts(query: String?): ApiResult<List<ProductModel>> = try {
+        val list = fireBaseService.getAllInCollection(
+            COLLECTION_PRODUCTS,
+            strategy = ProductModel.serializer()
+        ) { collection ->
+            if (!query.isNullOrBlank()) {
+                val trimmed = query.trim()
+                collection.orderBy("title", Direction.ASCENDING)
+                    .startAtFieldValues { add(trimmed) }
+                    .endAtFieldValues { add("$trimmed\uf8ff") }
             } else {
-                ApiResult.Error.Unknown
+                collection.orderBy("createdAt", Direction.DESCENDING)
             }
-        } catch (exception: FirestoreApiException) {
-            ApiResult.Error.FirestoreError(exception)
-        } catch (_: Exception) {
+        }
+
+        ApiResult.Success(list)
+    } catch (exception: FirestoreApiException) {
+        ApiResult.Error.FirestoreError(exception)
+    } catch (_: Exception) {
+        ApiResult.Error.Unknown
+    }
+
+    override suspend fun getProductById(id: String): ApiResult<ProductModel> = try {
+        val product = fireBaseService.get(
+            id = id,
+            kFireStoreKey = COLLECTION_PRODUCTS,
+            strategy = ProductModel.serializer()
+        )
+        if (product != null) {
+            ApiResult.Success(product)
+        } else {
             ApiResult.Error.Unknown
         }
+    } catch (exception: FirestoreApiException) {
+        ApiResult.Error.FirestoreError(exception)
+    } catch (_: Exception) {
+        ApiResult.Error.Unknown
     }
 
     @OptIn(ExperimentalUuidApi::class)
@@ -115,8 +105,13 @@ internal class AdminPanelDataSourceImp(
         val extractedPath = extractStoragePathFromUrl(fileName)
         val storagePath = when {
             extractedPath != null -> extractedPath
+
             fileName.startsWith("images/") -> fileName
-            fileName.isNotBlank() && !fileName.startsWith("http://") && !fileName.startsWith("https://") -> "images/$fileName"
+
+            fileName.isNotBlank() && !fileName.startsWith(
+                "http://"
+            ) && !fileName.startsWith("https://") -> "images/$fileName"
+
             else -> "images/product_${Clock.System.now().toEpochMilliseconds()}.jpg"
         }
 

@@ -2,7 +2,6 @@ package com.example.cart.ui.checkout
 
 import ContentWithMessageBar
 import MessageBarPosition
-import rememberMessageBarState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -40,19 +40,21 @@ import nutrisport.core.systemdesign.generated.resources.pay_on_delivery
 import nutrisport.core.systemdesign.generated.resources.pay_with_paypal
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import rememberMessageBarState
 import resource.Resource
 import theme.NutriSportTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CheckoutScreen(
-    modifier: Modifier = Modifier,
     viewModel: CheckoutViewModel,
     onGoBack: () -> Unit,
-    onOrderPlaced: () -> Unit = {},
+    modifier: Modifier = Modifier,
+    onOrderSuccess: () -> Unit = {}
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val messageBarState = rememberMessageBarState()
+    val currentOnOrderSuccess by rememberUpdatedState(onOrderSuccess)
 
     LaunchedEffect(Unit) {
         viewModel.uiEvent.collectLatest { event ->
@@ -60,11 +62,13 @@ fun CheckoutScreen(
                 is CheckoutUiEvent.ShowSuccess -> {
                     messageBarState.addSuccess(event.message.asString())
                 }
+
                 is CheckoutUiEvent.ShowError -> {
                     messageBarState.addError(event.message.asString())
                 }
+
                 is CheckoutUiEvent.OrderPlaced -> {
-                    onOrderPlaced()
+                    currentOnOrderSuccess()
                 }
             }
         }
@@ -77,7 +81,7 @@ fun CheckoutScreen(
         successContainerColor = NutriSportTheme.extraColors.brandYellow,
         successContentColor = MaterialTheme.colorScheme.secondary,
         errorContainerColor = MaterialTheme.colorScheme.error,
-        errorContentColor = MaterialTheme.colorScheme.onSecondary,
+        errorContentColor = MaterialTheme.colorScheme.onSecondary
     ) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
@@ -92,18 +96,18 @@ fun CheckoutScreen(
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.padding(end = 16.dp),
+                            modifier = Modifier.padding(end = 16.dp)
                         )
-                    },
+                    }
                 )
-            },
+            }
         ) { innerPadding ->
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
                     .padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.SpaceBetween
             ) {
                 ProfileForm(
                     modifier = Modifier
@@ -112,14 +116,14 @@ fun CheckoutScreen(
                     data = state.formState,
                     onDataChange = viewModel::onFormChange,
                     country = state.selectedCountry,
-                    onCountrySelect = { viewModel.onCountryPickerToggle(true) },
+                    onCountrySelect = { viewModel.onCountryPickerToggle(true) }
                 )
 
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     // Pay with PayPal
                     Button(
@@ -133,24 +137,24 @@ fun CheckoutScreen(
                             containerColor = NutriSportTheme.extraColors.brandYellow,
                             contentColor = Color.Black,
                             disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
-                        ),
+                            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+                        )
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center,
+                            horizontalArrangement = Arrangement.Center
                         ) {
                             Icon(
                                 painter = painterResource(Resource.Image.PaypalLogo),
                                 contentDescription = "PayPal",
                                 modifier = Modifier.size(20.dp),
-                                tint = Color.Unspecified,
+                                tint = Color.Unspecified
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = stringResource(Res.string.pay_with_paypal),
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.Bold
                             )
                         }
                     }
@@ -167,23 +171,23 @@ fun CheckoutScreen(
                             containerColor = MaterialTheme.colorScheme.surfaceVariant,
                             contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                             disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
-                        ),
+                            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+                        )
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center,
+                            horizontalArrangement = Arrangement.Center
                         ) {
                             Icon(
                                 painter = painterResource(Resource.Icon.ShoppingCart),
                                 contentDescription = "Pay on Delivery",
-                                modifier = Modifier.size(20.dp),
+                                modifier = Modifier.size(20.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = stringResource(Res.string.pay_on_delivery),
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.Bold
                             )
                         }
                     }
@@ -194,7 +198,7 @@ fun CheckoutScreen(
                 CountryPickerDialog(
                     country = state.selectedCountry,
                     onDismiss = { viewModel.onCountryPickerToggle(false) },
-                    onConfirmClick = viewModel::onCountrySelect,
+                    onConfirmClick = viewModel::onCountrySelect
                 )
             }
         }

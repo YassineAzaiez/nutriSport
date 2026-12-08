@@ -8,21 +8,17 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import resource.Resource
 
-enum class BottomBarDestination(
-    val icon: DrawableResource,
-    val title: StringResource,
-
-    ) {
+enum class BottomBarDestination(val icon: DrawableResource, val title: StringResource) {
     Home(
         icon = Resource.Icon.Home,
-        title = Res.string.home_title,
+        title = Res.string.home_title
     ),
     Cart(
         icon = Resource.Icon.ShoppingCart,
-        title = Res.string.cart_title,
+        title = Res.string.cart_title
     ),
     Categories(
         icon = Resource.Icon.Categories,
-        title = Res.string.categories_title,
+        title = Res.string.categories_title
     )
 }

@@ -19,10 +19,7 @@ import io.ktor.http.parametersOf
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
-fun EntryProviderScope<NavKey>.adminPanelEntryProvider(
-    navigator: Navigator,
-    modifier: Modifier = Modifier,
-) {
+fun EntryProviderScope<NavKey>.adminPanelEntryProvider(navigator: Navigator, modifier: Modifier = Modifier) {
     entry<Screens.AdminPanel>(
         metadata = NavDisplay.transitionSpec {
             slideInHorizontally(
@@ -34,27 +31,23 @@ fun EntryProviderScope<NavKey>.adminPanelEntryProvider(
                 initialOffsetX = { -300 },
                 animationSpec = tween(300)
             ) + fadeIn(tween(200)) togetherWith
-                    slideOutHorizontally(
-                        targetOffsetX = { -300 },
-                        animationSpec = tween(300)
-                    ) + fadeOut(tween(200))
+                slideOutHorizontally(
+                    targetOffsetX = { -300 },
+                    animationSpec = tween(300)
+                ) + fadeOut(tween(200))
         }
     ) { _ ->
         AdminPanelScreen(
             viewModel = koinViewModel(),
             modifier = modifier,
             onGoBack = { navigator.goBack() },
-            onAddProductClicked = { navigator.navigate(Screens.ManageProduct()) },
-        ) { id ->
-            navigator.navigate(Screens.ManageProduct(productId = id))
-        }
+            onAddProductClick = { navigator.navigate(Screens.ManageProduct()) },
+            onProductClick = { id -> navigator.navigate(Screens.ManageProduct(productId = id)) }
+        )
     }
 }
 
-fun EntryProviderScope<NavKey>.manageProductEntryProvider(
-    navigator: Navigator,
-    modifier: Modifier = Modifier,
-) {
+fun EntryProviderScope<NavKey>.manageProductEntryProvider(navigator: Navigator, modifier: Modifier = Modifier) {
     entry<Screens.ManageProduct>(
         metadata = NavDisplay.transitionSpec {
             slideInHorizontally(
@@ -66,10 +59,10 @@ fun EntryProviderScope<NavKey>.manageProductEntryProvider(
                 initialOffsetX = { -300 },
                 animationSpec = tween(300)
             ) + fadeIn(tween(200)) togetherWith
-                    slideOutHorizontally(
-                        targetOffsetX = { -300 },
-                        animationSpec = tween(300)
-                    ) + fadeOut(tween(200))
+                slideOutHorizontally(
+                    targetOffsetX = { -300 },
+                    animationSpec = tween(300)
+                ) + fadeOut(tween(200))
         }
     ) { key ->
 

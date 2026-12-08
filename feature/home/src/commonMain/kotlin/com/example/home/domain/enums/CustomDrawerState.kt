@@ -5,11 +5,10 @@ enum class CustomDrawerState {
     Closed
 }
 
-fun CustomDrawerState.isOpened(): Boolean {
-    return this == CustomDrawerState.Opened
-}
+fun CustomDrawerState.isOpened(): Boolean = this == CustomDrawerState.Opened
 
-fun CustomDrawerState.toggle(): CustomDrawerState {
-    return if (isOpened()) CustomDrawerState.Closed
-    else CustomDrawerState.Opened
+fun CustomDrawerState.toggle(): CustomDrawerState = if (isOpened()) {
+    CustomDrawerState.Closed
+} else {
+    CustomDrawerState.Opened
 }

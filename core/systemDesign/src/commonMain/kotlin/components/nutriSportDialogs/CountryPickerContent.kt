@@ -1,6 +1,5 @@
 package components.nutriSportDialogs
 
-import enums.Countries
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -21,15 +20,15 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import enums.Countries
 import org.jetbrains.compose.resources.painterResource
-
 
 @Composable
 internal fun CountryPickerContent(
-    modifier: Modifier = Modifier,
     country: Countries,
     isSelected: Boolean,
     onSelect: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val saturation = remember { Animatable(if (isSelected) 1f else 0f) }
 

@@ -1,6 +1,5 @@
 package com.example.profile.ui
 
-import enums.Countries
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.domain.Result
@@ -11,6 +10,7 @@ import com.example.profile.ui.uiState.ProfileUiAction
 import com.example.profile.ui.uiState.ProfileUiEvent
 import com.example.profile.ui.uiState.ProfileUiState
 import components.nutriSportForm.NutriSportFromState
+import enums.Countries
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -25,9 +25,7 @@ import nutrisport.feature.profile.generated.resources.error_failed_to_update_pro
 import nutrisport.feature.profile.generated.resources.profile_updated_successfully
 import resource.UiText
 
-class ProfileViewModel(
-    private val profileRepository: ProfileRepository,
-) : ViewModel() {
+class ProfileViewModel(private val profileRepository: ProfileRepository) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProfileUiState())
     val uiState: StateFlow<ProfileUiState> = _uiState.asStateFlow()
@@ -62,9 +60,9 @@ class ProfileViewModel(
                                 city = user.city,
                                 postalCode = if (user.postalCode == 0) null else user.postalCode,
                                 address = user.address,
-                                phoneNumber = user.phoneNumber.number,
+                                phoneNumber = user.phoneNumber.number
                             ),
-                            selectedCountry = matchingCountry,
+                            selectedCountry = matchingCountry
                         )
                     } else {
                         _uiState.value.copy(user = user)
@@ -83,7 +81,7 @@ class ProfileViewModel(
             is ProfileUiAction.OnCountrySelect -> {
                 _uiState.value = _uiState.value.copy(
                     selectedCountry = action.country,
-                    isCountryPickerOpen = false,
+                    isCountryPickerOpen = false
                 )
             }
 
@@ -114,8 +112,8 @@ class ProfileViewModel(
             address = validatedForm.address ?: "",
             phoneNumber = PhoneNumberEntity(
                 dialCode = currentState.selectedCountry.dialCode,
-                number = validatedForm.phoneNumber ?: "",
-            ),
+                number = validatedForm.phoneNumber ?: ""
+            )
         )
 
         viewModelScope.launch {

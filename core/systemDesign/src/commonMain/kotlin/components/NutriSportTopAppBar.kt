@@ -52,14 +52,14 @@ fun NutriSportQuantityTopAppBar(
     onQuantityIncrement: () -> Unit,
     onQuantityDecrement: () -> Unit,
     modifier: Modifier = Modifier,
-    onGoBack: (() -> Unit)? = null,
+    onGoBack: (() -> Unit)? = null
 ) {
     TopAppBar(
         modifier = modifier,
         title = {
             Text(
                 text = title.uppercase(),
-                style = MaterialTheme.typography.displayMedium,
+                style = MaterialTheme.typography.displayMedium
             )
         },
         navigationIcon = {
@@ -68,7 +68,7 @@ fun NutriSportQuantityTopAppBar(
                     Icon(
                         painter = painterResource(Resource.Icon.BackArrow),
                         contentDescription = stringResource(Res.string.back),
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = MaterialTheme.colorScheme.primary
                     )
                 }
             }
@@ -83,7 +83,7 @@ fun NutriSportQuantityTopAppBar(
         },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.surface,
-            scrolledContainerColor = MaterialTheme.colorScheme.surface,
+            scrolledContainerColor = MaterialTheme.colorScheme.surface
         )
     )
 }
@@ -96,7 +96,7 @@ fun NutriSportTopAppBar(
     onGoBack: (() -> Unit)? = null,
     centerTitle: Boolean = false,
     windowInsets: WindowInsets = WindowInsets(0, 0, 0, 0),
-    actions: @Composable RowScope.() -> Unit = {},
+    actions: @Composable RowScope.() -> Unit = {}
 ) {
     val navigationIcon: @Composable () -> Unit = {
         onGoBack?.let { callback ->
@@ -104,7 +104,7 @@ fun NutriSportTopAppBar(
                 Icon(
                     painter = painterResource(Resource.Icon.BackArrow),
                     contentDescription = stringResource(Res.string.back),
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = MaterialTheme.colorScheme.primary
                 )
             }
         }
@@ -113,7 +113,7 @@ fun NutriSportTopAppBar(
     val titleContent: @Composable () -> Unit = {
         Text(
             text = title.uppercase(),
-            style = MaterialTheme.typography.displayMedium,
+            style = MaterialTheme.typography.displayMedium
         )
     }
 
@@ -122,7 +122,7 @@ fun NutriSportTopAppBar(
         scrolledContainerColor = MaterialTheme.colorScheme.surface,
         navigationIconContentColor = MaterialTheme.colorScheme.primary,
         titleContentColor = MaterialTheme.colorScheme.primary,
-        actionIconContentColor = MaterialTheme.colorScheme.primary,
+        actionIconContentColor = MaterialTheme.colorScheme.primary
     )
 
     if (centerTitle) {
@@ -132,7 +132,7 @@ fun NutriSportTopAppBar(
             title = titleContent,
             navigationIcon = navigationIcon,
             actions = actions,
-            colors = colors,
+            colors = colors
         )
     } else {
         TopAppBar(
@@ -141,7 +141,7 @@ fun NutriSportTopAppBar(
             title = titleContent,
             navigationIcon = navigationIcon,
             actions = actions,
-            colors = colors,
+            colors = colors
         )
     }
 }
@@ -157,7 +157,7 @@ fun NutriSportSearchTopAppBar(
     modifier: Modifier = Modifier,
     onGoBack: (() -> Unit)? = null,
     placeholder: String = "Search product by title...",
-    actions: @Composable RowScope.() -> Unit = {},
+    actions: @Composable RowScope.() -> Unit = {}
 ) {
     if (isSearchActive) {
         SearchBar(
@@ -177,7 +177,7 @@ fun NutriSportSearchTopAppBar(
                             Icon(
                                 painter = painterResource(Resource.Icon.BackArrow),
                                 contentDescription = "Close search",
-                                tint = MaterialTheme.colorScheme.primary,
+                                tint = MaterialTheme.colorScheme.primary
                             )
                         }
                     },
@@ -187,16 +187,16 @@ fun NutriSportSearchTopAppBar(
                                 Icon(
                                     painter = painterResource(Resource.Icon.Close),
                                     contentDescription = "Clear search",
-                                    tint = MaterialTheme.colorScheme.primary,
+                                    tint = MaterialTheme.colorScheme.primary
                                 )
                             }
                         }
-                    },
+                    }
                 )
             },
             expanded = false,
             onExpandedChange = onSearchActiveChange,
-            modifier = modifier.fillMaxWidth().padding(bottom = 12.dp),
+            modifier = modifier.fillMaxWidth().padding(bottom = 12.dp)
         ) {
             // Content when search is expanded if needed
         }
@@ -210,11 +210,11 @@ fun NutriSportSearchTopAppBar(
                     Icon(
                         painter = painterResource(Resource.Icon.Search),
                         contentDescription = "Open search",
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = MaterialTheme.colorScheme.primary
                     )
                 }
                 actions()
-            },
+            }
         )
     }
 }
@@ -227,11 +227,11 @@ fun NutriSportNavigationTopAppBar(
     isDrawerOpened: Boolean,
     onNavigationIconClick: () -> Unit,
     modifier: Modifier = Modifier,
-    actions: @Composable RowScope.() -> Unit = {},
+    actions: @Composable RowScope.() -> Unit = {}
 ) {
     val titleBias by animateFloatAsState(
         targetValue = if (isBottomBarVisible) 0f else -1f,
-        label = "titleBias",
+        label = "titleBias"
     )
 
     CenterAlignedTopAppBar(
@@ -241,16 +241,16 @@ fun NutriSportNavigationTopAppBar(
                 modifier = Modifier.fillMaxWidth(),
                 contentAlignment = BiasAlignment(
                     horizontalBias = titleBias,
-                    verticalBias = 0f,
-                ),
+                    verticalBias = 0f
+                )
             ) {
                 AnimatedContent(
                     targetState = title,
-                    label = "titleAnimation",
+                    label = "titleAnimation"
                 ) { targetTitle ->
                     Text(
                         text = targetTitle,
-                        style = MaterialTheme.typography.displayMedium,
+                        style = MaterialTheme.typography.displayMedium
                     )
                 }
             }
@@ -263,16 +263,16 @@ fun NutriSportNavigationTopAppBar(
                             !isBottomBarVisible -> Resource.Icon.BackArrow
                             isDrawerOpened -> Resource.Icon.Close
                             else -> Resource.Icon.Menu
-                        },
+                        }
                     ),
                     contentDescription = stringResource(
                         when {
                             !isBottomBarVisible -> Res.string.back
                             isDrawerOpened -> Res.string.close_menu
                             else -> Res.string.open_menu
-                        },
+                        }
                     ),
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = MaterialTheme.colorScheme.primary
                 )
             }
         },
@@ -282,8 +282,8 @@ fun NutriSportNavigationTopAppBar(
             scrolledContainerColor = MaterialTheme.colorScheme.surface,
             navigationIconContentColor = MaterialTheme.colorScheme.primary,
             titleContentColor = MaterialTheme.colorScheme.primary,
-            actionIconContentColor = MaterialTheme.colorScheme.primary,
-        ),
+            actionIconContentColor = MaterialTheme.colorScheme.primary
+        )
     )
 }
 
@@ -300,10 +300,10 @@ private fun NutriSportTopAppBarLightPreview() {
                         IconButton(onClick = {}) {
                             Icon(
                                 painter = painterResource(Resource.Icon.Search),
-                                contentDescription = "Search",
+                                contentDescription = "Search"
                             )
                         }
-                    },
+                    }
                 )
             }
         }
@@ -323,10 +323,10 @@ private fun NutriSportTopAppBarDarkPreview() {
                         IconButton(onClick = {}) {
                             Icon(
                                 painter = painterResource(Resource.Icon.Search),
-                                contentDescription = "Search",
+                                contentDescription = "Search"
                             )
                         }
-                    },
+                    }
                 )
             }
         }
@@ -343,7 +343,7 @@ private fun NutriSportNavigationTopAppBarLightPreview() {
                     title = "NutriSport",
                     isBottomBarVisible = true,
                     isDrawerOpened = false,
-                    onNavigationIconClick = {},
+                    onNavigationIconClick = {}
                 )
             }
         }
@@ -360,7 +360,7 @@ private fun NutriSportNavigationTopAppBarDarkPreview() {
                     title = "NutriSport",
                     isBottomBarVisible = true,
                     isDrawerOpened = false,
-                    onNavigationIconClick = {},
+                    onNavigationIconClick = {}
                 )
             }
         }
@@ -379,7 +379,7 @@ private fun NutriSportSearchTopAppBarLightPreview() {
                     onSearchQueryChange = {},
                     isSearchActive = false,
                     onSearchActiveChange = {},
-                    onGoBack = {},
+                    onGoBack = {}
                 )
             }
         }
@@ -398,7 +398,7 @@ private fun NutriSportSearchTopAppBarActiveLightPreview() {
                     onSearchQueryChange = {},
                     isSearchActive = true,
                     onSearchActiveChange = {},
-                    onGoBack = {},
+                    onGoBack = {}
                 )
             }
         }

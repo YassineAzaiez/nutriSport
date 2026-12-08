@@ -15,10 +15,8 @@ import nutrisport.feature.adminpanel.generated.resources.error_failed_to_load_pr
 import resource.UiText
 
 @OptIn(FlowPreview::class)
-class AdminPanelViewModel(
-    private val repository: AdminPanelRepository,
-    private val changeBus: ProductChangeBus,
-) : ViewModel() {
+class AdminPanelViewModel(private val repository: AdminPanelRepository, private val changeBus: ProductChangeBus) :
+    ViewModel() {
 
     private val _uiState = MutableStateFlow(AdminPanelUiState())
     val uiState: StateFlow<AdminPanelUiState> = _uiState.asStateFlow()
@@ -33,25 +31,26 @@ class AdminPanelViewModel(
         viewModelScope.launch {
             searchQueryFlow.collect { loadProducts() }
         }
-
     }
 
     fun loadProducts() {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
-            when (val result =
-                repository.getProducts(query = searchQueryFlow.value.ifEmpty { null })) {
+            when (
+                val result =
+                    repository.getProducts(query = searchQueryFlow.value.ifEmpty { null })
+            ) {
                 is Result.Success -> {
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
-                        products = result.data,
+                        products = result.data
                     )
                 }
 
                 is Result.Error -> {
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
-                        error = UiText.Resource(AdminRes.string.error_failed_to_load_products),
+                        error = UiText.Resource(AdminRes.string.error_failed_to_load_products)
                     )
                 }
             }
@@ -71,5 +70,4 @@ class AdminPanelViewModel(
             _uiState.value = _uiState.value.copy(isSearchActive = true)
         }
     }
-
 }

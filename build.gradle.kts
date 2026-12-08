@@ -11,4 +11,5 @@ plugins {
     alias(libs.plugins.serialization) apply false
     alias(libs.plugins.android.lint) apply false
     alias(libs.plugins.build.config) apply false
+    alias(libs.plugins.ktlint) apply false
 }

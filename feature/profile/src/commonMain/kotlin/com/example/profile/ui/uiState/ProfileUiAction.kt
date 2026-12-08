@@ -1,7 +1,7 @@
 package com.example.profile.ui.uiState
 
-import enums.Countries
 import components.nutriSportForm.NutriSportFromState
+import enums.Countries
 
 sealed interface ProfileUiAction {
     data class OnFormChange(val formState: NutriSportFromState) : ProfileUiAction

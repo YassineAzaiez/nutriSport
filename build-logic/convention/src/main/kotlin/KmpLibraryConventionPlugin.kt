@@ -11,6 +11,7 @@ class KmpLibraryConventionPlugin : Plugin<Project> {
             pluginManager.apply(pluginId("kotlinMultiplatform"))
             pluginManager.apply(pluginId("androidMultiplatformLibrary"))
             pluginManager.apply(pluginId("android-lint"))
+            pluginManager.apply(pluginId("convention-ktlint"))
 
             configureKotlinMultiplatform()
 

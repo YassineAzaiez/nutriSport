@@ -21,7 +21,7 @@ fun NutriSportFlavorChip(
     isSelected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    activeColor: Color = Color(0xFFFF6B00),
+    activeColor: Color = Color(0xFFFF6B00)
 ) {
     val borderColor = if (isSelected) activeColor else MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
     val textColor = if (isSelected) activeColor else MaterialTheme.colorScheme.onSurface

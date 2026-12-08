@@ -11,6 +11,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.savedstate.serialization.SavedStateConfiguration
 import com.example.home.ui.model.BottomBarDestination
 import com.example.nutrisport.navigation.Screens
+import kotlin.collections.plus
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
@@ -20,7 +21,6 @@ import nutrisport.core.systemdesign.generated.resources.categories_title
 import nutrisport.core.systemdesign.generated.resources.home_title
 import nutrisport.core.systemdesign.generated.resources.profile_text
 import org.jetbrains.compose.resources.StringResource
-import kotlin.collections.plus
 
 @OptIn(ExperimentalSerializationApi::class)
 val navConfig = SavedStateConfiguration {
@@ -32,26 +32,25 @@ val navConfig = SavedStateConfiguration {
 }
 
 @Composable
-fun NavigationState.toEntries(
-    entryProvider: (NavKey) -> NavEntry<NavKey>
-): SnapshotStateList<NavEntry<NavKey>> {
-
+fun NavigationState.toEntries(entryProvider: (NavKey) -> NavEntry<NavKey>): SnapshotStateList<NavEntry<NavKey>> {
     val decoratedEntries = backStacks.mapValues { (_, stack) ->
         val decorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator<NavKey>(),
-            rememberViewModelStoreNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator()
         )
         rememberDecoratedNavEntries(
             backStack = stack,
             entryDecorators = decorators,
-            entryProvider = entryProvider,
+            entryProvider = entryProvider
         )
     }
 
-
     val stacksInUse =
-        if (topLevelRoute == startRoute) listOf(startRoute)
-        else listOf(startRoute, topLevelRoute)
+        if (topLevelRoute == startRoute) {
+            listOf(startRoute)
+        } else {
+            listOf(startRoute, topLevelRoute)
+        }
 
     return stacksInUse
         .flatMap { decoratedEntries[it].orEmpty() }

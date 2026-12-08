@@ -1,0 +1,4 @@
+# Formatting-only commits that git blame should skip.
+# Local setup: git config blame.ignoreRevsFile .git-blame-ignore-revs
+# style: apply ktlint formatting
+5da0d8aca69c8938075f9b5afcf27d47df29b44f

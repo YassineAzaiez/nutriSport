@@ -2,16 +2,18 @@ package com.example.adminpanel.ui.manageProduct
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.adminpanel.domain.model.ImageFile
 import com.example.adminpanel.domain.repository.AdminPanelRepository
-import com.example.adminpanel.ui.manageProduct.uiState.toProductRequest
 import com.example.adminpanel.ui.manageProduct.uiState.ManageProductUiAction
 import com.example.adminpanel.ui.manageProduct.uiState.ManageProductUiEvent
 import com.example.adminpanel.ui.manageProduct.uiState.ManageProductUiState
 import com.example.adminpanel.ui.manageProduct.uiState.ProductForm
+import com.example.adminpanel.ui.manageProduct.uiState.toProductRequest
 import com.example.adminpanel.utils.ProductChangeBus
 import com.example.domain.Result
 import com.example.domain.enums.ProductCategory
-import com.example.adminpanel.domain.model.ImageFile
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,6 +25,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import nutrisport.feature.adminpanel.generated.resources.Res as AdminRes
 import nutrisport.feature.adminpanel.generated.resources.error_failed_to_add_product
+import nutrisport.feature.adminpanel.generated.resources.error_failed_to_delete_product
 import nutrisport.feature.adminpanel.generated.resources.error_failed_to_load_product
 import nutrisport.feature.adminpanel.generated.resources.error_failed_to_retrieve_url
 import nutrisport.feature.adminpanel.generated.resources.error_failed_to_update_product
@@ -35,15 +38,12 @@ import nutrisport.feature.adminpanel.generated.resources.image_deleted_successfu
 import nutrisport.feature.adminpanel.generated.resources.product_added_successfully
 import nutrisport.feature.adminpanel.generated.resources.product_deleted_successfully
 import nutrisport.feature.adminpanel.generated.resources.product_updated_successfully
-import nutrisport.feature.adminpanel.generated.resources.error_failed_to_delete_product
 import resource.UiText
-import kotlin.time.Clock
-import kotlin.time.Duration.Companion.milliseconds
 
 class ManageProductViewModel(
     private val repository: AdminPanelRepository,
     private val productId: String?,
-    private val changeBus: ProductChangeBus,
+    private val changeBus: ProductChangeBus
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ManageProductUiState())
@@ -58,7 +58,7 @@ class ManageProductViewModel(
                 isLoading = true,
                 state = _uiState.value.state.copy(
                     productId = productId,
-                    isEditMode = true,
+                    isEditMode = true
                 )
             )
             getProductById(productId)
@@ -110,7 +110,7 @@ class ManageProductViewModel(
                     imageFile = product.thumbnail.orEmpty(),
                     isNew = product.isNew,
                     isPopular = product.isPopular,
-                    isDiscounted = product.isDiscounted,
+                    isDiscounted = product.isDiscounted
                 )
 
                 _uiState.update {
@@ -121,12 +121,11 @@ class ManageProductViewModel(
                             createdAt = product.createdAt,
                             isEditMode = true,
                             form = form,
-                            initialForm = form,                 // snapshot
-                            originalImageFile = form.imageFile,
+                            initialForm = form, // snapshot
+                            originalImageFile = form.imageFile
                         )
                     )
                 }
-
             }
 
             is Result.Error -> {
@@ -292,10 +291,10 @@ class ManageProductViewModel(
     }
 
     private fun deleteImageFromStorage(imageUrl: String) = viewModelScope.launch {
-        if(_uiState.value.state.isEditMode){
+        if (_uiState.value.state.isEditMode) {
             _uiState.value = _uiState.value.copy(
                 state = _uiState.value.state.copy(
-                    initialForm = _uiState.value.state.initialForm.copy(imageFile = ""),
+                    initialForm = _uiState.value.state.initialForm.copy(imageFile = "")
                 )
             )
             return@launch
@@ -327,7 +326,6 @@ class ManageProductViewModel(
     }
 
     private fun uploadImageToStorage(file: ImageFile?) = viewModelScope.launch {
-
         if (file == null) {
             _uiEvent.emit(
                 ManageProductUiEvent.ShowError(
@@ -358,14 +356,13 @@ class ManageProductViewModel(
                 if (downloadUrl.isNotBlank()) {
                     _uiState.value = _uiState.value.copy(
                         state = _uiState.value.state.copy(
-                            initialForm =  _uiState.value.state.initialForm.copy(imageFile = downloadUrl),
+                            initialForm = _uiState.value.state.initialForm.copy(imageFile = downloadUrl),
                             originalImageFile = downloadUrl,
                             isUploadingImage = false,
                             uploadingError = null
                         )
                     )
                     changeBus.notifyChanged()
-
                 } else {
                     _uiState.value = _uiState.value.copy(
                         state = _uiState.value.state.copy(

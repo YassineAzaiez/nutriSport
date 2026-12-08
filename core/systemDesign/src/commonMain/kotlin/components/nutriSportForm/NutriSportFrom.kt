@@ -1,6 +1,5 @@
 package components.nutriSportForm
 
-import enums.Countries
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,17 +16,16 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import components.AlertTextField
 import components.CustomTextField
+import enums.Countries
 
 @Composable
 fun ProfileForm(
-    modifier: Modifier = Modifier,
     data: NutriSportFromState,
     onDataChange: (NutriSportFromState) -> Unit,
     country: Countries,
     onCountrySelect: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
-
-
     Column(
         modifier = modifier
             .verticalScroll(state = rememberScrollState()),

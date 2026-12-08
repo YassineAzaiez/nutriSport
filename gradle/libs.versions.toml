@@ -60,11 +60,18 @@ junitVersion = "4.13.2"
 espressoCore = "3.7.0"
 appcompat = "1.8.0"
 material = "1.14.0"
+ktlint = "1.8.0"
+ktlintGradle = "15.0.0"
+composeRules = "0.6.10"
 
 [libraries]
 # Gradle plugin artifacts, compile-only dependencies of build-logic
 android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+ktlint-gradle-plugin = { module = "org.jlleitschuh.gradle:ktlint-gradle", version.ref = "ktlintGradle" }
+
+# Extra ktlint rules for Compose code
+compose-rules-ktlint = { module = "io.nlopez.compose.rules:ktlint", version.ref = "composeRules" }
 
 # Compose Multiplatform (JetBrains)
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
@@ -191,6 +198,8 @@ navigation-bundle = [
 convention-kmp-library = { id = "com.example.nutrisport.convention.kmp.library", version = "unspecified" }
 convention-cmp-library = { id = "com.example.nutrisport.convention.cmp.library", version = "unspecified" }
 convention-cmp-feature = { id = "com.example.nutrisport.convention.cmp.feature", version = "unspecified" }
+convention-ktlint = { id = "com.example.nutrisport.convention.ktlint", version = "unspecified" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
 
 androidApplication = { id = "com.android.application", version.ref = "agp" }
 androidLibrary = { id = "com.android.library", version.ref = "agp" }

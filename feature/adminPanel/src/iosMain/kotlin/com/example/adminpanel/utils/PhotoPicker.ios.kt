@@ -5,6 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import com.example.adminpanel.domain.model.ImageFile
 import platform.Foundation.NSURL
 import platform.UIKit.UIApplication
@@ -28,10 +29,9 @@ actual class PhotoPicker actual constructor() {
     }
 
     @Composable
-    actual fun InitializePhotoPicker(
-        onImageSelect: (ImageFile?) -> Unit
-    ) {
+    actual fun InitializePhotoPicker(onImageSelect: (ImageFile?) -> Unit) {
         val openPhotoPickerState by remember { openPhotoPicker }
+        val currentOnImageSelect by rememberUpdatedState(onImageSelect)
 
         LaunchedEffect(openPhotoPickerState) {
             if (openPhotoPickerState) {
@@ -42,14 +42,16 @@ actual class PhotoPicker actual constructor() {
                     mediaTypes = listOf("public.image", "public.heif")
                     delegate = PickerDelegate(
                         callback = { file ->
-                            onImageSelect(file)
+                            currentOnImageSelect(file)
                             openPhotoPicker.value = false
                         }
                     )
                 }
 
                 viewController?.presentViewController(
-                    picker, animated = true, completion = null
+                    picker,
+                    animated = true,
+                    completion = null
                 )
             }
         }
@@ -60,22 +62,24 @@ actual class PhotoPicker actual constructor() {
         return findTopViewController(rootViewController)
     }
 
-    private fun findTopViewController(viewController: UIViewController?): UIViewController? {
-        return when (viewController) {
-            is UINavigationController -> findTopViewController(viewController.visibleViewController)
-            is UITabBarController -> findTopViewController(viewController.selectedViewController)
-            is UIViewController -> {
-                viewController.presentedViewController?.let { findTopViewController(it) }
-                    ?: viewController
-            }
+    private fun findTopViewController(viewController: UIViewController?): UIViewController? = when (viewController) {
+        is UINavigationController -> findTopViewController(viewController.visibleViewController)
 
-            else -> viewController
+        is UITabBarController -> findTopViewController(viewController.selectedViewController)
+
+        is UIViewController -> {
+            viewController.presentedViewController?.let { findTopViewController(it) }
+                ?: viewController
         }
+
+        else -> viewController
     }
 
     // Delegate class implementing the necessary protocols
-    private class PickerDelegate(private val callback: (ImageFile?) -> Unit) : NSObject(),
-        UIImagePickerControllerDelegateProtocol, UINavigationControllerDelegateProtocol {
+    private class PickerDelegate(private val callback: (ImageFile?) -> Unit) :
+        NSObject(),
+        UIImagePickerControllerDelegateProtocol,
+        UINavigationControllerDelegateProtocol {
 
         // Override the method to handle the media picked by the user
         override fun imagePickerController(
@@ -84,8 +88,11 @@ actual class PhotoPicker actual constructor() {
         ) {
             // Extract the URL of the picked media
             val url = (didFinishPickingMediaWithInfo[UIImagePickerControllerImageURL] as? NSURL)?.absoluteString
-            if (url != null) callback(ImageFile(url))
-            else callback(null)
+            if (url != null) {
+                callback(ImageFile(url))
+            } else {
+                callback(null)
+            }
             picker.dismissViewControllerAnimated(true, completion = null)
         }
 

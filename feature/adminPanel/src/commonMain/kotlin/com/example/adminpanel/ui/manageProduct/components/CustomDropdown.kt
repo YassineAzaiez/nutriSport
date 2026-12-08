@@ -22,20 +22,20 @@ import components.CustomTextField
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun <T> CustomDropdown(
-    modifier: Modifier = Modifier,
     items: List<T>,
     selectedItem: T?,
-    onItemSelected: (T) -> Unit,
+    onItemSelect: (T) -> Unit,
     itemLabel: (T) -> String,
     placeholder: String,
-    error: Boolean = false,
+    modifier: Modifier = Modifier,
+    error: Boolean = false
 ) {
     var expanded by remember { mutableStateOf(false) }
 
     ExposedDropdownMenuBox(
         expanded = expanded,
         onExpandedChange = { expanded = it },
-        modifier = modifier,
+        modifier = modifier
     ) {
         CustomTextField(
             modifier = Modifier
@@ -45,7 +45,7 @@ fun <T> CustomDropdown(
             onValueChange = {},
             placeholder = placeholder,
             enabled = false,
-            error = error,
+            error = error
         )
 
         ExposedDropdownMenu(
@@ -53,20 +53,20 @@ fun <T> CustomDropdown(
             onDismissRequest = { expanded = false },
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.surface)
-                .clip(RoundedCornerShape(6.dp)),
+                .clip(RoundedCornerShape(6.dp))
         ) {
             items.forEach { item ->
                 DropdownMenuItem(
                     text = {
                         Text(
                             text = itemLabel(item),
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MaterialTheme.typography.bodyMedium
                         )
                     },
                     onClick = {
-                        onItemSelected(item)
+                        onItemSelect(item)
                         expanded = false
-                    },
+                    }
                 )
             }
         }

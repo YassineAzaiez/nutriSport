@@ -16,10 +16,7 @@ import com.example.nutrisport.navigation.utils.Navigator
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
-fun EntryProviderScope<NavKey>.checkoutEntryProvider(
-    navigator: Navigator,
-    modifier: Modifier = Modifier,
-) {
+fun EntryProviderScope<NavKey>.checkoutEntryProvider(navigator: Navigator, modifier: Modifier = Modifier) {
     entry<Screens.Checkout>(
         metadata = NavDisplay.transitionSpec {
             slideInHorizontally(
@@ -31,20 +28,20 @@ fun EntryProviderScope<NavKey>.checkoutEntryProvider(
                 initialOffsetX = { -300 },
                 animationSpec = tween(300)
             ) + fadeIn(tween(200)) togetherWith
-                    slideOutHorizontally(
-                        targetOffsetX = { -300 },
-                        animationSpec = tween(300)
-                    ) + fadeOut(tween(200))
+                slideOutHorizontally(
+                    targetOffsetX = { -300 },
+                    animationSpec = tween(300)
+                ) + fadeOut(tween(200))
         }
     ) { route ->
         CheckoutScreen(
             modifier = modifier,
             viewModel = koinViewModel(parameters = { parametersOf(route.totalPrice) }),
             onGoBack = { navigator.goBack() },
-            onOrderPlaced = {
+            onOrderSuccess = {
                 navigator.resetStacks()
                 navigator.navigate(Screens.Home)
-            },
+            }
         )
     }
 }

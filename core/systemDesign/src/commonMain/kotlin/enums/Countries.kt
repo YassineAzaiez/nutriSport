@@ -3,11 +3,7 @@ package enums
 import org.jetbrains.compose.resources.DrawableResource
 import resource.Resource
 
-enum class Countries(
-    val dialCode: Int,
-    val code: String,
-    val flag: DrawableResource
-) {
+enum class Countries(val dialCode: Int, val code: String, val flag: DrawableResource) {
     Serbia(
         dialCode = 381,
         code = "RS",

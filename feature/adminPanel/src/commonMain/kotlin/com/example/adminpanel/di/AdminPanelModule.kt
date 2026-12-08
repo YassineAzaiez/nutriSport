@@ -32,11 +32,10 @@ val adminPanelModule = module {
         ProductChangeBus()
     }
     viewModel {
-        AdminPanelViewModel(get(),get())
+        AdminPanelViewModel(get(), get())
     }
 
     viewModel { (productId: String) ->
         ManageProductViewModel(productId = productId, repository = get(), changeBus = get())
     }
-
 }

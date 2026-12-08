@@ -19,9 +19,9 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun CustomTextField(
-    modifier: Modifier = Modifier,
     value: String,
     onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
     placeholder: String? = null,
     enabled: Boolean = true,
     error: Boolean = false,
@@ -52,7 +52,9 @@ fun CustomTextField(
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
-        } else null,
+        } else {
+            null
+        },
         singleLine = !expanded,
         shape = RoundedCornerShape(size = 6.dp),
         keyboardOptions = keyboardOptions,
@@ -77,4 +79,3 @@ fun CustomTextField(
         )
     )
 }
-

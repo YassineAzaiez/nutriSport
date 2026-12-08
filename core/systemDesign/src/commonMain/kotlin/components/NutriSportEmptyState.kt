@@ -24,28 +24,28 @@ fun NutriSportEmptyState(
     subtitle: String? = null,
     icon: DrawableResource? = null,
     onActionClick: (() -> Unit)? = null,
-    actionText: String? = null,
+    actionText: String? = null
 ) {
     Column(
         modifier = modifier
             .fillMaxWidth()
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         icon?.let {
             Icon(
                 painter = painterResource(it),
                 contentDescription = title,
                 modifier = Modifier.size(64.dp),
-                tint = MaterialTheme.colorScheme.primary,
+                tint = MaterialTheme.colorScheme.primary
             )
         }
         Text(
             text = title,
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onSurface,
-            textAlign = TextAlign.Center,
+            textAlign = TextAlign.Center
         )
         if (!subtitle.isNullOrBlank()) {
             Text(
@@ -53,14 +53,14 @@ fun NutriSportEmptyState(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.alpha(0.7f),
+                modifier = Modifier.alpha(0.7f)
             )
         }
         if ((onActionClick != null) && !actionText.isNullOrBlank()) {
             NutriSportButton(
                 text = actionText,
                 onClick = onActionClick,
-                modifier = Modifier.padding(top = 8.dp),
+                modifier = Modifier.padding(top = 8.dp)
             )
         }
     }

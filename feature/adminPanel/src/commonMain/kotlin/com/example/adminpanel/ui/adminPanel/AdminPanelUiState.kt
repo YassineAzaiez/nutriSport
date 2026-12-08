@@ -10,5 +10,5 @@ data class AdminPanelUiState(
     val isLoading: Boolean = false,
     val error: UiText? = null,
     val isSearchActive: Boolean = false,
-    val searchQuery: String = "",
+    val searchQuery: String = ""
 )

@@ -47,11 +47,7 @@ import org.jetbrains.compose.resources.stringResource
 import resource.Resource
 
 @Composable
-fun ProductDetailsScreen(
-    modifier: Modifier = Modifier,
-    viewModel: ProductDetailsViewModel,
-    onGoBack: () -> Unit,
-) {
+fun ProductDetailsScreen(viewModel: ProductDetailsViewModel, onGoBack: () -> Unit, modifier: Modifier = Modifier) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val product = state.product
 
@@ -64,7 +60,7 @@ fun ProductDetailsScreen(
                 quantity = state.quantity,
                 onQuantityIncrement = viewModel::incrementQuantity,
                 onQuantityDecrement = viewModel::decrementQuantity,
-                onGoBack = onGoBack,
+                onGoBack = onGoBack
             )
         },
         bottomBar = {
@@ -74,11 +70,11 @@ fun ProductDetailsScreen(
                     selectedFlavor = state.selectedFlavor,
                     isAdding = state.isLoading,
                     isAddedSuccessfully = state.isAddedSuccessfully,
-                    onFlavorSelected = viewModel::selectFlavor,
-                    onAddToCart = viewModel::addToCart,
+                    onFlavorSelect = viewModel::selectFlavor,
+                    onAddToCart = viewModel::addToCart
                 )
             }
-        },
+        }
     ) { _ ->
         when {
             state.isLoading && product == null -> {
@@ -102,18 +98,15 @@ fun ProductDetailsScreen(
             }
 
             else -> ProductContent(
-                product = product,
+                product = product
 
-                )
+            )
         }
     }
 }
 
 @Composable
-private fun ProductContent(
-    product: Product,
-    modifier: Modifier = Modifier,
-) {
+private fun ProductContent(product: Product, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -137,14 +130,14 @@ private fun ProductContent(
                     .crossfade(true)
                     .build(),
                 contentDescription = product.title,
-                contentScale = ContentScale.Crop,
+                contentScale = ContentScale.Crop
             )
         }
 
         ProductPriceAndWeightRow(
             category = product.category,
             weight = product.weight,
-            price = product.price,
+            price = product.price
         )
 
         Text(
@@ -168,15 +161,15 @@ private fun AddToCartBar(
     selectedFlavor: String?,
     isAdding: Boolean,
     isAddedSuccessfully: Boolean,
-    onFlavorSelected: (String) -> Unit,
-    onAddToCart: () -> Unit,
+    onFlavorSelect: (String) -> Unit,
+    onAddToCart: () -> Unit
 ) {
     val hasFlavors = flavors.isNotEmpty()
     val isFlavorSelected = !selectedFlavor.isNullOrBlank()
     val canAdd = !hasFlavors || isFlavorSelected
 
     Surface(
-        color =MaterialTheme.colorScheme.surface ,
+        color = MaterialTheme.colorScheme.surface,
         shadowElevation = 3.dp
     ) {
         Column(
@@ -201,7 +194,7 @@ private fun AddToCartBar(
                             NutriSportFlavorChip(
                                 flavor = flavor,
                                 isSelected = isSelected,
-                                onClick = { onFlavorSelected(flavor) }
+                                onClick = { onFlavorSelect(flavor) }
                             )
                         }
                     }
@@ -219,7 +212,7 @@ private fun AddToCartBar(
                 text = buttonText,
                 icon = Resource.Icon.ShoppingCart,
                 enabled = canAdd && !isAdding,
-                onClick = onAddToCart,
+                onClick = onAddToCart
             )
         }
     }

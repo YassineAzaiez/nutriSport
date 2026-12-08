@@ -20,11 +20,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun DrawerItemCard(
-    modifier: Modifier = Modifier,
-    drawerItem: DrawerItem,
-    onClick: (DrawerItem) -> Unit
-) {
+fun DrawerItemCard(drawerItem: DrawerItem, onClick: (DrawerItem) -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()

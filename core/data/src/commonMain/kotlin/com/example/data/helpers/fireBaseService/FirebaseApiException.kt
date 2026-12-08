@@ -13,7 +13,7 @@ class FirestoreApiException(
     val dataDetails: String? = null,
     val kFireStoreKey: String? = null,
     val code: FirestoreExceptionCode = FirestoreExceptionCode.UNKNOWN,
-    cause: Throwable? = null,
+    cause: Throwable? = null
 ) : Exception(
     buildString {
         append(message)
@@ -21,5 +21,5 @@ class FirestoreApiException(
         dataDetails?.let { append(" [data: $it]") }
         devDetails?.let { append(" [cause: $it]") }
     },
-    cause,
+    cause
 )

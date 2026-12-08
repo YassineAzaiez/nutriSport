@@ -50,7 +50,7 @@ fun CartItemCard(
     onDecrement: () -> Unit,
     onDeleteClick: () -> Unit,
     modifier: Modifier = Modifier,
-    onClick: (() -> Unit)? = null,
+    onClick: (() -> Unit)? = null
 ) {
     CartItemCard(
         modifier = modifier,
@@ -61,7 +61,7 @@ fun CartItemCard(
         onIncrement = onIncrement,
         onDecrement = onDecrement,
         onDeleteClick = onDeleteClick,
-        onClick = onClick,
+        onClick = onClick
     )
 }
 
@@ -75,7 +75,7 @@ fun CartItemCard(
     onDecrement: () -> Unit,
     onDeleteClick: () -> Unit,
     modifier: Modifier = Modifier,
-    onClick: (() -> Unit)? = null,
+    onClick: (() -> Unit)? = null
 ) {
     val shape = RoundedCornerShape(16.dp)
 
@@ -86,7 +86,7 @@ fun CartItemCard(
             .border(
                 width = 1.dp,
                 color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
-                shape = shape,
+                shape = shape
             )
             .clip(shape)
             .background(MaterialTheme.colorScheme.surface)
@@ -95,9 +95,9 @@ fun CartItemCard(
                     Modifier.clickable { onClick() }
                 } else {
                     Modifier
-                },
+                }
             ),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
             modifier = Modifier
@@ -106,10 +106,10 @@ fun CartItemCard(
                 .border(
                     width = 1.dp,
                     color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(12.dp)
                 )
                 .clip(RoundedCornerShape(12.dp))
-                .background(Color.Transparent),
+                .background(Color.Transparent)
         ) {
             AsyncImage(
                 model = ImageRequest.Builder(LocalPlatformContext.current)
@@ -118,7 +118,7 @@ fun CartItemCard(
                     .build(),
                 contentDescription = title,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize()
             )
         }
 
@@ -127,13 +127,13 @@ fun CartItemCard(
                 .weight(1f)
                 .fillMaxHeight()
                 .padding(12.dp),
-            verticalArrangement = Arrangement.SpaceBetween,
+            verticalArrangement = Arrangement.SpaceBetween
         ) {
             // Top Row: Title & Delete Button
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
                     text = title,
@@ -141,7 +141,7 @@ fun CartItemCard(
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f)
                 )
 
                 Box(
@@ -150,17 +150,17 @@ fun CartItemCard(
                         .border(
                             width = 1.dp,
                             color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(8.dp)
                         )
                         .clip(RoundedCornerShape(8.dp))
                         .clickable(onClick = onDeleteClick),
-                    contentAlignment = Alignment.Center,
+                    contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painter = painterResource(Resource.Icon.Delete),
                         contentDescription = stringResource(Res.string.remove_from_cart_description),
                         modifier = Modifier.size(16.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -171,7 +171,7 @@ fun CartItemCard(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
                     text = "$ $price",
@@ -189,7 +189,6 @@ fun CartItemCard(
         }
     }
 }
-
 
 @Preview(name = "Light Mode")
 @Composable

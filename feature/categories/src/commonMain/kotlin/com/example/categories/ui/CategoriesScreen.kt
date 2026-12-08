@@ -15,22 +15,19 @@ import com.example.categories.utils.nameUiText
 import com.example.domain.enums.ProductCategory
 
 @Composable
-fun CategoriesScreen(
-    modifier: Modifier = Modifier,
-    onCategoryClick: (String) -> Unit = {},
-) {
+fun CategoriesScreen(modifier: Modifier = Modifier, onCategoryClick: (String) -> Unit = {}) {
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         ProductCategory.entries.forEach { category ->
             CategoryCard(
                 name = category.nameUiText.asStringComposable(),
                 dotColor = category.color,
-                onClick = { onCategoryClick(category.name) },
+                onClick = { onCategoryClick(category.name) }
             )
         }
     }
