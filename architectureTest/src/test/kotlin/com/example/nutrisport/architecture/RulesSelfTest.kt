@@ -122,7 +122,8 @@ class RulesSelfTest {
             classes = listOf(
                 SourceClass("FirebaseCartStuff", interfaceParents = listOf("CartGateway")),
                 SourceClass("HiddenCart", interfaceParents = listOf("CartGateway"), isInternalOrPrivate = true),
-                SourceClass("CartError", parents = listOf("CartGateway")) // a class with the same name, not the interface
+                // a class with the same name, not the interface
+                SourceClass("CartError", parents = listOf("CartGateway"))
             )
         )
 

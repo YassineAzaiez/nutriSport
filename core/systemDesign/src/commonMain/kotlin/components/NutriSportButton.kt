@@ -36,7 +36,11 @@ fun NutriSportButton(
         enabled = enabled,
         shape = RoundedCornerShape(size = 6.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = if (secondary) MaterialTheme.colorScheme.background else NutriSportTheme.extraColors.brandYellow,
+            containerColor = if (secondary) {
+                MaterialTheme.colorScheme.background
+            } else {
+                NutriSportTheme.extraColors.brandYellow
+            },
             contentColor = MaterialTheme.colorScheme.secondary,
             disabledContainerColor = MaterialTheme.colorScheme.outline,
             disabledContentColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.38f)
