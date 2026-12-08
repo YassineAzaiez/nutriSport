@@ -13,7 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.example.home.domain.enums.DrawerItem
+import com.example.home.ui.model.DrawerItem
 import nutrisport.core.systemdesign.generated.resources.Res
 import nutrisport.core.systemdesign.generated.resources.app_name
 import nutrisport.core.systemdesign.generated.resources.healthy_lifestyle_text

@@ -9,7 +9,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.savedstate.serialization.SavedStateConfiguration
-import com.example.home.domain.enums.BottomBarDestination
+import com.example.home.ui.model.BottomBarDestination
 import com.example.nutrisport.navigation.Screens
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.modules.SerializersModule

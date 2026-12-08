@@ -31,7 +31,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.example.home.domain.enums.CustomDrawerState
-import com.example.home.domain.enums.DrawerItem
+import com.example.home.ui.model.DrawerItem
 import com.example.home.domain.enums.isOpened
 import com.example.home.domain.enums.toggle
 import com.example.home.ui.components.AppBottomBar

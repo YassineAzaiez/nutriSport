@@ -1,4 +1,4 @@
-package com.example.home.domain.enums
+package com.example.home.ui.model
 
 import nutrisport.core.systemdesign.generated.resources.Res
 import nutrisport.core.systemdesign.generated.resources.cart_title
