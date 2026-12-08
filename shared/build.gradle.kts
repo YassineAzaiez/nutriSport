@@ -1,11 +1,7 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
 
 plugins {
-    alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.androidMultiplatformLibrary)
-    alias(libs.plugins.composeMultiplatform)
-    alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.convention.cmp.library)
     alias(libs.plugins.serialization)
     alias(libs.plugins.build.config)
 }
@@ -41,24 +37,6 @@ kotlin {
 
     android {
         namespace = "com.example.nutrisport.shared"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
-        minSdk = libs.versions.android.minSdk.get().toInt()
-
-        compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_17)
-        }
-        androidResources {
-            enable = true
-        }
-        withHostTest {
-            androidResources.enable = true
-            isIncludeAndroidResources = true
-        }
-        withDeviceTestBuilder {
-            sourceSetTreeName = "test"
-        }.configure {
-            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        }
     }
 
     sourceSets {
@@ -70,9 +48,6 @@ kotlin {
         }
         iosMain.dependencies {
             implementation(libs.ktor.darwin.client)
-        }
-        commonTest.dependencies {
-            implementation(libs.kotlin.test)
         }
         commonMain.dependencies {
 
@@ -103,9 +78,4 @@ kotlin {
         }
     }
 
-
-}
-
-dependencies {
-    androidRuntimeClasspath(libs.compose.ui.tooling)
 }
