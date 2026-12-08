@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.cart.domain.usecase.PlaceOrderUseCase
 import com.example.domain.cart.CartStateHolder
-import com.example.data.models.ShippingAddressModel
+import com.example.domain.entities.ShippingAddress
 import com.example.domain.Result
 import com.example.domain.repository.CustomerRepository
 import components.nutriSportForm.NutriSportFromState
@@ -120,7 +120,7 @@ class CheckoutViewModel(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
 
-            val shippingAddress = ShippingAddressModel(
+            val shippingAddress = ShippingAddress(
                 firstName = currentState.formState.firstName,
                 lastName = currentState.formState.lastName,
                 email = currentState.formState.email,

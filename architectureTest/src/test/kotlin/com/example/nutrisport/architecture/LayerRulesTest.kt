@@ -25,7 +25,6 @@ class LayerRulesTest {
         domainFiles.assertNoImports("domain must not depend on ui:") { it.isAppLayer("ui") }
     }
 
-    @Ignore("Step 5: ShippingAddressModel is used by cart")
     @Test
     fun `domain does not import the data layer`() {
         domainFiles.assertNoImports("domain must not depend on data:") { it.isAppLayer("data") }
@@ -39,7 +38,6 @@ class LayerRulesTest {
         }
     }
 
-    @Ignore("Step 5: ShippingAddressModel is used by checkout")
     @Test
     fun `ui does not import the data layer`() {
         uiFiles.assertNoImports("ui must use domain types, not data types:") { it.isAppLayer("data") }

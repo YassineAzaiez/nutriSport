@@ -1,7 +1,7 @@
 package com.example.cart.domain.usecase
 
 import com.example.cart.domain.repository.CartRepository
-import com.example.data.models.ShippingAddressModel
+import com.example.domain.entities.ShippingAddress
 import com.example.domain.Result
 
 class PlaceOrderUseCase(
@@ -10,7 +10,7 @@ class PlaceOrderUseCase(
     suspend operator fun invoke(
         paymentMethod: String,
         totalPrice: Double,
-        shippingAddress: ShippingAddressModel,
+        shippingAddress: ShippingAddress,
     ): Result<Unit> {
         return cartRepository.placeOrder(paymentMethod, totalPrice, shippingAddress)
     }

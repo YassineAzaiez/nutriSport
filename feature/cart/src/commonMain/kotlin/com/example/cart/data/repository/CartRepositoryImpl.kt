@@ -5,7 +5,7 @@ import com.example.data.mappers.toEntity
 import com.example.data.mappers.toModel
 import com.example.cart.domain.repository.CartRepository
 import com.example.data.mappers.toDomainResult
-import com.example.data.models.ShippingAddressModel
+import com.example.domain.entities.ShippingAddress
 import com.example.domain.Result
 import com.example.domain.entities.CartItemEntity
 import dev.gitlive.firebase.auth.FirebaseAuth
@@ -60,13 +60,13 @@ class CartRepositoryImpl(
     override suspend fun placeOrder(
         paymentMethod: String,
         totalPrice: Double,
-        shippingAddress: ShippingAddressModel,
+        shippingAddress: ShippingAddress,
     ): Result<Unit> {
         return cartDataSource.placeOrder(
             uid = firebaseAuth.currentUser?.uid ?: "",
             paymentMethod = paymentMethod,
             totalPrice = totalPrice,
-            shippingAddress = shippingAddress,
+            shippingAddress = shippingAddress.toModel(),
         ).toDomainResult()
     }
 }

@@ -6,6 +6,8 @@ import com.example.data.mappers.toModel
 import com.example.data.models.CartItemModel
 import com.example.data.models.CustomerModel
 import com.example.data.models.PhoneNumberModel
+import com.example.data.models.ShippingAddressModel
+import com.example.domain.entities.ShippingAddress
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -123,5 +125,29 @@ class MappersTest {
         assertNull(restoredModel.postalCode)
         assertNull(restoredModel.address)
         assertNull(restoredModel.phoneNumber)
+    }
+
+    @Test
+    fun testShippingAddressMapperKeepsEveryField() {
+        val address = ShippingAddress(
+            firstName = "John",
+            lastName = "Doe",
+            email = "john@example.com",
+            city = "Paris",
+            postalCode = 75001,
+            address = "123 Main St",
+            phoneNumber = "612345678"
+        )
+
+        val expected = ShippingAddressModel(
+            firstName = "John",
+            lastName = "Doe",
+            email = "john@example.com",
+            city = "Paris",
+            postalCode = 75001,
+            address = "123 Main St",
+            phoneNumber = "612345678"
+        )
+        assertEquals(expected, address.toModel())
     }
 }

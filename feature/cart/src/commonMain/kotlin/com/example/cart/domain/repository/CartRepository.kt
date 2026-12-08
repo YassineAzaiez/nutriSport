@@ -1,6 +1,6 @@
 package com.example.cart.domain.repository
 
-import com.example.data.models.ShippingAddressModel
+import com.example.domain.entities.ShippingAddress
 import com.example.domain.entities.CartItemEntity
 import com.example.domain.Result
 
@@ -14,6 +14,6 @@ interface CartRepository {
     suspend fun placeOrder(
         paymentMethod: String,
         totalPrice: Double,
-        shippingAddress: ShippingAddressModel,
+        shippingAddress: ShippingAddress,
     ): Result<Unit>
 }
