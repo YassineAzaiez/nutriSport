@@ -43,7 +43,7 @@ import resource.Resource
 import theme.NutriSportTheme
 
 @Composable
-fun ManageProductScreen(modifier: Modifier = Modifier, viewModel: ManageProductViewModel, onGoBack: () -> Unit) {
+fun ManageProductScreen(viewModel: ManageProductViewModel, onGoBack: () -> Unit, modifier: Modifier = Modifier) {
     val imagePicker = remember { PhotoPicker() }
     imagePicker.InitializePhotoPicker(
         onImageSelect = { file ->

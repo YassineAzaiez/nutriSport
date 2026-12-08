@@ -33,13 +33,13 @@ import resource.Resource
 
 @Composable
 fun ImagePicker(
+    onPick: () -> Unit,
+    onDelete: () -> Unit,
+    onRetry: () -> Unit,
     modifier: Modifier = Modifier,
     image: String? = null,
     isLoading: Boolean = false,
-    errorMessage: String? = null,
-    onPick: () -> Unit,
-    onDelete: () -> Unit,
-    onRetry: () -> Unit
+    errorMessage: String? = null
 ) {
     val shape = RoundedCornerShape(6.dp)
     val hasError = errorMessage != null

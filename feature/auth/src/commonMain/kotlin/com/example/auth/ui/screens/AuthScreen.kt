@@ -66,10 +66,10 @@ fun AuthScreen(viewModel: AuthViewModel, modifier: Modifier = Modifier) {
 
 @Composable
 private fun AuthContent(
-    modifier: Modifier = Modifier,
     uiState: AuthUiState,
     messageBarState: MessageBarState,
-    googleSignIn: SignInState
+    googleSignIn: SignInState,
+    modifier: Modifier = Modifier
 ) {
     ContentWithMessageBar(
         modifier = modifier,
@@ -105,10 +105,9 @@ private fun AuthContent(
 
             GoogleButton(
                 modifier = Modifier.fillMaxWidth(),
-                loading = uiState.isLoading
-            ) {
-                googleSignIn.launch()
-            }
+                loading = uiState.isLoading,
+                onClick = { googleSignIn.launch() }
+            )
         }
     }
 }

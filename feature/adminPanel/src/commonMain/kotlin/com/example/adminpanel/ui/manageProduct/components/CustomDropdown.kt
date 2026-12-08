@@ -22,12 +22,12 @@ import components.CustomTextField
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun <T> CustomDropdown(
-    modifier: Modifier = Modifier,
     items: List<T>,
     selectedItem: T?,
-    onItemSelected: (T) -> Unit,
+    onItemSelect: (T) -> Unit,
     itemLabel: (T) -> String,
     placeholder: String,
+    modifier: Modifier = Modifier,
     error: Boolean = false
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -64,7 +64,7 @@ fun <T> CustomDropdown(
                         )
                     },
                     onClick = {
-                        onItemSelected(item)
+                        onItemSelect(item)
                         expanded = false
                     }
                 )

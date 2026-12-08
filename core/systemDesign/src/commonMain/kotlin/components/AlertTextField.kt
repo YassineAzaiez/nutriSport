@@ -20,7 +20,7 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
-fun AlertTextField(modifier: Modifier = Modifier, text: String, icon: DrawableResource? = null, onClick: () -> Unit) {
+fun AlertTextField(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: DrawableResource? = null) {
     val shape = RoundedCornerShape(6.dp)
     Row(
         modifier = modifier

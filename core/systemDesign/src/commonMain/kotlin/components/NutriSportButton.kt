@@ -23,12 +23,12 @@ import theme.NutriSportTheme
 
 @Composable
 fun NutriSportButton(
-    modifier: Modifier = Modifier,
     text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     icon: DrawableResource? = null,
     enabled: Boolean = true,
-    secondary: Boolean = false,
-    onClick: () -> Unit
+    secondary: Boolean = false
 ) {
     Button(
         modifier = modifier,

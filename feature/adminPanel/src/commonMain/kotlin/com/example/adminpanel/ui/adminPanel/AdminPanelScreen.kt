@@ -36,11 +36,11 @@ import resource.Resource
 
 @Composable
 fun AdminPanelScreen(
-    modifier: Modifier = Modifier,
     viewModel: AdminPanelViewModel,
     onGoBack: () -> Unit,
-    onAddProductClicked: () -> Unit,
-    oProductClicked: (productId: String) -> Unit
+    onAddProductClick: () -> Unit,
+    onProductClick: (productId: String) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -53,32 +53,32 @@ fun AdminPanelScreen(
         state = uiState,
         onRetry = { viewModel.loadProducts() },
         onGoBack = onGoBack,
-        onAddProductClicked = onAddProductClicked,
-        oProductClicked = oProductClicked,
+        onAddProductClick = onAddProductClick,
+        onProductClick = onProductClick,
         onOpenSearch = { viewModel.toggleSearch(true) },
         onCloseSearch = { viewModel.toggleSearch(false) },
-        onSearchQueryChanged = { viewModel.onSearchQueryChanged(it) }
+        onSearchQueryChange = { viewModel.onSearchQueryChanged(it) }
     )
 }
 
 @Composable
 private fun AdminPanelContent(
-    modifier: Modifier = Modifier,
     state: AdminPanelUiState,
     onRetry: () -> Unit,
     onGoBack: () -> Unit,
-    onAddProductClicked: () -> Unit,
-    oProductClicked: (productId: String) -> Unit,
+    onAddProductClick: () -> Unit,
+    onProductClick: (productId: String) -> Unit,
     onOpenSearch: () -> Unit,
     onCloseSearch: () -> Unit,
-    onSearchQueryChanged: (String) -> Unit
+    onSearchQueryChange: (String) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
         containerColor = Color.Transparent,
         floatingActionButton = {
             FloatingActionButton(
-                onClick = onAddProductClicked,
+                onClick = onAddProductClick,
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.secondary,
                 content = {
@@ -93,7 +93,7 @@ private fun AdminPanelContent(
             NutriSportSearchTopAppBar(
                 title = stringResource(Res.string.admin_panel_title),
                 searchQuery = state.searchQuery,
-                onSearchQueryChange = onSearchQueryChanged,
+                onSearchQueryChange = onSearchQueryChange,
                 isSearchActive = state.isSearchActive,
                 onSearchActiveChange = { active ->
                     if (active) onOpenSearch() else onCloseSearch()
@@ -145,7 +145,7 @@ private fun AdminPanelContent(
                         ) { product ->
                             ProductCard(
                                 product = product,
-                                onClick = oProductClicked
+                                onClick = onProductClick
                             )
                         }
                     }

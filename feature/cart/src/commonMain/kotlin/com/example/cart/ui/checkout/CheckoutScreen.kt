@@ -47,14 +47,14 @@ import theme.NutriSportTheme
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CheckoutScreen(
-    modifier: Modifier = Modifier,
     viewModel: CheckoutViewModel,
     onGoBack: () -> Unit,
-    onOrderPlaced: () -> Unit = {}
+    modifier: Modifier = Modifier,
+    onOrderSuccess: () -> Unit = {}
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val messageBarState = rememberMessageBarState()
-    val currentOnOrderPlaced by rememberUpdatedState(onOrderPlaced)
+    val currentOnOrderSuccess by rememberUpdatedState(onOrderSuccess)
 
     LaunchedEffect(Unit) {
         viewModel.uiEvent.collectLatest { event ->
@@ -68,7 +68,7 @@ fun CheckoutScreen(
                 }
 
                 is CheckoutUiEvent.OrderPlaced -> {
-                    currentOnOrderPlaced()
+                    currentOnOrderSuccess()
                 }
             }
         }

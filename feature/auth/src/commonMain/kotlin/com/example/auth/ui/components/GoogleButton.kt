@@ -41,6 +41,7 @@ import resource.Resource
 
 @Composable
 fun GoogleButton(
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
     loading: Boolean = false,
     text: StringResource = Res.string.sign_in_with_google,
@@ -48,8 +49,7 @@ fun GoogleButton(
     icon: DrawableResource = Resource.Image.GoogleLogo,
     shape: Shape = RoundedCornerShape(size = 99.dp),
     borderColor: Color? = null,
-    progressIndicatorColor: Color? = null,
-    onClick: () -> Unit
+    progressIndicatorColor: Color? = null
 ) {
     val btnText = if (loading) stringResource(loadingText) else stringResource(text)
 

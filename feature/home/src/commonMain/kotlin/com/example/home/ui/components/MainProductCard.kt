@@ -25,10 +25,10 @@ import com.example.domain.entities.Product
 
 @Composable
 fun MainProductCard(
-    modifier: Modifier = Modifier,
     product: Product,
-    isLarge: Boolean = false,
-    onClick: (String) -> Unit
+    onClick: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    isLarge: Boolean = false
 ) {
     val progress = remember { Animatable(0f) }
 

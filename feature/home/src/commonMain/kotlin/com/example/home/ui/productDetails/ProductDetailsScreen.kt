@@ -47,7 +47,7 @@ import org.jetbrains.compose.resources.stringResource
 import resource.Resource
 
 @Composable
-fun ProductDetailsScreen(modifier: Modifier = Modifier, viewModel: ProductDetailsViewModel, onGoBack: () -> Unit) {
+fun ProductDetailsScreen(viewModel: ProductDetailsViewModel, onGoBack: () -> Unit, modifier: Modifier = Modifier) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val product = state.product
 
@@ -70,7 +70,7 @@ fun ProductDetailsScreen(modifier: Modifier = Modifier, viewModel: ProductDetail
                     selectedFlavor = state.selectedFlavor,
                     isAdding = state.isLoading,
                     isAddedSuccessfully = state.isAddedSuccessfully,
-                    onFlavorSelected = viewModel::selectFlavor,
+                    onFlavorSelect = viewModel::selectFlavor,
                     onAddToCart = viewModel::addToCart
                 )
             }
@@ -161,7 +161,7 @@ private fun AddToCartBar(
     selectedFlavor: String?,
     isAdding: Boolean,
     isAddedSuccessfully: Boolean,
-    onFlavorSelected: (String) -> Unit,
+    onFlavorSelect: (String) -> Unit,
     onAddToCart: () -> Unit
 ) {
     val hasFlavors = flavors.isNotEmpty()
@@ -194,7 +194,7 @@ private fun AddToCartBar(
                             NutriSportFlavorChip(
                                 flavor = flavor,
                                 isSelected = isSelected,
-                                onClick = { onFlavorSelected(flavor) }
+                                onClick = { onFlavorSelect(flavor) }
                             )
                         }
                     }

@@ -20,11 +20,11 @@ import enums.Countries
 
 @Composable
 fun ProfileForm(
-    modifier: Modifier = Modifier,
     data: NutriSportFromState,
     onDataChange: (NutriSportFromState) -> Unit,
     country: Countries,
-    onCountrySelect: () -> Unit
+    onCountrySelect: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Column(
         modifier = modifier

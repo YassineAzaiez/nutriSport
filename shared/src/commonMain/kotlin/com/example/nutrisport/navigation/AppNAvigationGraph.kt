@@ -69,7 +69,7 @@ fun AppNavigation(modifier: Modifier = Modifier, appViewModel: AppViewModel = ko
     AppNavigationContent(
         isLoggedIn = isLoggedIn,
         hasItems = hasItems,
-        onLogoutClicked = { appViewModel.logOut() },
+        onLogoutClick = { appViewModel.logOut() },
         modifier = modifier
     )
 }
@@ -79,7 +79,7 @@ fun AppNavigation(modifier: Modifier = Modifier, appViewModel: AppViewModel = ko
 private fun AppNavigationContent(
     isLoggedIn: Boolean?,
     hasItems: Boolean,
-    onLogoutClicked: () -> Unit,
+    onLogoutClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     if (isLoggedIn == null) {
@@ -148,11 +148,11 @@ private fun AppNavigationContent(
             .background(background)
     ) {
         Box(modifier = Modifier.systemBarsPadding()) {
-            CustomDrawer { drawerItem ->
+            CustomDrawer(onClick = { drawerItem ->
                 when (drawerItem) {
                     DrawerItem.SignOut -> {
                         drawerState = CustomDrawerState.Closed
-                        onLogoutClicked()
+                        onLogoutClick()
                     }
 
                     DrawerItem.Profile -> {
@@ -167,7 +167,7 @@ private fun AppNavigationContent(
 
                     else -> {}
                 }
-            }
+            })
         }
 
         Box(

@@ -26,11 +26,11 @@ import components.ProductCard
 
 @Composable
 fun ProductsByCategoryScreen(
-    modifier: Modifier = Modifier,
     categoryName: String,
     viewModel: CategoryProductsViewModel,
     onGoBack: () -> Unit,
-    onProductClick: (productId: String) -> Unit
+    onProductClick: (productId: String) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 

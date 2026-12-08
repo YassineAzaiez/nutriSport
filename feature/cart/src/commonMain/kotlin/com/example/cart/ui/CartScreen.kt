@@ -37,7 +37,7 @@ import resource.Resource
 import theme.NutriSportTheme
 
 @Composable
-fun CartScreen(modifier: Modifier = Modifier, cartViewModel: CartViewModel, onCheckoutClick: (Double) -> Unit = {}) {
+fun CartScreen(cartViewModel: CartViewModel, modifier: Modifier = Modifier, onCheckoutClick: (Double) -> Unit = {}) {
     val state by cartViewModel.uiState.collectAsStateWithLifecycle()
     val messageBarState = rememberMessageBarState()
 

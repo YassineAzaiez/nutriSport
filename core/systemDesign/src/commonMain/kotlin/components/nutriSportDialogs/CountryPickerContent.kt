@@ -25,10 +25,10 @@ import org.jetbrains.compose.resources.painterResource
 
 @Composable
 internal fun CountryPickerContent(
-    modifier: Modifier = Modifier,
     country: Countries,
     isSelected: Boolean,
-    onSelect: () -> Unit
+    onSelect: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val saturation = remember { Animatable(if (isSelected) 1f else 0f) }
 

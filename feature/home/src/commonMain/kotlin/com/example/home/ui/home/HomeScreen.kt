@@ -49,7 +49,7 @@ import org.jetbrains.compose.resources.stringResource
 import theme.FontSize
 
 @Composable
-fun HomeScreen(modifier: Modifier = Modifier, homeViewModel: HomeViewModel, navigateToDetails: (String) -> Unit) {
+fun HomeScreen(homeViewModel: HomeViewModel, navigateToDetails: (String) -> Unit, modifier: Modifier = Modifier) {
     val state by homeViewModel.uiState.collectAsStateWithLifecycle()
 
     val newProducts = state.newProducts
@@ -109,11 +109,11 @@ fun HomeScreen(modifier: Modifier = Modifier, homeViewModel: HomeViewModel, navi
 
 @Composable
 private fun HomeScreen(
-    modifier: Modifier = Modifier,
     state: HomeUiState,
     navigateToDetails: (String) -> Unit,
     retryFeatured: () -> Unit,
-    retryDiscounted: () -> Unit
+    retryDiscounted: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),

@@ -55,10 +55,10 @@ fun ProfileScreen(modifier: Modifier = Modifier, viewModel: ProfileViewModel = k
 
 @Composable
 private fun ProfileScreenContent(
-    modifier: Modifier = Modifier,
     uiState: ProfileUiState,
     messageBarState: MessageBarState,
-    onAction: (ProfileUiAction) -> Unit
+    onAction: (ProfileUiAction) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     ContentWithMessageBar(
         messageBarState = messageBarState,

@@ -41,10 +41,9 @@ fun EntryProviderScope<NavKey>.adminPanelEntryProvider(navigator: Navigator, mod
             viewModel = koinViewModel(),
             modifier = modifier,
             onGoBack = { navigator.goBack() },
-            onAddProductClicked = { navigator.navigate(Screens.ManageProduct()) }
-        ) { id ->
-            navigator.navigate(Screens.ManageProduct(productId = id))
-        }
+            onAddProductClick = { navigator.navigate(Screens.ManageProduct()) },
+            onProductClick = { id -> navigator.navigate(Screens.ManageProduct(productId = id)) }
+        )
     }
 }
 

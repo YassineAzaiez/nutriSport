@@ -18,7 +18,7 @@ import org.jetbrains.compose.resources.painterResource
 import resource.Resource
 
 @Composable
-fun ProductPriceAndWeightRow(modifier: Modifier = Modifier, category: String, weight: Int?, price: Double) {
+fun ProductPriceAndWeightRow(category: String, weight: Int?, price: Double, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,

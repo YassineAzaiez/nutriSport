@@ -34,12 +34,12 @@ import resource.Resource
 
 @Composable
 fun AddProductScreenContent(
-    modifier: Modifier = Modifier,
     state: NewProductState,
     onStateChange: (NewProductState) -> Unit,
     onPickImage: () -> Unit,
     onDeleteImage: () -> Unit,
-    onSubmit: () -> Unit
+    onSubmit: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Box(
         modifier = modifier
@@ -83,7 +83,7 @@ fun AddProductScreenContent(
                 modifier = Modifier.fillMaxWidth(),
                 items = ProductCategory.entries,
                 selectedItem = state.form.category,
-                onItemSelected = { onStateChange(state.copy(form = state.form.copy(category = it))) },
+                onItemSelect = { onStateChange(state.copy(form = state.form.copy(category = it))) },
                 itemLabel = { it.name },
                 placeholder = "Category",
                 error = state.showCategoryError

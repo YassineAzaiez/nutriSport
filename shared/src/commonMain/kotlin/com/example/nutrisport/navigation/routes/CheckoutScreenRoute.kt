@@ -38,7 +38,7 @@ fun EntryProviderScope<NavKey>.checkoutEntryProvider(navigator: Navigator, modif
             modifier = modifier,
             viewModel = koinViewModel(parameters = { parametersOf(route.totalPrice) }),
             onGoBack = { navigator.goBack() },
-            onOrderPlaced = {
+            onOrderSuccess = {
                 navigator.resetStacks()
                 navigator.navigate(Screens.Home)
             }

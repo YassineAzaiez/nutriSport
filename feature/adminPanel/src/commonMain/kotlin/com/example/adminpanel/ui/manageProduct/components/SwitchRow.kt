@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Color
 import theme.NutriSportTheme
 
 @Composable
-fun SwitchRow(modifier: Modifier = Modifier, label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+fun SwitchRow(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,

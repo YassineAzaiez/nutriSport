@@ -36,7 +36,7 @@ import com.example.domain.entities.Product
 import theme.NutriSportTheme
 
 @Composable
-fun ProductCard(modifier: Modifier = Modifier, product: Product, onClick: (String) -> Unit) {
+fun ProductCard(product: Product, onClick: (String) -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier.fillMaxWidth().height(IntrinsicSize.Min).border(
             width = 1.dp,
