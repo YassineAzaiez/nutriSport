@@ -3,7 +3,7 @@ package com.example.data.mappers
 import com.example.data.models.CustomerModel
 import com.example.domain.entities.CustomerEntity
 import com.example.domain.entities.PhoneNumberEntity
-import com.mmk.kmpauth.core.auth.KMPAuthUser
+import com.example.domain.entities.AuthUser
 
 fun CustomerModel.toEntity(): CustomerEntity {
     return CustomerEntity(
@@ -31,7 +31,7 @@ fun CustomerEntity.toModel(): CustomerModel {
     )
 }
 
-fun KMPAuthUser.toCustomerModel(): CustomerModel {
+fun AuthUser.toCustomerModel(): CustomerModel {
     return CustomerModel(
         id = uid,
         fullName = displayName ?: "",

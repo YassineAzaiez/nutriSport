@@ -1,6 +1,8 @@
 package com.example.data
 
+import com.example.domain.entities.AuthUser
 import com.example.domain.entities.PhoneNumberEntity
+import com.example.data.mappers.toCustomerModel
 import com.example.data.mappers.toEntity
 import com.example.data.mappers.toModel
 import com.example.data.models.CartItemModel
@@ -149,5 +151,15 @@ class MappersTest {
             phoneNumber = "612345678"
         )
         assertEquals(expected, address.toModel())
+    }
+
+    @Test
+    fun testNewCustomerFromAuthUserWithoutNameOrEmail() {
+        val customer = AuthUser(uid = "uid_1").toCustomerModel()
+
+        assertEquals("uid_1", customer.id)
+        assertEquals("", customer.fullName)
+        assertEquals("", customer.email)
+        assertEquals(false, customer.isAdmin)
     }
 }

@@ -6,6 +6,7 @@ import com.example.auth.domain.repository.AuthentificationRepository
 import com.example.auth.ui.screens.uiState.AuthUiEvent
 import com.example.auth.ui.screens.uiState.AuthUiState
 import com.example.domain.Result
+import com.example.domain.entities.AuthUser
 import com.mmk.kmpauth.core.auth.KMPAuthUser
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -50,7 +51,7 @@ class AuthViewModel(
 
         viewModelScope.launch {
             result.onSuccess { kmpUser ->
-                createCustomer(kmpUser)
+                createCustomer(kmpUser.toAuthUser())
             }.onFailure { error ->
                 onLoadingStarted(false)
                 val errorResource = when {
@@ -69,7 +70,7 @@ class AuthViewModel(
     }
 
 
-    private fun createCustomer(user: KMPAuthUser) {
+    private fun createCustomer(user: AuthUser) {
         viewModelScope.launch {
             onLoadingStarted(true)
             when (val result = authentificationRepository.loginCustomer(user)) {

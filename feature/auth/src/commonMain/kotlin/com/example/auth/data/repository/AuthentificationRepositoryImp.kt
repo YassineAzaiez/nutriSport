@@ -6,7 +6,7 @@ import com.example.data.mappers.toEntity
 import com.example.data.mappers.toDomainResult
 import com.example.data.appPreferences.NutriSportAppPreference
 import com.example.domain.Result
-import com.mmk.kmpauth.core.auth.KMPAuthUser
+import com.example.domain.entities.AuthUser
 import kotlinx.coroutines.flow.Flow
 
 class AuthentificationRepositoryImp(
@@ -17,7 +17,7 @@ class AuthentificationRepositoryImp(
     override val isUserLoggedIn: Flow<Boolean> = authentificationDataSource.isUserLoggedIn
 
     override suspend fun loginCustomer(
-        user: KMPAuthUser,
+        user: AuthUser,
     ): Result<Unit> {
         return when (val result = authentificationDataSource.loginCustomer(user).toDomainResult()) {
             is Result.Success -> {

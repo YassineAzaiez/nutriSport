@@ -6,7 +6,7 @@ import com.example.data.helpers.ApiResult
 import com.example.data.helpers.COLLECTION_CUSTOMERS
 import com.example.data.helpers.fireBaseService.FireBaseServiceApi
 import com.example.data.helpers.fireBaseService.FirestoreApiException
-import com.mmk.kmpauth.core.auth.KMPAuthUser
+import com.example.domain.entities.AuthUser
 import dev.gitlive.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -19,7 +19,7 @@ class AuthentificationDataSourceImp(
     override val isUserLoggedIn: Flow<Boolean> =
         fireBaseAuth.authStateChanged.map { user -> user != null }
 
-    override suspend fun loginCustomer(user: KMPAuthUser): ApiResult<CustomerModel> {
+    override suspend fun loginCustomer(user: AuthUser): ApiResult<CustomerModel> {
         return try {
             val customer = user.toCustomerModel()
             fireBaseService.create(
