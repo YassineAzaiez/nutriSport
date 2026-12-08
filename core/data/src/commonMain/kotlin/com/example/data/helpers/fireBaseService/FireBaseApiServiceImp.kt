@@ -8,7 +8,7 @@ import dev.gitlive.firebase.firestore.WriteBatch
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.SerializationStrategy
 
-class FireBaseApiServiceImp(
+internal class FireBaseApiServiceImp(
     private val firestoreDBInstance: FirebaseFirestore,
 ) : FireBaseServiceApi {
 
