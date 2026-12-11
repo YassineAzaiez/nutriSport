@@ -3,6 +3,7 @@ package com.example.adminpanel.ui.manageProduct
 import app.cash.turbine.test
 import assertk.assertThat
 import assertk.assertions.containsExactly
+import assertk.assertions.hasSize
 import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
@@ -158,6 +159,19 @@ class ManageProductViewModelTest {
             }
             assertThat(viewModel.uiState.value.isLoading, name = "error=$error").isFalse()
         }
+    }
+
+    @Test
+    fun `submitting twice while saving adds the product once`() {
+        repository.pendingAdd = CompletableDeferred()
+        val viewModel = adding()
+
+        viewModel.onAction(ManageProductUiAction.OnSubmit)
+        assertThat(viewModel.uiState.value.isLoading).isTrue()
+        viewModel.onAction(ManageProductUiAction.OnSubmit)
+        repository.pendingAdd!!.complete(Result.Success(Unit))
+
+        assertThat(repository.added).hasSize(1)
     }
 
     // ---- Editing and deleting a product
@@ -364,6 +378,20 @@ class ManageProductViewModelTest {
 
         assertThat(repository.calls).isEmpty()
         assertThat(viewModel.uiState.value.isLoading).isFalse()
+    }
+
+    @Test
+    fun `submitting twice while saving updates the product once`() {
+        repository.pendingUpdate = CompletableDeferred()
+        val viewModel = opened()
+        viewModel.edit { copy(price = "35") }
+
+        viewModel.onAction(ManageProductUiAction.OnSubmit)
+        assertThat(viewModel.uiState.value.isLoading).isTrue()
+        viewModel.onAction(ManageProductUiAction.OnSubmit)
+        repository.pendingUpdate!!.complete(Result.Success(Unit))
+
+        assertThat(repository.updated).hasSize(1)
     }
 
     // ---- Product image

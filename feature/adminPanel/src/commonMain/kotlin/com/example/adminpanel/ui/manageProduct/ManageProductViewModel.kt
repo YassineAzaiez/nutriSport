@@ -72,6 +72,8 @@ class ManageProductViewModel(
             }
 
             is ManageProductUiAction.OnSubmit -> {
+                // A save is already running: a second tap must not save again.
+                if (_uiState.value.isLoading) return
                 if (_uiState.value.state.isEditMode) {
                     updateProduct()
                 } else {
@@ -166,10 +168,9 @@ class ManageProductViewModel(
         }
 
         val productEntity = validatedState.toProductRequest()
+        _uiState.value = currentState.copy(isLoading = true)
 
         viewModelScope.launch {
-            _uiState.value = currentState.copy(isLoading = true)
-
             when (val result = repository.updateProduct(productId, productEntity)) {
                 is Result.Success -> {
                     _uiEvent.emit(
@@ -210,10 +211,9 @@ class ManageProductViewModel(
         }
 
         val productEntity = validatedState.toProductRequest()
+        _uiState.value = currentState.copy(isLoading = true)
 
         viewModelScope.launch {
-            _uiState.value = currentState.copy(isLoading = true)
-
             when (val result = repository.addProduct(productEntity)) {
                 is Result.Success -> {
                     _uiEvent.emit(
