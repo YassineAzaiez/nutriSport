@@ -24,6 +24,9 @@ class FakeAdminPanelRepository : AdminPanelRepository {
     /** When set, `addProduct` suspends until it completes, to observe a save in flight. */
     var pendingAdd: CompletableDeferred<Result<Unit>>? = null
 
+    /** When set, `getProductById` suspends until it completes, as a real network call does. */
+    var pendingProductById: CompletableDeferred<Result<Product>>? = null
+
     val productQueries = mutableListOf<String?>()
     val added = mutableListOf<ProductRequest>()
     val updated = mutableListOf<Pair<String, ProductRequest>>()
@@ -41,7 +44,7 @@ class FakeAdminPanelRepository : AdminPanelRepository {
 
     override suspend fun getProductById(id: String): Result<Product> {
         calls += "getProductById:$id"
-        return productByIdResult
+        return pendingProductById?.await() ?: productByIdResult
     }
 
     override suspend fun addProduct(product: ProductRequest): Result<Unit> {
