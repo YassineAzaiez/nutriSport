@@ -21,6 +21,7 @@ import com.example.adminpanel.ui.manageProduct.uiState.ManageProductUiEvent
 import com.example.adminpanel.ui.manageProduct.uiState.ManageProductUiState
 import com.example.adminpanel.ui.manageProduct.uiState.NewProductState
 import com.example.adminpanel.ui.manageProduct.uiState.ProductForm
+import com.example.adminpanel.ui.manageProduct.uiState.toProductRequest
 import com.example.adminpanel.utils.ProductChangeBus
 import com.example.domain.Result
 import com.example.domain.entities.Product
@@ -512,6 +513,37 @@ class ManageProductViewModelTest {
     }
 
     @Test
+    fun `removing the image of an existing product clears it from the form`() {
+        val viewModel = opened()
+
+        viewModel.onAction(ManageProductUiAction.OnDeleteThumbnail)
+
+        val state = viewModel.uiState.value.state
+        assertThat(state.form.imageFile).isEqualTo("")
+        assertThat(state.hasChanges).isTrue()
+    }
+
+    @Test
+    fun `replacing an existing product's image overwrites its storage file`() {
+        val viewModel = opened()
+
+        viewModel.onAction(ManageProductUiAction.OnImageSelected(picked))
+
+        // The data source reads the storage path from the URL, so the saved file is replaced.
+        assertThat(repository.uploaded.single().second).isEqualTo("https://storage/p1.jpg")
+    }
+
+    @Test
+    fun `a second upload of a new product overwrites the first one`() {
+        val viewModel = newProduct()
+        viewModel.onAction(ManageProductUiAction.OnImageSelected(picked))
+
+        viewModel.onAction(ManageProductUiAction.OnImageSelected(picked))
+
+        assertThat(repository.uploaded.last().second).isEqualTo("https://storage/product.jpg")
+    }
+
+    @Test
     fun `removing a new product's uploaded image deletes it from storage and confirms`() = runTest {
         val viewModel = newProduct()
         viewModel.onAction(ManageProductUiAction.OnImageSelected(picked))
@@ -525,6 +557,7 @@ class ManageProductViewModelTest {
         }
         assertThat(repository.calls.filter { it.startsWith("deleteImage") })
             .containsExactly("deleteImage:https://storage/product.jpg")
+        assertThat(viewModel.uiState.value.state.form.imageFile).isEqualTo("")
     }
 
     @Test
@@ -540,5 +573,18 @@ class ManageProductViewModelTest {
                 ManageProductUiEvent.ShowError(UiText.Resource(Res.string.error_image_deletion))
             )
         }
+        assertThat(viewModel.uiState.value.state.form.imageFile).isEqualTo("https://storage/product.jpg")
+    }
+
+    @Test
+    fun `an uploaded image is shown in the form and saved with the product`() {
+        val viewModel = adding()
+
+        viewModel.onAction(ManageProductUiAction.OnImageSelected(picked))
+
+        val state = viewModel.uiState.value.state
+        // AddProductForm shows state.form.imageFile; the request saves form.imageFile.
+        assertThat(state.form.imageFile).isEqualTo("https://storage/product.jpg")
+        assertThat(state.toProductRequest().thumbnail).isEqualTo("https://storage/product.jpg")
     }
 }
