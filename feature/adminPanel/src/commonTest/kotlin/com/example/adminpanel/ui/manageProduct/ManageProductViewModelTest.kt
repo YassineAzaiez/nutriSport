@@ -7,11 +7,18 @@ import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
 import assertk.assertions.isNotNull
+import assertk.assertions.isNull
 import assertk.assertions.isTrue
+import assertk.assertions.matches
+import assertk.assertions.single
+import com.example.adminpanel.domain.model.ImageFile
 import com.example.adminpanel.fakes.FakeAdminPanelRepository
 import com.example.adminpanel.fakes.product
+import com.example.adminpanel.fakes.validForm
 import com.example.adminpanel.ui.manageProduct.uiState.ManageProductUiAction
 import com.example.adminpanel.ui.manageProduct.uiState.ManageProductUiEvent
+import com.example.adminpanel.ui.manageProduct.uiState.ManageProductUiState
+import com.example.adminpanel.ui.manageProduct.uiState.NewProductState
 import com.example.adminpanel.ui.manageProduct.uiState.ProductForm
 import com.example.adminpanel.utils.ProductChangeBus
 import com.example.domain.Result
@@ -28,18 +35,27 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import nutrisport.feature.adminpanel.generated.resources.Res
+import nutrisport.feature.adminpanel.generated.resources.error_failed_to_add_product
 import nutrisport.feature.adminpanel.generated.resources.error_failed_to_delete_product
 import nutrisport.feature.adminpanel.generated.resources.error_failed_to_load_product
+import nutrisport.feature.adminpanel.generated.resources.error_failed_to_retrieve_url
 import nutrisport.feature.adminpanel.generated.resources.error_failed_to_update_product
+import nutrisport.feature.adminpanel.generated.resources.error_image_deletion
+import nutrisport.feature.adminpanel.generated.resources.error_image_selection
+import nutrisport.feature.adminpanel.generated.resources.error_image_upload
+import nutrisport.feature.adminpanel.generated.resources.error_image_upload_timeout
+import nutrisport.feature.adminpanel.generated.resources.image_deleted_successfully
+import nutrisport.feature.adminpanel.generated.resources.product_added_successfully
 import nutrisport.feature.adminpanel.generated.resources.product_deleted_successfully
 import nutrisport.feature.adminpanel.generated.resources.product_updated_successfully
 import resource.UiText
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class ManageProductViewModelEditTest {
+class ManageProductViewModelTest {
 
     private val repository = FakeAdminPanelRepository()
     private val changeBus = ProductChangeBus()
+    private val picked = ImageFile("content://media/picked.jpg")
 
     @BeforeTest
     fun setUp() {
@@ -51,6 +67,15 @@ class ManageProductViewModelEditTest {
         Dispatchers.resetMain()
     }
 
+    /** The add form, empty. */
+    private fun newProduct() = ManageProductViewModel(repository, productId = null, changeBus = changeBus)
+
+    /** The add form, filled with [form]. */
+    private fun adding(form: ProductForm = validForm) = newProduct().apply {
+        onAction(ManageProductUiAction.OnStateChange(NewProductState(form = form)))
+    }
+
+    /** The edit form of [existing], loaded. */
     private fun opened(existing: Product = product("p1")): ManageProductViewModel {
         repository.productByIdResult = Result.Success(existing)
         return ManageProductViewModel(repository, productId = existing.id, changeBus = changeBus)
@@ -60,6 +85,82 @@ class ManageProductViewModelEditTest {
         val state = uiState.value.state
         onAction(ManageProductUiAction.OnStateChange(state.copy(form = state.form.transform())))
     }
+
+    // ---- Adding a product
+
+    @Test
+    fun `a new product starts as an empty add form without loading`() {
+        val state = ManageProductViewModel(repository, null, ProductChangeBus()).uiState.value
+
+        assertThat(state).isEqualTo(ManageProductUiState())
+        assertThat(state.state.isEditMode).isFalse()
+        assertThat(repository.calls).isEmpty()
+    }
+
+    @Test
+    fun `submitting an invalid form shows the field errors and saves nothing`() = runTest {
+        val viewModel = adding(validForm.copy(title = "ab"))
+
+        viewModel.uiEvent.test {
+            viewModel.onAction(ManageProductUiAction.OnSubmit)
+
+            assertThat(viewModel.uiState.value.state.showTitleError).isTrue()
+            assertThat(viewModel.uiState.value.state.showPriceError).isFalse()
+            assertThat(repository.added).isEmpty()
+            expectNoEvents()
+        }
+    }
+
+    @Test
+    fun `a successful add saves the form, confirms, resets the form and goes back`() = runTest {
+        val viewModel = adding(validForm.copy(title = "  Whey Protein "))
+
+        viewModel.uiEvent.test {
+            viewModel.onAction(ManageProductUiAction.OnSubmit)
+
+            assertThat(awaitItem()).isEqualTo(
+                ManageProductUiEvent.ShowSuccess(UiText.Resource(Res.string.product_added_successfully))
+            )
+            assertThat(viewModel.uiState.value).isEqualTo(ManageProductUiState())
+            assertThat(awaitItem()).isEqualTo(ManageProductUiEvent.NavigateBack)
+        }
+        assertThat(repository.added).single().transform { it.title }.isEqualTo("Whey Protein")
+    }
+
+    @Test
+    fun `a failure with a server message shows that message and keeps the form`() = runTest {
+        repository.addResult = Result.Error.Unknown("Quota exceeded")
+        val viewModel = adding()
+
+        viewModel.uiEvent.test {
+            viewModel.onAction(ManageProductUiAction.OnSubmit)
+
+            assertThat(awaitItem()).isEqualTo(
+                ManageProductUiEvent.ShowError(UiText.DynamicString("Quota exceeded"))
+            )
+            expectNoEvents()
+        }
+        assertThat(viewModel.uiState.value.isLoading).isFalse()
+        assertThat(viewModel.uiState.value.state.form).isEqualTo(validForm)
+    }
+
+    @Test
+    fun `a failure without a usable message shows the generic add error`() = runTest {
+        val generic = ManageProductUiEvent.ShowError(UiText.Resource(Res.string.error_failed_to_add_product))
+        listOf(Result.Error.Network, Result.Error.Unknown(null), Result.Error.Unknown("   ")).forEach { error ->
+            repository.addResult = error
+            val viewModel = adding()
+
+            viewModel.uiEvent.test {
+                viewModel.onAction(ManageProductUiAction.OnSubmit)
+
+                assertThat(awaitItem(), name = "error=$error").isEqualTo(generic)
+            }
+            assertThat(viewModel.uiState.value.isLoading, name = "error=$error").isFalse()
+        }
+    }
+
+    // ---- Editing and deleting a product
 
     @Test
     fun `opening a product shows it loading in edit mode until it arrives`() {
@@ -263,5 +364,139 @@ class ManageProductViewModelEditTest {
 
         assertThat(repository.calls).isEmpty()
         assertThat(viewModel.uiState.value.isLoading).isFalse()
+    }
+
+    // ---- Product image
+
+    @Test
+    fun `no picked file shows the selection error and uploads nothing`() = runTest {
+        val viewModel = newProduct()
+
+        viewModel.uiEvent.test {
+            viewModel.onAction(ManageProductUiAction.OnImageSelected(null))
+
+            assertThat(awaitItem()).isEqualTo(
+                ManageProductUiEvent.ShowError(UiText.Resource(Res.string.error_image_selection))
+            )
+        }
+        assertThat(repository.uploaded).isEmpty()
+        assertThat(viewModel.uiState.value.state.isUploadingImage).isFalse()
+    }
+
+    @Test
+    fun `the image shows as uploading until the upload finishes`() {
+        val upload = CompletableDeferred<Result<String>>()
+        repository.pendingUpload = upload
+        val viewModel = newProduct()
+
+        viewModel.onAction(ManageProductUiAction.OnImageSelected(picked))
+        assertThat(viewModel.uiState.value.state.isUploadingImage).isTrue()
+
+        upload.complete(Result.Success("https://storage/new.jpg"))
+        assertThat(viewModel.uiState.value.state.isUploadingImage).isFalse()
+        assertThat(viewModel.uiState.value.state.uploadingError).isNull()
+    }
+
+    @Test
+    fun `a new product's image gets a new file name`() {
+        newProduct().onAction(ManageProductUiAction.OnImageSelected(picked))
+
+        val (file, name) = repository.uploaded.single()
+        assertThat(file).isEqualTo(picked)
+        assertThat(name).matches(Regex("product_\\d+\\.jpg"))
+    }
+
+    @Test
+    fun `a successful upload refreshes the product list`() = runTest {
+        newProduct().onAction(ManageProductUiAction.OnImageSelected(picked))
+
+        changeBus.events.test { awaitItem() }
+    }
+
+    @Test
+    fun `an upload without a download URL shows the URL error`() = runTest {
+        repository.uploadResult = Result.Success("")
+        val viewModel = newProduct()
+
+        viewModel.onAction(ManageProductUiAction.OnImageSelected(picked))
+
+        assertThat(viewModel.uiState.value.state.uploadingError).isEqualTo(
+            UiText.Resource(Res.string.error_failed_to_retrieve_url)
+        )
+        assertThat(viewModel.uiState.value.state.isUploadingImage).isFalse()
+        changeBus.events.test { expectNoEvents() }
+    }
+
+    @Test
+    fun `a timed-out upload shows the timeout error and other failures the upload error`() = runTest {
+        mapOf(
+            Result.Error.Timeout to Res.string.error_image_upload_timeout,
+            Result.Error.Network to Res.string.error_image_upload,
+            Result.Error.Unknown("quota") to Res.string.error_image_upload
+        ).forEach { (error, message) ->
+            repository.uploadResult = error
+            val viewModel = newProduct()
+
+            viewModel.onAction(ManageProductUiAction.OnImageSelected(picked))
+
+            val state = viewModel.uiState.value.state
+            assertThat(state.uploadingError, name = "error=$error").isEqualTo(UiText.Resource(message))
+            assertThat(state.isUploadingImage, name = "error=$error").isFalse()
+        }
+        changeBus.events.test { expectNoEvents() }
+    }
+
+    @Test
+    fun `a new upload clears the previous upload error`() {
+        repository.uploadResult = Result.Error.Timeout
+        val viewModel = newProduct()
+        viewModel.onAction(ManageProductUiAction.OnImageSelected(picked))
+
+        repository.uploadResult = Result.Success("https://storage/new.jpg")
+        viewModel.onAction(ManageProductUiAction.OnImageSelected(picked))
+
+        assertThat(viewModel.uiState.value.state.uploadingError).isNull()
+    }
+
+    @Test
+    fun `removing the image of an existing product does not delete it from storage`() = runTest {
+        val viewModel = opened()
+
+        viewModel.uiEvent.test {
+            viewModel.onAction(ManageProductUiAction.OnDeleteThumbnail)
+            expectNoEvents()
+        }
+        assertThat(repository.calls.filter { it.startsWith("deleteImage") }).isEmpty()
+    }
+
+    @Test
+    fun `removing a new product's uploaded image deletes it from storage and confirms`() = runTest {
+        val viewModel = newProduct()
+        viewModel.onAction(ManageProductUiAction.OnImageSelected(picked))
+
+        viewModel.uiEvent.test {
+            viewModel.onAction(ManageProductUiAction.OnDeleteThumbnail)
+
+            assertThat(awaitItem()).isEqualTo(
+                ManageProductUiEvent.ShowSuccess(UiText.Resource(Res.string.image_deleted_successfully))
+            )
+        }
+        assertThat(repository.calls.filter { it.startsWith("deleteImage") })
+            .containsExactly("deleteImage:https://storage/product.jpg")
+    }
+
+    @Test
+    fun `a failed image delete shows the deletion error`() = runTest {
+        repository.deleteImageResult = Result.Error.Network
+        val viewModel = newProduct()
+        viewModel.onAction(ManageProductUiAction.OnImageSelected(picked))
+
+        viewModel.uiEvent.test {
+            viewModel.onAction(ManageProductUiAction.OnDeleteThumbnail)
+
+            assertThat(awaitItem()).isEqualTo(
+                ManageProductUiEvent.ShowError(UiText.Resource(Res.string.error_image_deletion))
+            )
+        }
     }
 }
