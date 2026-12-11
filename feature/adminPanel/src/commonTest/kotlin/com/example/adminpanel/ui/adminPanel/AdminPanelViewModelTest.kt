@@ -11,9 +11,11 @@ import com.example.adminpanel.fakes.FakeAdminPanelRepository
 import com.example.adminpanel.fakes.product
 import com.example.adminpanel.utils.ProductChangeBus
 import com.example.domain.Result
+import com.example.domain.entities.Product
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -150,5 +152,21 @@ class AdminPanelViewModelTest {
         changeBus.notifyChanged()
 
         assertThat(viewModel.uiState.value.products).containsExactly(product("new"))
+    }
+
+    @Test
+    fun `a slow result for an old query does not replace the newer query's results`() {
+        val slowWhey = CompletableDeferred<Result<List<Product>>>()
+        repository.pendingProducts["whey"] = slowWhey
+        repository.productsResult = Result.Success(listOf(product("bar", "Protein Bar")))
+        val viewModel = viewModel()
+
+        viewModel.onSearchQueryChanged("whey")
+        viewModel.onSearchQueryChanged("bar")
+        slowWhey.complete(Result.Success(listOf(product("whey"))))
+
+        assertThat(viewModel.uiState.value.searchQuery).isEqualTo("bar")
+        assertThat(viewModel.uiState.value.products).containsExactly(product("bar", "Protein Bar"))
+        assertThat(viewModel.uiState.value.isLoading).isFalse()
     }
 }
