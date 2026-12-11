@@ -39,7 +39,8 @@ fun AddProductScreenContent(
     onPickImage: () -> Unit,
     onDeleteImage: () -> Unit,
     onSubmit: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isSaving: Boolean = false
 ) {
     Box(
         modifier = modifier
@@ -169,7 +170,7 @@ fun AddProductScreenContent(
                     )
                 },
                 icon = Resource.Icon.Plus,
-                enabled = !state.isEditMode || state.hasChanges,
+                enabled = !isSaving && (!state.isEditMode || state.hasChanges),
                 onClick = {
                     if (state.isValid) onSubmit() else onStateChange(state.validate())
                 }
