@@ -21,6 +21,9 @@ class FakeAdminPanelRepository : AdminPanelRepository {
     /** A query listed here suspends `getProducts` until its deferred completes, then returns its own result. */
     val pendingProducts = mutableMapOf<String?, CompletableDeferred<Result<List<Product>>>>()
 
+    /** When set, `addProduct` suspends until it completes, to observe a save in flight. */
+    var pendingAdd: CompletableDeferred<Result<Unit>>? = null
+
     val productQueries = mutableListOf<String?>()
     val added = mutableListOf<ProductRequest>()
     val updated = mutableListOf<Pair<String, ProductRequest>>()
@@ -44,7 +47,7 @@ class FakeAdminPanelRepository : AdminPanelRepository {
     override suspend fun addProduct(product: ProductRequest): Result<Unit> {
         added += product
         calls += "addProduct"
-        return addResult
+        return pendingAdd?.await() ?: addResult
     }
 
     override suspend fun updateProduct(id: String, product: ProductRequest): Result<Unit> {
