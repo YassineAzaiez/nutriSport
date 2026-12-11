@@ -91,8 +91,28 @@ class NewProductStateTest {
     }
 
     @Test
+    fun `an infinite price is invalid`() {
+        listOf("Infinity", "1e400").forEach { price ->
+            assertThat(valid.copy(price = price).isPriceValid, name = "price=\"$price\"").isFalse()
+        }
+    }
+
+    @Test
     fun `a form without flavours is invalid`() {
         assertThat(valid.copy(flavors = emptyList()).isFlavorsValid).isFalse()
+    }
+
+    @Test
+    fun `an emptied flavours field is invalid`() {
+        // The form fills flavours with text.split(","): an empty field gives [""], a field of commas gives blanks.
+        listOf(listOf(""), listOf(" ", "")).forEach { flavors ->
+            assertThat(valid.copy(flavors = flavors).isFlavorsValid, name = "flavors=$flavors").isFalse()
+        }
+    }
+
+    @Test
+    fun `one real flavour among blanks is valid`() {
+        assertThat(valid.copy(flavors = listOf(" ", "Chocolate", "")).isFlavorsValid).isTrue()
     }
 
     @Test

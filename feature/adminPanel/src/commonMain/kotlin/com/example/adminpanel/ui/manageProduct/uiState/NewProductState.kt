@@ -52,8 +52,8 @@ data class ProductForm(
     val isDescriptionValid get() = description.trim().length in 10..1000
     val isCategoryValid get() = category != null
     val isWeightValid get() = weight.toIntOrNull()?.let { it > 0 } == true
-    val isFlavorsValid get() = flavors.isNotEmpty()
-    val isPriceValid get() = price.toDoubleOrNull()?.let { it > 0.0 } == true
+    val isFlavorsValid get() = flavors.any { it.isNotBlank() }
+    val isPriceValid get() = price.toDoubleOrNull()?.let { it.isFinite() && it > 0.0 } == true
 
     val isValid
         get() = isTitleValid && isDescriptionValid && isCategoryValid &&
