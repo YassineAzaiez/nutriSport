@@ -256,12 +256,13 @@ class ManageProductViewModel(
         viewModelScope.launch {
             _uiState.value = currentState.copy(isLoading = true)
 
-            if (imageUrl.isNotBlank()) {
-                repository.deleteImageFromStorage(imageUrl)
-            }
-
             when (val result = repository.deleteProduct(productId)) {
                 is Result.Success -> {
+                    // Only once the product is gone: a failed delete must keep its image.
+                    // A failed image delete leaves an unused file, which is not worth an error.
+                    if (imageUrl.isNotBlank()) {
+                        repository.deleteImageFromStorage(imageUrl)
+                    }
                     _uiEvent.emit(
                         ManageProductUiEvent.ShowSuccess(
                             UiText.Resource(AdminRes.string.product_deleted_successfully)

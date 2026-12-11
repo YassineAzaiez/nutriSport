@@ -307,7 +307,7 @@ class ManageProductViewModelTest {
     }
 
     @Test
-    fun `deleting removes the image first, then the product, refreshes the list and goes back`() = runTest {
+    fun `deleting removes the product, then its image, refreshes the list and goes back`() = runTest {
         val viewModel = opened()
 
         viewModel.uiEvent.test {
@@ -319,7 +319,7 @@ class ManageProductViewModelTest {
             assertThat(awaitItem()).isEqualTo(ManageProductUiEvent.NavigateBack)
         }
         changeBus.events.test { awaitItem() }
-        assertThat(repository.calls.drop(1)).containsExactly("deleteImage:https://storage/p1.jpg", "deleteProduct:p1")
+        assertThat(repository.calls.drop(1)).containsExactly("deleteProduct:p1", "deleteImage:https://storage/p1.jpg")
     }
 
     @Test
@@ -332,6 +332,20 @@ class ManageProductViewModelTest {
         }
 
         assertThat(repository.calls.drop(1)).containsExactly("deleteProduct:p1")
+    }
+
+    @Test
+    fun `a failed product delete keeps the product image`() = runTest {
+        repository.deleteResult = Result.Error.Network
+        val viewModel = opened()
+
+        viewModel.uiEvent.test {
+            viewModel.onAction(ManageProductUiAction.OnDeleteProduct)
+            cancelAndIgnoreRemainingEvents()
+        }
+
+        // The product still exists, so its image must too.
+        assertThat(repository.calls.filter { it.startsWith("delete") }).containsExactly("deleteProduct:p1")
     }
 
     @Test
