@@ -27,6 +27,9 @@ class FakeAdminPanelRepository : AdminPanelRepository {
     /** When set, `getProductById` suspends until it completes, as a real network call does. */
     var pendingProductById: CompletableDeferred<Result<Product>>? = null
 
+    /** When set, `uploadImageToStorage` suspends until it completes, to observe an upload in flight. */
+    var pendingUpload: CompletableDeferred<Result<String>>? = null
+
     val productQueries = mutableListOf<String?>()
     val added = mutableListOf<ProductRequest>()
     val updated = mutableListOf<Pair<String, ProductRequest>>()
@@ -68,7 +71,7 @@ class FakeAdminPanelRepository : AdminPanelRepository {
     override suspend fun uploadImageToStorage(file: ImageFile, fileName: String): Result<String> {
         uploaded += file to fileName
         calls += "uploadImage:$fileName"
-        return uploadResult
+        return pendingUpload?.await() ?: uploadResult
     }
 
     override suspend fun deleteImageFromStorage(imageUrl: String): Result<Unit> {
