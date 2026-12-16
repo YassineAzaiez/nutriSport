@@ -221,6 +221,7 @@ class ManageProductViewModel(
                             UiText.Resource(AdminRes.string.product_added_successfully)
                         )
                     )
+                    changeBus.notifyChanged()
                     _uiState.value = ManageProductUiState()
                     delay(600.milliseconds)
                     _uiEvent.emit(ManageProductUiEvent.NavigateBack)
