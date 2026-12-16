@@ -20,7 +20,7 @@ val adminPanelModule = module {
     single<AdminPanelDataSource> {
         AdminPanelDataSourceImp(
             get(),
-            fireBaseStorage = get()
+            fireBaseStorage = inject()
         )
     }
 

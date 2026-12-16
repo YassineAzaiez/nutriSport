@@ -6,6 +6,7 @@ import com.example.adminpanel.domain.repository.AdminPanelRepository
 import com.example.adminpanel.utils.ProductChangeBus
 import com.example.domain.Result
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,6 +24,9 @@ class AdminPanelViewModel(private val repository: AdminPanelRepository, private 
 
     private val searchQueryFlow = MutableStateFlow("")
 
+    // Only the latest load may write the list: an older, slower one is cancelled.
+    private var loadJob: Job? = null
+
     init {
         loadProducts()
         viewModelScope.launch {
@@ -34,7 +38,8 @@ class AdminPanelViewModel(private val repository: AdminPanelRepository, private 
     }
 
     fun loadProducts() {
-        viewModelScope.launch {
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
             when (
                 val result =

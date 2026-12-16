@@ -72,6 +72,8 @@ class ManageProductViewModel(
             }
 
             is ManageProductUiAction.OnSubmit -> {
+                // A save is already running: a second tap must not save again.
+                if (_uiState.value.isLoading) return
                 if (_uiState.value.state.isEditMode) {
                     updateProduct()
                 } else {
@@ -84,7 +86,7 @@ class ManageProductViewModel(
             }
 
             is ManageProductUiAction.OnDeleteThumbnail -> {
-                val imageUrl = _uiState.value.state.initialForm.imageFile
+                val imageUrl = _uiState.value.state.form.imageFile
                 deleteImageFromStorage(imageUrl)
             }
 
@@ -166,10 +168,9 @@ class ManageProductViewModel(
         }
 
         val productEntity = validatedState.toProductRequest()
+        _uiState.value = currentState.copy(isLoading = true)
 
         viewModelScope.launch {
-            _uiState.value = currentState.copy(isLoading = true)
-
             when (val result = repository.updateProduct(productId, productEntity)) {
                 is Result.Success -> {
                     _uiEvent.emit(
@@ -210,10 +211,9 @@ class ManageProductViewModel(
         }
 
         val productEntity = validatedState.toProductRequest()
+        _uiState.value = currentState.copy(isLoading = true)
 
         viewModelScope.launch {
-            _uiState.value = currentState.copy(isLoading = true)
-
             when (val result = repository.addProduct(productEntity)) {
                 is Result.Success -> {
                     _uiEvent.emit(
@@ -256,12 +256,13 @@ class ManageProductViewModel(
         viewModelScope.launch {
             _uiState.value = currentState.copy(isLoading = true)
 
-            if (imageUrl.isNotBlank()) {
-                repository.deleteImageFromStorage(imageUrl)
-            }
-
             when (val result = repository.deleteProduct(productId)) {
                 is Result.Success -> {
+                    // Only once the product is gone: a failed delete must keep its image.
+                    // A failed image delete leaves an unused file, which is not worth an error.
+                    if (imageUrl.isNotBlank()) {
+                        repository.deleteImageFromStorage(imageUrl)
+                    }
                     _uiEvent.emit(
                         ManageProductUiEvent.ShowSuccess(
                             UiText.Resource(AdminRes.string.product_deleted_successfully)
@@ -291,23 +292,18 @@ class ManageProductViewModel(
     }
 
     private fun deleteImageFromStorage(imageUrl: String) = viewModelScope.launch {
+        // The form is what the user sees and saves; initialForm is only the snapshot for change detection.
         if (_uiState.value.state.isEditMode) {
-            _uiState.value = _uiState.value.copy(
-                state = _uiState.value.state.copy(
-                    initialForm = _uiState.value.state.initialForm.copy(imageFile = "")
-                )
-            )
+            // The saved product still uses the file until the edit is saved, so storage is left alone.
+            _uiState.update { it.copy(state = it.state.updateForm { copy(imageFile = "") }) }
             return@launch
         }
 
         when (repository.deleteImageFromStorage(imageUrl)) {
             is Result.Success -> {
-                _uiState.value = _uiState.value.copy(
-                    state = _uiState.value.state.copy(
-                        initialForm = _uiState.value.state.initialForm.copy(imageFile = ""),
-                        originalImageFile = ""
-                    )
-                )
+                _uiState.update {
+                    it.copy(state = it.state.updateForm { copy(imageFile = "") }.copy(originalImageFile = ""))
+                }
                 _uiEvent.emit(
                     ManageProductUiEvent.ShowSuccess(
                         UiText.Resource(AdminRes.string.image_deleted_successfully)
@@ -343,7 +339,7 @@ class ManageProductViewModel(
             )
         )
 
-        val imageFileInState = currentState.state.initialForm.imageFile.ifBlank {
+        val imageFileInState = currentState.state.form.imageFile.ifBlank {
             currentState.state.originalImageFile
         }
         val fileName = imageFileInState.ifBlank {
@@ -354,14 +350,15 @@ class ManageProductViewModel(
             is Result.Success -> {
                 val downloadUrl = result.data
                 if (downloadUrl.isNotBlank()) {
-                    _uiState.value = _uiState.value.copy(
-                        state = _uiState.value.state.copy(
-                            initialForm = _uiState.value.state.initialForm.copy(imageFile = downloadUrl),
-                            originalImageFile = downloadUrl,
-                            isUploadingImage = false,
-                            uploadingError = null
+                    _uiState.update {
+                        it.copy(
+                            state = it.state.updateForm { copy(imageFile = downloadUrl) }.copy(
+                                originalImageFile = downloadUrl,
+                                isUploadingImage = false,
+                                uploadingError = null
+                            )
                         )
-                    )
+                    }
                     changeBus.notifyChanged()
                 } else {
                     _uiState.value = _uiState.value.copy(

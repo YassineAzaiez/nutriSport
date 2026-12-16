@@ -134,6 +134,7 @@ fun ManageProductScreen(viewModel: ManageProductViewModel, onGoBack: () -> Unit,
             AddProductScreenContent(
                 modifier = Modifier,
                 state = uiState.state,
+                isSaving = uiState.isLoading,
                 onStateChange = { newState ->
                     viewModel.onAction(ManageProductUiAction.OnStateChange(newState))
                 },

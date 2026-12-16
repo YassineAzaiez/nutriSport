@@ -12,7 +12,6 @@ import dev.gitlive.firebase.firestore.Direction
 import dev.gitlive.firebase.storage.FirebaseStorage
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Clock
-import kotlin.uuid.ExperimentalUuidApi
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
 
@@ -20,7 +19,7 @@ private const val UPLOAD_TIMEOUT_MS = 30_000L
 
 internal class AdminPanelDataSourceImp(
     private val fireBaseService: FireBaseServiceApi,
-    private val fireBaseStorage: FirebaseStorage
+    private val fireBaseStorage: Lazy<FirebaseStorage>
 ) : AdminPanelDataSource {
     override suspend fun addProduct(product: ProductRequest): ApiResult<Unit> = try {
         fireBaseService.add(
@@ -29,6 +28,8 @@ internal class AdminPanelDataSourceImp(
             strategy = ProductRequest.serializer()
         )
         ApiResult.Success(Unit)
+    } catch (e: CancellationException) {
+        throw e
     } catch (exception: FirestoreApiException) {
         ApiResult.Error.FirestoreError(exception)
     } catch (_: Exception) {
@@ -43,6 +44,8 @@ internal class AdminPanelDataSourceImp(
             strategy = ProductRequest.serializer()
         )
         ApiResult.Success(Unit)
+    } catch (e: CancellationException) {
+        throw e
     } catch (exception: FirestoreApiException) {
         ApiResult.Error.FirestoreError(exception)
     } catch (_: Exception) {
@@ -55,6 +58,8 @@ internal class AdminPanelDataSourceImp(
             kFireStoreKey = COLLECTION_PRODUCTS
         )
         ApiResult.Success(Unit)
+    } catch (e: CancellationException) {
+        throw e
     } catch (exception: FirestoreApiException) {
         ApiResult.Error.FirestoreError(exception)
     } catch (_: Exception) {
@@ -77,6 +82,8 @@ internal class AdminPanelDataSourceImp(
         }
 
         ApiResult.Success(list)
+    } catch (e: CancellationException) {
+        throw e
     } catch (exception: FirestoreApiException) {
         ApiResult.Error.FirestoreError(exception)
     } catch (_: Exception) {
@@ -94,6 +101,8 @@ internal class AdminPanelDataSourceImp(
         } else {
             ApiResult.Error.Unknown
         }
+    } catch (e: CancellationException) {
+        throw e
     } catch (exception: FirestoreApiException) {
         ApiResult.Error.FirestoreError(exception)
     } catch (_: Exception) {
@@ -102,7 +111,6 @@ internal class AdminPanelDataSourceImp(
 
     // Storage failures have no common type. Cancellation is rethrown.
     @Suppress("TooGenericExceptionCaught")
-    @OptIn(ExperimentalUuidApi::class)
     override suspend fun uploadImageToStorage(file: ImageFile, fileName: String): ApiResult<String> {
         val extractedPath = extractStoragePathFromUrl(fileName)
         val storagePath = when {
@@ -117,7 +125,7 @@ internal class AdminPanelDataSourceImp(
             else -> "images/product_${Clock.System.now().toEpochMilliseconds()}.jpg"
         }
 
-        val imageRef = fireBaseStorage.reference.child(path = storagePath)
+        val imageRef = fireBaseStorage.value.reference.child(path = storagePath)
 
         return try {
             withTimeout(timeMillis = UPLOAD_TIMEOUT_MS) {
@@ -137,7 +145,7 @@ internal class AdminPanelDataSourceImp(
     override suspend fun deleteImageFromStorage(imageUrl: String): ApiResult<Unit> {
         return try {
             val path = extractStoragePathFromUrl(imageUrl) ?: return ApiResult.Success(Unit)
-            val imageRef = fireBaseStorage.reference.child(path)
+            val imageRef = fireBaseStorage.value.reference.child(path)
             imageRef.delete()
             ApiResult.Success(Unit)
         } catch (e: CancellationException) {

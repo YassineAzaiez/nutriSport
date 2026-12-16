@@ -17,6 +17,10 @@ class CmpFeatureConventionPlugin : Plugin<Project> {
                 "commonMainImplementation"(project(":core:systemDesign"))
                 "commonMainImplementation"(library("koin-compose-viewmodel"))
                 "commonMainImplementation"(library("compose-resources"))
+
+                "commonTestImplementation"(library("kotlinx-coroutines-test"))
+                "commonTestImplementation"(library("turbine"))
+                "commonTestImplementation"(library("assertk"))
             }
         }
     }
