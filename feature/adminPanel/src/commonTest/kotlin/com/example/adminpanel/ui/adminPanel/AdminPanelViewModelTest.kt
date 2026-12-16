@@ -169,4 +169,21 @@ class AdminPanelViewModelTest {
         assertThat(viewModel.uiState.value.products).containsExactly(product("bar", "Protein Bar"))
         assertThat(viewModel.uiState.value.isLoading).isFalse()
     }
+
+    @Test
+    fun `opening the screen loads the products once`() {
+        viewModel()
+
+        assertThat(repository.productQueries).containsExactly(null)
+    }
+
+    @Test
+    fun `typing only spaces does not reload the list`() {
+        val viewModel = viewModel()
+
+        viewModel.onSearchQueryChanged("   ")
+
+        assertThat(viewModel.uiState.value.searchQuery).isEqualTo("   ")
+        assertThat(repository.productQueries).containsExactly(null)
+    }
 }

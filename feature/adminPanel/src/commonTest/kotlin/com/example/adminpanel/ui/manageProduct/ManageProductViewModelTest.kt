@@ -175,6 +175,13 @@ class ManageProductViewModelTest {
         assertThat(repository.added).hasSize(1)
     }
 
+    @Test
+    fun `adding a product refreshes the list`() = runTest {
+        adding().onAction(ManageProductUiAction.OnSubmit)
+
+        changeBus.events.test { awaitItem() }
+    }
+
     // ---- Editing and deleting a product
 
     @Test

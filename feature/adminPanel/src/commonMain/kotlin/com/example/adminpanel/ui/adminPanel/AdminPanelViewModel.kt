@@ -22,17 +22,18 @@ class AdminPanelViewModel(private val repository: AdminPanelRepository, private 
     private val _uiState = MutableStateFlow(AdminPanelUiState())
     val uiState: StateFlow<AdminPanelUiState> = _uiState.asStateFlow()
 
-    private val searchQueryFlow = MutableStateFlow("")
+    // null = no search: every product is shown.
+    private val searchQueryFlow = MutableStateFlow<String?>(null)
 
     // Only the latest load may write the list: an older, slower one is cancelled.
     private var loadJob: Job? = null
 
     init {
-        loadProducts()
         viewModelScope.launch {
             changeBus.events.collect { loadProducts() }
         }
         viewModelScope.launch {
+            // Also does the first load: a StateFlow emits its current value at once.
             searchQueryFlow.collect { loadProducts() }
         }
     }
@@ -43,7 +44,7 @@ class AdminPanelViewModel(private val repository: AdminPanelRepository, private 
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
             when (
                 val result =
-                    repository.getProducts(query = searchQueryFlow.value.ifEmpty { null })
+                    repository.getProducts(query = searchQueryFlow.value)
             ) {
                 is Result.Success -> {
                     _uiState.value = _uiState.value.copy(
@@ -64,13 +65,13 @@ class AdminPanelViewModel(private val repository: AdminPanelRepository, private 
 
     fun onSearchQueryChanged(query: String) {
         _uiState.value = _uiState.value.copy(searchQuery = query)
-        searchQueryFlow.value = query
+        searchQueryFlow.value = query.ifBlank { null }
     }
 
     fun toggleSearch(active: Boolean) {
         if (!active) {
             _uiState.value = _uiState.value.copy(isSearchActive = false, searchQuery = "")
-            searchQueryFlow.value = ""
+            searchQueryFlow.value = null
         } else {
             _uiState.value = _uiState.value.copy(isSearchActive = true)
         }
