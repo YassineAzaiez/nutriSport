@@ -12,7 +12,6 @@ import dev.gitlive.firebase.firestore.Direction
 import dev.gitlive.firebase.storage.FirebaseStorage
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Clock
-import kotlin.uuid.ExperimentalUuidApi
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
 
@@ -112,7 +111,6 @@ internal class AdminPanelDataSourceImp(
 
     // Storage failures have no common type. Cancellation is rethrown.
     @Suppress("TooGenericExceptionCaught")
-    @OptIn(ExperimentalUuidApi::class)
     override suspend fun uploadImageToStorage(file: ImageFile, fileName: String): ApiResult<String> {
         val extractedPath = extractStoragePathFromUrl(fileName)
         val storagePath = when {

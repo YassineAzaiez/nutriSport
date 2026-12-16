@@ -57,7 +57,7 @@ class AdminPanelViewModelTest {
     }
 
     @Test
-    fun `an empty catalogue is a loaded empty list, not an error`() {
+    fun `an empty catalogue is a loaded empty list not an error`() {
         val state = viewModel().uiState.value
 
         assertThat(state.products).isEmpty()
